@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ellie's Design Studio — Calm Toddler Shell Mockups</title>
+  <style>
+    :root {
+      /* Exact Design Tokens — Daylight Calm (Light) */
+      --light-canvas: #EFE9DD;
+      --light-surface: #F7F3EB;
+      --light-subtle: #E4DCCE;
+      --light-border: #D8CFC0;
+      --light-ink-primary: #38332E;
+      --light-ink-secondary: #635B52;
+      --light-ink-muted: #8C8377;
+
+      --light-sage: #76947D;
+      --light-sage-tint: #DDE6DF;
+      --light-sky: #7393A8;
+      --light-sky-tint: #DCE5EB;
+      --light-terracotta: #B8806E;
+      --light-terracotta-tint: #EEDCD5;
+      --light-ochre: #B89D68;
+      --light-ochre-tint: #EFE7D4;
+      --light-plum: #8F7894;
+      --light-plum-tint: #E5DEE7;
+
+      /* Exact Design Tokens — Dim Airplane Cabin (Dark) */
+      --dark-canvas: #24211E;
+      --dark-surface: #302C28;
+      --dark-subtle: #3B3631;
+      --dark-border: #47413B;
+      --dark-ink-primary: #E6DFD3;
+      --dark-ink-secondary: #B0A79B;
+      --dark-ink-muted: #7D756B;
+
+      --dark-sage: #82A189;
+      --dark-sage-tint: #2C362E;
+      --dark-sky: #81A0B5;
+      --dark-sky-tint: #2A343B;
+      --dark-terracotta: #C28B79;
+      --dark-terracotta-tint: #3D2E29;
+      --dark-ochre: #C2A874;
+      --dark-ochre-tint: #3B3427;
+      --dark-plum: #9E87A3;
+      --dark-plum-tint: #352E37;
+
+      /* Typography */
+      --font-rounded: 'SF Pro Rounded', ui-rounded, -apple-system, BlinkMacSystemFont, 'Hiragino Maru Gothic ProN', sans-serif;
+
+      /* Studio Scale */
+      --phone-scale: 0.74;
+      --ipad-scale: 0.62;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 28px 56px;
+      background-color: var(--light-subtle);
+      color: var(--light-ink-primary);
+      font-family: var(--font-rounded);
+      line-height: 1.4;
+    }
+
+    /* Studio Header */
+    .studio-header {
+      max-width: 1460px;
+      margin: 0 auto 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--light-border);
+    }
+
+    .studio-title-group h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--light-ink-primary);
+    }
+
+    .studio-title-group p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--light-ink-secondary);
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .studio-pill-group {
+      display: inline-flex;
+      background: var(--light-subtle);
+      border: 1px solid var(--light-border);
+      border-radius: 14px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .studio-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--light-ink-secondary);
+      font-family: var(--font-rounded);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 180ms ease-out, color 180ms ease-out;
+    }
+
+    .studio-btn.active {
+      background: var(--light-surface);
+      color: var(--light-ink-primary);
+      box-shadow: 0 1px 3px rgba(56, 51, 46, 0.08);
+    }
+
+    .studio-btn:hover:not(.active) {
+      color: var(--light-ink-primary);
+    }
+
+    .status-toast {
+      font-size: 13px;
+      color: var(--light-ink-secondary);
+      background: var(--light-surface);
+      border: 1px solid var(--light-border);
+      padding: 6px 12px;
+      border-radius: 12px;
+      min-width: 240px;
+      text-align: center;
+      transition: opacity 250ms ease-in-out;
+    }
+
+    /* Mockup Board Grid */
+    .board {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    .mockup-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mockup-meta {
+      width: calc(393px * var(--phone-scale) + 20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .mockup-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--light-ink-primary);
+    }
+
+    .mockup-sublabel {
+      font-size: 12px;
+      color: var(--light-ink-secondary);
+      margin-top: 1px;
+    }
+
+    .mini-toggle {
+      display: inline-flex;
+      background: var(--light-subtle);
+      border: 1px solid var(--light-border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mini-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--light-ink-secondary);
+      font-family: var(--font-rounded);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 180ms ease-out, color 180ms ease-out;
+    }
+
+    .mini-toggle button.active {
+      background: var(--light-surface);
+      color: var(--light-ink-primary);
+    }
+
+    /* Realistic iPhone 15 Frame (Exact 393 x 852 pt internal viewport) */
+    .phone-outer {
+      width: calc((393px + 24px) * var(--phone-scale));
+      height: calc((852px + 24px) * var(--phone-scale));
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .phone-chassis {
+      width: 417px;
+      height: 876px;
+      padding: 12px;
+      border-radius: 56px;
+      background: #2C2926;
+      box-shadow:
+        0 18px 40px rgba(56, 51, 46, 0.18),
+        0 2px 6px rgba(56, 51, 46, 0.12),
+        inset 0 0 0 2px #47413B;
+      transform: scale(var(--phone-scale));
+      transform-origin: top left;
+      position: relative;
+    }
+
+    .phone-screen {
+      width: 393px;
+      height: 852px;
+      border-radius: 44px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Dynamic Island & Status Bar (54pt top safe area) */
+    .status-bar {
+      height: 54px;
+      padding: 14px 28px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 30;
+      flex-shrink: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 122px;
+      height: 34px;
+      border-radius: 20px;
+      background: #1B1917;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Home Indicator (34pt bottom safe area) */
+    .home-indicator-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 5px;
+      border-radius: 3px;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .theme-light {
+      background-color: var(--light-canvas);
+      color: var(--light-ink-primary);
+    }
+
+    .theme-light .home-indicator-bar {
+      background-color: rgba(56, 51, 46, 0.28);
+    }
+
+    .theme-dark {
+      background-color: var(--dark-canvas);
+      color: var(--dark-ink-primary);
+    }
+
+    .theme-dark .home-indicator-bar {
+      background-color: rgba(230, 223, 211, 0.28);
+    }
+
+    /* ============================================================
+       FRAME 1: INSTANT LAUNCH SCREEN (Daylight + Dim Cabin Split)
+       ============================================================ */
+    .launch-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .launch-half {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: clip-path 300ms ease-in-out, opacity 250ms ease-in-out;
+    }
+
+    .launch-light-layer {
+      background-color: var(--light-canvas);
+      color: var(--light-ink-muted);
+    }
+
+    .launch-dark-layer {
+      background-color: var(--dark-canvas);
+      color: var(--dark-ink-muted);
+      clip-path: inset(50% 0 0 0);
+    }
+
+    .launch-stage[data-mode="light"] .launch-dark-layer {
+      clip-path: inset(100% 0 0 0);
+    }
+
+    .launch-stage[data-mode="dark"] .launch-dark-layer {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .launch-split-divider {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(140, 131, 119, 0.35);
+      z-index: 15;
+      pointer-events: none;
+      transition: opacity 250ms ease-in-out;
+    }
+
+    .launch-stage:not([data-mode="split"]) .launch-split-divider {
+      opacity: 0;
+    }
+
+    .launch-mode-tag {
+      position: absolute;
+      left: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 4px 10px;
+      border-radius: 99px;
+      pointer-events: none;
+      transition: opacity 250ms ease-in-out;
+    }
+
+    .launch-tag-top {
+      top: 18px;
+      background: var(--light-subtle);
+      color: var(--light-ink-secondary);
+      border: 1px solid var(--light-border);
+    }
+
+    .launch-tag-bottom {
+      bottom: 42px;
+      background: var(--dark-subtle);
+      color: var(--dark-ink-secondary);
+      border: 1px solid var(--dark-border);
+    }
+
+    .launch-mark-wrap {
+      width: 64px;
+      height: 64px;
+      opacity: 0.35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .launch-split-marks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .launch-split-slot {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .launch-stage[data-mode="split"] .launch-center-mark {
+      opacity: 0;
+    }
+
+    .launch-stage:not([data-mode="split"]) .launch-split-marks {
+      opacity: 0;
+    }
+
+    .launch-stage[data-mode="light"] .launch-tag-bottom,
+    .launch-stage[data-mode="dark"] .launch-tag-top {
+      opacity: 0;
+    }
+
+    /* Cross-dissolve preview overlay inside Frame 1 */
+    .launch-dissolve-preview {
+      position: absolute;
+      inset: 0;
+      background: var(--light-canvas);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 250ms ease-in-out;
+      z-index: 20;
+      padding: 16px 20px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .launch-stage[data-mode="dark"] .launch-dissolve-preview {
+      background: var(--dark-canvas);
+    }
+
+    .launch-stage.dissolved .launch-dissolve-preview {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .dissolve-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .dissolve-tile {
+      height: 176px;
+      border-radius: 24px;
+      border: 1px solid var(--light-border);
+      opacity: 0.92;
+    }
+
+    .dissolve-tile.wash-terracotta { background: var(--light-terracotta-tint); }
+    .dissolve-tile.wash-sage       { background: var(--light-sage-tint); }
+    .dissolve-tile.wash-sky        { background: var(--light-sky-tint); }
+    .dissolve-tile.wash-plum       { background: var(--light-plum-tint); }
+
+    .launch-stage[data-mode="dark"] .dissolve-tile { border-color: var(--dark-border); }
+    .launch-stage[data-mode="dark"] .dissolve-tile.wash-terracotta { background: var(--dark-terracotta-tint); }
+    .launch-stage[data-mode="dark"] .dissolve-tile.wash-sage       { background: var(--dark-sage-tint); }
+    .launch-stage[data-mode="dark"] .dissolve-tile.wash-sky        { background: var(--dark-sky-tint); }
+    .launch-stage[data-mode="dark"] .dissolve-tile.wash-plum       { background: var(--dark-plum-tint); }
+
+    /* ============================================================
+       FRAMES 2 & 3: HOME TILE GRID (Exact Design System Specs)
+       ============================================================ */
+    .shell-header {
+      height: 48px; /* Exact 48pt top header */
+      padding: 0 16px 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .shell-header-spacer {
+      width: 44px;
+      height: 44px;
+    }
+
+    .parent-gate-btn {
+      width: 44px; /* Exact 44pt x 44pt invisible hit target */
+      height: 44px;
+      border: none;
+      background: transparent;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      padding: 0;
+    }
+
+    .theme-light .parent-gate-btn {
+      color: var(--light-ink-muted);
+    }
+
+    .theme-dark .parent-gate-btn {
+      color: var(--dark-ink-muted);
+    }
+
+    .tile-grid {
+      padding: 12px 20px 36px; /* Exact 20pt outer horizontal margin */
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* Exact 2 columns */
+      gap: 16px; /* Exact 16pt gutter */
+    }
+
+    .game-tile {
+      /* 393 - 40 - 16 = 337 / 2 = 168.5px wide; 1 : 1.08 aspect ratio = 182px tall */
+      width: 168.5px;
+      height: 182px;
+      border-radius: 24px; /* Exact 24pt corners */
+      border: 1px solid var(--light-border);
+      background-color: var(--light-surface);
+      box-shadow: 0 3px 8px rgba(56, 51, 46, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 14px 14px; /* >= 20pt top safe padding */
+      cursor: pointer;
+      transition: transform 150ms ease-out, background-color 150ms ease-out;
+      text-align: center;
+    }
+
+    .game-tile:active,
+    .game-tile.pressed {
+      transform: scale(0.97);
+    }
+
+    .theme-light .game-tile.wash-terracotta { background-color: var(--light-terracotta-tint); }
+    .theme-light .game-tile.wash-sage       { background-color: var(--light-sage-tint); }
+    .theme-light .game-tile.wash-sky        { background-color: var(--light-sky-tint); }
+    .theme-light .game-tile.wash-plum       { background-color: var(--light-plum-tint); }
+    .theme-light .game-tile.wash-ochre      { background-color: var(--light-ochre-tint); }
+
+    .theme-light .game-tile:active {
+      background-color: var(--light-subtle);
+    }
+
+    /* Dark Mode Tiles: zero drop shadow, quiet 1pt hairline border */
+    .theme-dark .game-tile {
+      border-color: var(--dark-border);
+      background-color: var(--dark-surface);
+      box-shadow: none;
+    }
+
+    .theme-dark .game-tile.wash-terracotta { background-color: var(--dark-terracotta-tint); }
+    .theme-dark .game-tile.wash-sage       { background-color: var(--dark-sage-tint); }
+    .theme-dark .game-tile.wash-sky        { background-color: var(--dark-sky-tint); }
+    .theme-dark .game-tile.wash-plum       { background-color: var(--dark-plum-tint); }
+    .theme-dark .game-tile.wash-ochre      { background-color: var(--dark-ochre-tint); }
+
+    .theme-dark .game-tile:active {
+      background-color: var(--dark-subtle);
+    }
+
+    .tile-art {
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tile-title {
+      /* Exact typeTileTitle: 17pt semibold, 22pt line-height, +0.1pt tracking */
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 22px;
+      letter-spacing: 0.1px;
+      margin-top: 8px;
+      white-space: nowrap;
+    }
+
+    .theme-light .tile-title { color: var(--light-ink-primary); }
+    .theme-dark .tile-title  { color: var(--dark-ink-primary); }
+
+    /* Dual-mode inline SVG switcher */
+    .theme-light .svg-dark { display: none; }
+    .theme-dark .svg-light { display: none; }
+
+    /* ============================================================
+       FRAME 4: IN-GAME CALM SHELL (Quiet Farm + Parent Gate Drawer)
+       ============================================================ */
+    .ingame-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--light-sky-tint);
+    }
+
+    /* Top-leading accidental-exit-safe Home button: 56pt visual inside 64pt hit target */
+    .calm-home-hit {
+      position: absolute;
+      top: 12px;
+      left: 12px; /* 16pt visual inset from edge */
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 25;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .calm-home-visual {
+      width: 56px;
+      height: 56px;
+      border-radius: 28px;
+      background: rgba(228, 220, 206, 0.88); /* surfaceSubtle @ 85%+ */
+      border: 1px solid var(--light-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light-ink-secondary);
+      position: relative;
+      transition: transform 150ms ease-out;
+    }
+
+    .calm-home-hit:active .calm-home-visual {
+      transform: scale(0.95);
+    }
+
+    .hold-ring-svg {
+      position: absolute;
+      inset: -2px;
+      width: 60px;
+      height: 60px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .hold-ring-progress {
+      fill: none;
+      stroke: var(--light-sage);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 176;
+      stroke-dashoffset: 176;
+      transition: stroke-dashoffset 150ms ease-out;
+    }
+
+    .calm-home-hit.holding .hold-ring-progress {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 600ms linear;
+    }
+
+    /* Interactive Farm Animals (child-initiated 350ms gentle nod/settle) */
+    .farm-interactive {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transition: transform 350ms ease-in-out;
+    }
+
+    .farm-interactive.nod {
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    /* Quiet Parent Gate Drawer Preview */
+    .drawer-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(56, 51, 46, 0.16);
+      z-index: 28;
+      opacity: 1;
+      transition: opacity 300ms ease-in-out;
+    }
+
+    .parent-drawer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--light-surface);
+      border-top: 1px solid var(--light-border);
+      border-radius: 28px 28px 0 0;
+      padding: 10px 22px 34px;
+      z-index: 30;
+      box-shadow: 0 -6px 24px rgba(56, 51, 46, 0.08);
+      transform: translateY(0);
+      transition: transform 350ms ease-in-out;
+    }
+
+    .ingame-viewport.drawer-closed .drawer-scrim {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ingame-viewport.drawer-closed .parent-drawer {
+      transform: translateY(105%);
+    }
+
+    .drawer-grabber {
+      width: 38px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--light-border);
+      margin: 0 auto 14px;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .drawer-title {
+      /* typeParentTitle: 22pt semibold, 28pt line-height */
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 28px;
+      color: var(--light-ink-primary);
+      margin: 0;
+    }
+
+    .drawer-done-btn {
+      border: 1px solid var(--light-border);
+      background: var(--light-subtle);
+      color: var(--light-ink-primary);
+      font-family: var(--font-rounded);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-top: 1px solid var(--light-border);
+    }
+
+    .setting-label {
+      font-size: 16px; /* typeParentBody */
+      font-weight: 500;
+      line-height: 21px;
+      color: var(--light-ink-primary);
+    }
+
+    .setting-desc {
+      font-size: 13px; /* typeParentCaption */
+      font-weight: 400;
+      line-height: 18px;
+      color: var(--light-ink-secondary);
+    }
+
+    .calm-switch {
+      width: 48px;
+      height: 28px;
+      border-radius: 14px;
+      background: var(--light-border);
+      position: relative;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: background-color 220ms ease-out;
+    }
+
+    .calm-switch.on {
+      background: var(--light-sage);
+    }
+
+    .calm-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 11px;
+      background: var(--light-surface);
+      transition: transform 220ms ease-out;
+    }
+
+    .calm-switch.on::after {
+      transform: translateX(20px);
+    }
+
+    .drawer-footer-caption {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--light-border);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: var(--light-ink-muted);
+      text-align: center;
+    }
+
+    /* ============================================================
+       FRAME 5: IPAD LANDSCAPE TRAY-TABLE SHELF (1180 x 820 pt)
+       ============================================================ */
+    .ipad-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .ipad-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ipad-meta {
+      width: calc((1180px + 32px) * var(--ipad-scale));
+      max-width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 4px;
+    }
+
+    .ipad-controls-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ipad-outer {
+      width: calc((1180px + 32px) * var(--ipad-scale));
+      height: calc((820px + 32px) * var(--ipad-scale));
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .ipad-chassis {
+      width: 1212px;
+      height: 852px;
+      padding: 16px;
+      border-radius: 40px;
+      background: #2C2926;
+      box-shadow:
+        0 20px 44px rgba(56, 51, 46, 0.18),
+        0 2px 8px rgba(56, 51, 46, 0.12),
+        inset 0 0 0 2px #47413B;
+      transform: scale(var(--ipad-scale));
+      transform-origin: top left;
+      position: relative;
+    }
+
+    .ipad-screen {
+      width: 1180px;
+      height: 820px;
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background-color 250ms ease-in-out, color 250ms ease-in-out;
+    }
+
+    .ipad-status-bar {
+      height: 28px;
+      padding: 6px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .ipad-header {
+      height: 56px; /* Exact 56pt iPad shell header */
+      padding: 0 24px; /* Exact 24pt iPad trailing safe inset */
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .ipad-shelf-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0 28px;
+    }
+
+    .ipad-shelf-container {
+      width: 100%;
+      max-width: 960px; /* Exact 960pt centered tray-table reach envelope */
+      padding: 0 40px; /* Exact 40pt outer horizontal margins */
+    }
+
+    .ipad-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* Centered 3-col shelf when <= 6 tiles */
+      gap: 24px; /* Exact 24pt inter-tile gutter */
+    }
+
+    .ipad-tile-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .ipad-tile-grid:not(.cols-4) .extra-col4-tile {
+      display: none;
+    }
+
+    .ipad-tile {
+      width: 100%;
+      aspect-ratio: 1 / 1; /* Exact 1:1 square tile on iPad Landscape */
+      max-height: 256px;
+      border-radius: 28px; /* Exact 28pt iPad squircle corner radius */
+      border: 1px solid var(--light-border);
+      background-color: var(--light-surface);
+      box-shadow: 0 3px 8px rgba(56, 51, 46, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 16px 20px;
+      cursor: pointer;
+      transition: transform 150ms ease-out, background-color 150ms ease-out;
+      text-align: center;
+    }
+
+    .ipad-tile:active {
+      transform: scale(0.97);
+    }
+
+    .theme-light .ipad-tile.wash-terracotta { background-color: var(--light-terracotta-tint); }
+    .theme-light .ipad-tile.wash-sage       { background-color: var(--light-sage-tint); }
+    .theme-light .ipad-tile.wash-sky        { background-color: var(--light-sky-tint); }
+    .theme-light .ipad-tile.wash-plum       { background-color: var(--light-plum-tint); }
+    .theme-light .ipad-tile.wash-ochre      { background-color: var(--light-ochre-tint); }
+    .theme-light .ipad-tile:active          { background-color: var(--light-subtle); }
+
+    .theme-dark .ipad-tile {
+      border-color: var(--dark-border);
+      background-color: var(--dark-surface);
+      box-shadow: none;
+    }
+    .theme-dark .ipad-tile.wash-terracotta { background-color: var(--dark-terracotta-tint); }
+    .theme-dark .ipad-tile.wash-sage       { background-color: var(--dark-sage-tint); }
+    .theme-dark .ipad-tile.wash-sky        { background-color: var(--dark-sky-tint); }
+    .theme-dark .ipad-tile.wash-plum       { background-color: var(--dark-plum-tint); }
+    .theme-dark .ipad-tile.wash-ochre      { background-color: var(--dark-ochre-tint); }
+    .theme-dark .ipad-tile:active          { background-color: var(--dark-subtle); }
+
+    .ipad-tile-art {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .ipad-tile-art svg {
+      width: 124px;
+      height: 124px;
+    }
+
+    .ipad-tile-grid.cols-4 .ipad-tile-art svg {
+      width: 108px;
+      height: 108px;
+    }
+
+    .ipad-home-indicator {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 5px;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .theme-light .ipad-home-indicator { background-color: rgba(56, 51, 46, 0.28); }
+    .theme-dark .ipad-home-indicator  { background-color: rgba(230, 223, 211, 0.28); }
+
+    /* ============================================================
+       FRAME 6: "ANIMALS ARE RESTING" WIND-DOWN & CALM BLOCKER
+       ============================================================ */
+    .resting-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--light-sky-tint);
+    }
+
+    #resting-phone.theme-light #resting-status-bar {
+      background-color: var(--light-sky-tint);
+    }
+
+    /* 2-Minute Quiet Sleepy Moon Wind-Down Cue (24pt, inkMuted @ 40%, 500ms fade-in, 100% static) */
+    .winddown-moon-cue {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      color: var(--light-ink-muted);
+      opacity: 0.4;
+      z-index: 22;
+      pointer-events: none;
+      transition: opacity 500ms ease-in-out;
+    }
+
+    /* Full-Screen Dim Cabin Blocker (#24211E) with 600ms Cross-Dissolve */
+    .calm-blocker-layer {
+      position: absolute;
+      inset: 0;
+      background-color: var(--dark-canvas); /* Always Dim Cabin #24211E */
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 600ms ease-in-out;
+    }
+
+    .resting-stage.blocker-active .calm-blocker-layer {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .blocker-header {
+      height: 48px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    /* 2.0s Hold Parent Gate Trigger on Blocker */
+    .blocker-gate-btn {
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark-ink-muted); /* #7D756B */
+      cursor: pointer;
+      position: relative;
+      padding: 0;
+    }
+
+    .blocker-hold-ring {
+      position: absolute;
+      inset: 2px;
+      width: 40px;
+      height: 40px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .blocker-hold-progress {
+      fill: none;
+      stroke: var(--dark-ink-secondary); /* #B0A79B */
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 113.1;
+      stroke-dashoffset: 113.1;
+      transition: stroke-dashoffset 180ms ease-out;
+    }
+
+    .blocker-gate-btn.holding .blocker-hold-progress {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 2000ms linear;
+    }
+
+    .blocker-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 32px 64px;
+      text-align: center;
+    }
+
+    .blocker-illustration {
+      width: 204px; /* Exact 180pt-220pt focal width */
+      height: 176px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blocker-copy-primary {
+      margin: 0 0 6px;
+      font-size: 24px; /* Exact 24pt medium */
+      font-weight: 500;
+      line-height: 30px;
+      letter-spacing: 0.1px;
+      color: var(--dark-ink-primary); /* #E6DFD3 Warm Parchment */
+    }
+
+    .blocker-copy-secondary {
+      margin: 0;
+      font-size: 17px; /* Exact 17pt regular */
+      font-weight: 400;
+      line-height: 24px;
+      color: var(--dark-ink-secondary); /* #B0A79B Muted Sand */
+    }
+
+    /* Dark Parent-Only Unlock Sheet (appears ONLY after full 2.0s hold) */
+    .blocker-unlock-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(24, 22, 20, 0.52);
+      z-index: 35;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms ease-in-out;
+    }
+
+    .blocker-unlock-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--dark-surface); /* #302C28 */
+      border-top: 1px solid var(--dark-border); /* #47413B */
+      border-radius: 28px 28px 0 0;
+      padding: 12px 22px 34px;
+      z-index: 38;
+      transform: translateY(105%);
+      transition: transform 350ms ease-in-out;
+    }
+
+    .calm-blocker-layer.unlocked .blocker-unlock-scrim {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .calm-blocker-layer.unlocked .blocker-unlock-sheet {
+      transform: translateY(0);
+    }
+
+    .dark-grabber {
+      width: 38px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--dark-border);
+      margin: 0 auto 14px;
+    }
+
+    .dark-sheet-title {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 28px;
+      color: var(--dark-ink-primary);
+      margin: 0 0 4px;
+    }
+
+    .dark-sheet-sub {
+      font-size: 14px;
+      color: var(--dark-ink-secondary);
+      margin: 0 0 16px;
+    }
+
+    .dark-sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dark-sheet-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--dark-border);
+      background: var(--dark-subtle);
+      color: var(--dark-ink-primary);
+      font-family: var(--font-rounded);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 180ms ease-out;
+    }
+
+    .dark-sheet-btn.primary {
+      background: var(--dark-sage-tint);
+      border-color: var(--dark-sage);
+      color: var(--dark-ink-primary);
+    }
+
+    /* Token Reference Strip */
+    .token-strip {
+      max-width: 1460px;
+      margin: 36px auto 0;
+      padding: 20px 24px;
+      background: var(--light-surface);
+      border: 1px solid var(--light-border);
+      border-radius: 20px;
+    }
+
+    .token-strip h2 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--light-ink-primary);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 10px;
+    }
+
+    .swatch-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 12px;
+      background: var(--light-canvas);
+      border: 1px solid var(--light-border);
+    }
+
+    .swatch-dual {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-shrink: 0;
+      border: 1px solid rgba(56, 51, 46, 0.14);
+    }
+
+    .swatch-dual span {
+      flex: 1;
+      height: 100%;
+    }
+
+    .swatch-meta {
+      min-width: 0;
+    }
+
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--light-ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .swatch-hex {
+      font-size: 11px;
+      color: var(--light-ink-secondary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="studio-title-group">
+      <h1>Ellie's Design Studio — Calm Toddler iOS &amp; iPadOS Shell</h1>
+      <p>Zero-glare Montessori &amp; wooden-toy mockups • iPhone <code>393×852pt</code> (<code>24pt</code>) &amp; iPad Landscape <code>1180×820pt</code> (<code>28pt</code>) • Zero idle motion</p>
+    </div>
+    <div class="studio-controls">
+      <div class="studio-pill-group" role="group" aria-label="Scale">
+        <button class="studio-btn active" id="scale-overview" onclick="setScale(0.74, this)">Studio Overview</button>
+        <button class="studio-btn" id="scale-actual" onclick="setScale(1.0, this)">Actual 1:1 pt</button>
+      </div>
+      <div class="status-toast" id="studio-status">Tap any tile or animal — zero idle motion</div>
+    </div>
+  </header>
+
+  <main class="board">
+    <!-- ============================================================
+         MOCKUP 1: INSTANT LAUNCH SCREEN
+         ============================================================ -->
+    <section class="mockup-column">
+      <div class="mockup-meta">
+        <div>
+          <div class="mockup-label">1. Instant Launch Screen</div>
+          <div class="mockup-sublabel">Zero-flash Daylight &amp; Dim Cabin</div>
+        </div>
+        <div class="mini-toggle">
+          <button class="active" onclick="setLaunchMode('split', this)">Split</button>
+          <button onclick="setLaunchMode('light', this)">Day</button>
+          <button onclick="setLaunchMode('dark', this)">Cabin</button>
+          <button id="dissolve-btn" onclick="toggleLaunchDissolve(this)">250ms</button>
+        </div>
+      </div>
+
+      <div class="phone-outer">
+        <div class="phone-chassis">
+          <div class="phone-screen theme-light" id="launch-phone">
+            <div class="status-bar" id="launch-status-bar">
+              <span>9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
+                  <rect x="0" y="7" width="3" height="5" rx="1"/>
+                  <rect x="4.5" y="5" width="3" height="7" rx="1"/>
+                  <rect x="9" y="2.5" width="3" height="9.5" rx="1"/>
+                  <rect x="13" y="0" width="3" height="12" rx="1" opacity="0.35"/>
+                </svg>
+                <svg width="22" height="12" viewBox="0 0 22 12" fill="none" aria-hidden="true">
+                  <rect x="0.75" y="0.75" width="18.5" height="10.5" rx="3" stroke="currentColor" stroke-width="1.3"/>
+                  <rect x="2.5" y="2.5" width="13" height="7" rx="1.5" fill="currentColor"/>
+                  <rect x="20" y="4" width="1.8" height="4" rx="0.9" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="launch-stage" id="launch-stage" data-mode="split">
+              <!-- Daylight Calm Layer -->
+              <div class="launch-half launch-light-layer">
+                <div class="launch-mark-wrap launch-center-mark">
+                  <!-- Subtle 64pt wooden pebble arch mark at 35% inkMuted -->
+                  <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <path d="M12 44C12 27.4315 20.9543 18 32 18C43.0457 18 52 27.4315 52 44C52 47.3137 49.3137 50 46 50H18C14.6863 50 12 47.3137 12 44Z" fill="#8C8377"/>
+                    <circle cx="32" cy="39" r="7" fill="#EFE9DD"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Dim Airplane Cabin Layer -->
+              <div class="launch-half launch-dark-layer">
+                <div class="launch-mark-wrap launch-center-mark">
+                  <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <path d="M12 44C12 27.4315 20.9543 18 32 18C43.0457 18 52 27.4315 52 44C52 47.3137 49.3137 50 46 50H18C14.6863 50 12 47.3137 12 44Z" fill="#7D756B"/>
+                    <circle cx="32" cy="39" r="7" fill="#24211E"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Split-view paired marks -->
+              <div class="launch-split-marks">
+                <div class="launch-split-slot">
+                  <div class="launch-mark-wrap">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                      <path d="M12 44C12 27.4315 20.9543 18 32 18C43.0457 18 52 27.4315 52 44C52 47.3137 49.3137 50 46 50H18C14.6863 50 12 47.3137 12 44Z" fill="#8C8377"/>
+                      <circle cx="32" cy="39" r="7" fill="#EFE9DD"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="launch-split-slot">
+                  <div class="launch-mark-wrap">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                      <path d="M12 44C12 27.4315 20.9543 18 32 18C43.0457 18 52 27.4315 52 44C52 47.3137 49.3137 50 46 50H18C14.6863 50 12 47.3137 12 44Z" fill="#7D756B"/>
+                      <circle cx="32" cy="39" r="7" fill="#24211E"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="launch-split-divider"></div>
+              <div class="launch-mode-tag launch-tag-top">Daylight Calm • #EFE9DD</div>
+              <div class="launch-mode-tag launch-tag-bottom">Dim Airplane Cabin • #24211E</div>
+
+              <!-- 250ms Cross-Dissolve Destination Preview -->
+              <div class="launch-dissolve-preview" onclick="toggleLaunchDissolve(document.getElementById('dissolve-btn'))">
+                <div style="text-align:center; font-size:13px; font-weight:600; color:#8C8377; margin: 18px 0 16px;">
+                  250ms Cross-Dissolve Complete (tap to reset)
+                </div>
+                <div class="dissolve-grid">
+                  <div class="dissolve-tile wash-terracotta"></div>
+                  <div class="dissolve-tile wash-sage"></div>
+                  <div class="dissolve-tile wash-sky"></div>
+                  <div class="dissolve-tile wash-plum"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="home-indicator-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MOCKUP 2: HOME TILE GRID — DAYLIGHT CALM (LIGHT MODE)
+         ============================================================ -->
+    <section class="mockup-column">
+      <div class="mockup-meta">
+        <div>
+          <div class="mockup-label">2. Home Tile Grid — Daylight Calm</div>
+          <div class="mockup-sublabel">Canvas #EFE9DD • 2-col • 16pt gutter</div>
+        </div>
+      </div>
+
+      <div class="phone-outer">
+        <div class="phone-chassis">
+          <div class="phone-screen theme-light">
+            <div class="status-bar">
+              <span>9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+                <svg width="22" height="12" viewBox="0 0 22 12" fill="none"><rect x="0.75" y="0.75" width="18.5" height="10.5" rx="3" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="2.5" width="13" height="7" rx="1.5" fill="currentColor"/><rect x="20" y="4" width="1.8" height="4" rx="0.9" fill="currentColor"/></svg>
+              </div>
+            </div>
+
+            <!-- Quiet 48pt Header with top-trailing Parent Gate -->
+            <div class="shell-header">
+              <div class="shell-header-spacer"></div>
+              <button class="parent-gate-btn" title="Hold 2.0s for Parent Gate" onclick="announce('Parent Gate requires a 2.0s continuous press-and-hold (top-trailing corner)')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="4" y1="6" x2="20" y2="6"/>
+                  <circle cx="9" cy="6" r="2.2" fill="#EFE9DD"/>
+                  <line x1="4" y1="12" x2="20" y2="12"/>
+                  <circle cx="15" cy="12" r="2.2" fill="#EFE9DD"/>
+                  <line x1="4" y1="18" x2="20" y2="18"/>
+                  <circle cx="11" cy="18" r="2.2" fill="#EFE9DD"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- 4 Animal-Based Wooden-Toy Tiles -->
+            <div class="tile-grid">
+              <!-- Tile 1: Quiet Farm (Barn + Sheep) -->
+              <div class="game-tile wash-terracotta" onclick="tapTile('Quiet Farm (Daylight Calm)')">
+                <div class="tile-art">
+                  <svg width="112" height="112" viewBox="0 0 112 112" fill="none">
+                    <!-- Soft ground shadow -->
+                    <ellipse cx="56" cy="94" rx="42" ry="6" fill="#38332E" fill-opacity="0.07"/>
+                    <!-- Wooden Barn -->
+                    <path d="M26 52L48 30C50 28 53 28 55 30L77 52V88C77 90.5 75 92 72.5 92H30.5C28 92 26 90.5 26 88V52Z" fill="#B8806E"/>
+                    <!-- Barn Roof Trim -->
+                    <path d="M21 53L48 27C50 25 53 25 55 27L82 53" stroke="#8C5F51" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Barn Hayloft Window -->
+                    <rect x="45.5" y="42" width="12" height="12" rx="4" fill="#EFE7D4"/>
+                    <!-- Barn Double Door -->
+                    <rect x="40.5" y="63" width="22" height="29" rx="6" fill="#EEDCD5"/>
+                    <path d="M51.5 63V92" stroke="#B8806E" stroke-width="2.2"/>
+                    <!-- Wooden Sheep (foreground right) -->
+                    <g>
+                      <!-- Legs -->
+                      <rect x="65" y="83" width="4.5" height="11" rx="2.2" fill="#635B52"/>
+                      <rect x="77" y="83" width="4.5" height="11" rx="2.2" fill="#635B52"/>
+                      <!-- Fluffy matte wool body -->
+                      <circle cx="67" cy="76" r="10" fill="#F7F3EB"/>
+                      <circle cx="75" cy="72" r="10.5" fill="#F7F3EB"/>
+                      <circle cx="82" cy="77" r="9.5" fill="#F7F3EB"/>
+                      <circle cx="74" cy="80" r="9.5" fill="#F7F3EB"/>
+                      <!-- Sheep head -->
+                      <rect x="55" y="69" width="15" height="14" rx="7" fill="#635B52"/>
+                      <!-- Gentle ear -->
+                      <ellipse cx="66" cy="71" rx="4.5" ry="2.6" transform="rotate(-18 66 71)" fill="#635B52"/>
+                      <!-- Calm dot eye -->
+                      <circle cx="60.5" cy="75" r="1.6" fill="#F7F3EB"/>
+                      <!-- Wool tuft -->
+                      <circle cx="63" cy="68.5" r="4" fill="#F7F3EB"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="tile-title">Quiet Farm</div>
+              </div>
+
+              <!-- Tile 2: Forest Friends (Fox + Pine) -->
+              <div class="game-tile wash-sage" onclick="tapTile('Forest Friends (Daylight Calm)')">
+                <div class="tile-art">
+                  <svg width="112" height="112" viewBox="0 0 112 112" fill="none">
+                    <!-- Soft ground shadow -->
+                    <ellipse cx="56" cy="95" rx="40" ry="6" fill="#38332E" fill-opacity="0.07"/>
+                    <!-- Wooden Pine Tree (left-back) -->
+                    <rect x="33" y="76" width="8" height="17" rx="3" fill="#8C735B"/>
+                    <path d="M37 25L56 54C57.5 56.3 55.8 59.5 53 59.5H21C18.2 59.5 16.5 56.3 18 54L37 25Z" fill="#76947D"/>
+                    <path d="M37 42L59 75C60.5 77.3 58.8 80.5 56 80.5H18C15.2 80.5 13.5 77.3 15 75L37 42Z" fill="#64816B"/>
+                    <!-- Wooden Fox (right-front) -->
+                    <g>
+                      <!-- Tail curled calmly -->
+                      <path d="M77 88C88 88 94 81 91 72C88.5 64.5 80 68 78 75" fill="#B8806E"/>
+                      <circle cx="89" cy="73" r="4.5" fill="#F7F3EB"/>
+                      <!-- Body -->
+                      <rect x="54" y="64" width="26" height="29" rx="13" fill="#B8806E"/>
+                      <!-- Cream chest -->
+                      <ellipse cx="66" cy="81" rx="8" ry="10" fill="#F7F3EB"/>
+                      <!-- Ears -->
+                      <path d="M55 54L58 41C58.6 39 61.3 39 62.3 40.8L67 50Z" fill="#B8806E"/>
+                      <path d="M79 54L76 41C75.4 39 72.7 39 71.7 40.8L67 50Z" fill="#B8806E"/>
+                      <!-- Head -->
+                      <rect x="51" y="48" width="32" height="23" rx="11.5" fill="#B8806E"/>
+                      <!-- Cream cheeks -->
+                      <path d="M51 60C51 56 56 56 60 61C63 64.5 64 71 64 71H59C54 71 51 66.5 51 60Z" fill="#F7F3EB"/>
+                      <path d="M83 60C83 56 78 56 74 61C71 64.5 70 71 70 71H75C80 71 83 66.5 83 60Z" fill="#F7F3EB"/>
+                      <!-- Calm dot eyes & nose -->
+                      <circle cx="61" cy="59" r="1.9" fill="#38332E"/>
+                      <circle cx="73" cy="59" r="1.9" fill="#38332E"/>
+                      <ellipse cx="67" cy="65" rx="3" ry="2.2" fill="#38332E"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="tile-title">Forest Friends</div>
+              </div>
+
+              <!-- Tile 3: Meadow Sorter (Duck + Pond) -->
+              <div class="game-tile wash-sky" onclick="tapTile('Meadow Sorter (Daylight Calm)')">
+                <div class="tile-art">
+                  <svg width="112" height="112" viewBox="0 0 112 112" fill="none">
+                    <!-- Calm Pond -->
+                    <ellipse cx="56" cy="82" rx="44" ry="15" fill="#7393A8" fill-opacity="0.42"/>
+                    <ellipse cx="56" cy="83" rx="33" ry="9" fill="#7393A8" fill-opacity="0.32"/>
+                    <!-- Quiet lily pad -->
+                    <ellipse cx="83" cy="79" rx="10" ry="4.5" fill="#76947D"/>
+                    <!-- Matte Wooden Ochre Duck -->
+                    <g>
+                      <!-- Tail & body -->
+                      <path d="M27 65C27 57 35 55 43 56H66C74 56 80 62 80 70C80 78 72 82 55 82C38 82 27 77 27 65Z" fill="#B89D68"/>
+                      <!-- Soft wing -->
+                      <path d="M40 65C40 61 45 60 54 61C60 62 63 66 61 70C59 74 47 74 42 71C40 69.5 40 67.5 40 65Z" fill="#EFE7D4" fill-opacity="0.65"/>
+                      <!-- Neck & Head -->
+                      <circle cx="66" cy="46" r="14" fill="#B89D68"/>
+                      <!-- Rounded beak -->
+                      <rect x="76" y="45" width="13" height="7" rx="3.5" fill="#B8806E"/>
+                      <!-- Calm dot eye -->
+                      <circle cx="70" cy="44" r="2.1" fill="#38332E"/>
+                    </g>
+                    <!-- Gentle water ripple lines -->
+                    <path d="M32 88H48" stroke="#F7F3EB" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7"/>
+                    <path d="M60 90H72" stroke="#F7F3EB" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.6"/>
+                  </svg>
+                </div>
+                <div class="tile-title">Meadow Sorter</div>
+              </div>
+
+              <!-- Tile 4: Sleepy Owls (Owl + Moon) -->
+              <div class="game-tile wash-plum" onclick="tapTile('Sleepy Owls (Daylight Calm)')">
+                <div class="tile-art">
+                  <svg width="112" height="112" viewBox="0 0 112 112" fill="none">
+                    <!-- Soft Ochre Crescent Moon -->
+                    <path d="M84 23C76.5 23 71 29 71 36.5C71 44 76.5 50 84 50C86.6 50 89 49.2 91 47.9C88.5 52.8 83.4 56 77.5 56C69.2 56 62.5 49.3 62.5 41C62.5 32.7 69.2 26 77.5 26C79.9 26 82.1 26.5 84 27.5V23Z" fill="#B89D68"/>
+                    <!-- Wooden Branch -->
+                    <path d="M18 88C38 83 72 83 94 87" stroke="#8C735B" stroke-width="7" stroke-linecap="round"/>
+                    <!-- Small Sage Leaf -->
+                    <ellipse cx="86" cy="79" rx="7" ry="4" transform="rotate(-24 86 79)" fill="#76947D"/>
+                    <!-- Matte Wooden Sleepy Owl -->
+                    <g>
+                      <!-- Ear tufts -->
+                      <circle cx="38" cy="41" r="6" fill="#8F7894"/>
+                      <circle cx="62" cy="41" r="6" fill="#8F7894"/>
+                      <!-- Body -->
+                      <rect x="30" y="39" width="40" height="46" rx="20" fill="#8F7894"/>
+                      <!-- Soft Cream Belly -->
+                      <ellipse cx="50" cy="69" rx="13" ry="12" fill="#F7F3EB"/>
+                      <!-- Subtle feather scallops -->
+                      <path d="M44 67C45.5 69 47.5 69 49 67" stroke="#8F7894" stroke-width="2" stroke-linecap="round" stroke-opacity="0.5"/>
+                      <path d="M51 67C52.5 69 54.5 69 56 67" stroke="#8F7894" stroke-width="2" stroke-linecap="round" stroke-opacity="0.5"/>
+                      <!-- Eye discs -->
+                      <circle cx="42" cy="52" r="7.5" fill="#F7F3EB"/>
+                      <circle cx="58" cy="52" r="7.5" fill="#F7F3EB"/>
+                      <!-- Sleepy closed curved eyes -->
+                      <path d="M38.5 52.5C40 54.5 44 54.5 45.5 52.5" stroke="#38332E" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M54.5 52.5C56 54.5 60 54.5 61.5 52.5" stroke="#38332E" stroke-width="2.2" stroke-linecap="round"/>
+                      <!-- Soft ochre beak -->
+                      <path d="M47 56L50 60.5L53 56H47Z" fill="#B89D68"/>
+                      <!-- Little feet on branch -->
+                      <rect x="42" y="83" width="5" height="5" rx="2.5" fill="#B89D68"/>
+                      <rect x="53" y="83" width="5" height="5" rx="2.5" fill="#B89D68"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="tile-title">Sleepy Owls</div>
+              </div>
+            </div>
+
+            <div class="home-indicator-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MOCKUP 3: HOME TILE GRID — DIM AIRPLANE CABIN (DARK MODE)
+         ============================================================ -->
+    <section class="mockup-column">
+      <div class="mockup-meta">
+        <div>
+          <div class="mockup-label">3. Home Tile Grid — Dim Cabin</div>
+          <div class="mockup-sublabel">Canvas #24211E • Zero glare • No drop shadow</div>
+        </div>
+      </div>
+
+      <div class="phone-outer">
+        <div class="phone-chassis">
+          <div class="phone-screen theme-dark">
+            <div class="status-bar">
+              <span>9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+                <svg width="22" height="12" viewBox="0 0 22 12" fill="none"><rect x="0.75" y="0.75" width="18.5" height="10.5" rx="3" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="2.5" width="13" height="7" rx="1.5" fill="currentColor"/><rect x="20" y="4" width="1.8" height="4" rx="0.9" fill="currentColor"/></svg>
+              </div>
+            </div>
+
+            <div class="shell-header">
+              <div class="shell-header-spacer"></div>
+              <button class="parent-gate-btn" title="Hold 2.0s for Parent Gate" onclick="announce('Dim Cabin Parent Gate — low-contrast #7D756B icon, 2.0s hold')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="4" y1="6" x2="20" y2="6"/>
+                  <circle cx="9" cy="6" r="2.2" fill="#24211E"/>
+                  <line x1="4" y1="12" x2="20" y2="12"/>
+                  <circle cx="15" cy="12" r="2.2" fill="#24211E"/>
+                  <line x1="4" y1="18" x2="20" y2="18"/>
+                  <circle cx="11" cy="18" r="2.2" fill="#24211E"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="tile-grid">
+              <!-- Tile 1 Dark: Quiet Farm -->
+              <div class="game-tile wash-terracotta" onclick="tapTile('Quiet Farm (Dim Airplane Cabin)')">
+                <div class="tile-art">
+                  <svg width="112" height="112" viewBox="0 0 112 112" fill="none">
+                    <!-- Barn -->
+                    <path d="M26 52L48 30C50 28 53 28 55 30L77 52V88C77 90.5 75 92 72.5 92H30.5C28 92 26 90.5 26 88V52Z" fill="#C28B79"/>
+                    <path d="M21 53L48 27C50 25 53 25 55 27L82 53" stroke="#9A6A5B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="45.5" y="42" width="12" height="12" rx="4" fill="#3B3427"/>
+                    <rect x="40.5" y="63" width="22" height="29" rx="6" fill="#4B3933"/>
+                    <path d="M51.5 63V92" stroke="#C28B79" stroke-width="2.2"/>
+                    <!-- Dark-adapted Sheep (Warm Parchment #E6DFD3 wool — zero glare) -->
+                    <g>
+                      <rect x="65" y="83" width="4.5" height="11" rx="2.2" fill="#7D756B"/>
+                      <rect x="77" y="83" width="4.5" height="11" rx="2.2" fill="#7D756B"/>
+                      <circle cx="67" cy="76" r="10" fill="#DCD4C7"/>
+                      <circle cx="75" cy="72" r="10.5" fill="#DCD4C7"/>
+                      <circle cx="82" cy="77" r="9.5" fill="#DCD4C7"/>
+                      <circle cx="74" cy="80" r="9.5" fill="#DCD4C7"/>
+                      <rect x="55" y="69" width="15" height="14" rx="7" fill="#5A534B"/>
+                      <ellipse cx="66" cy="71" rx="4.5" ry="2.6" transform="rotate(-18 66 71)" fill="#5A534B"/>
+                      <circle cx="60.5" cy="75" r="1.6" fill="#E6DFD3"/>
+                      <circle cx="63" cy="68.5" r="4" fill="#DCD4C7"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="tile-title">Quiet Farm</div>
+              </div>
+
+              <!-- Tile 2 Dark: Forest Friends -->
+              <div class="game-tile wash-sage" onclick="tapTile('Forest Friends (Dim Airplane Cabin)')">
+                <div class="tile-art">
+                  <svg width="112" height="112" viewBox="0 0 112 112" fill="none">
+                    <rect x="33" y="76" width="8" height="17" rx="3" fill="#6E5B49"/>
+                    <path d="M37 25L56 54C57.5 56.3 55.8 59.5 53 59.5H21C18.2 59.5 16.5 56.3 18 54L37 25Z" fill="#82A189"/>
+                    <path d="M37 42L59 75C60.5 77.3 58.8 80.5 56 80.5H18C15.2 80.5 13.5 77.3 15 75L37 42Z" fill="#6C8A73"/>
+                    <g>
+                      <path d="M77 88C88 88 94 81 91 72C88.5 64.5 80 68 78 75" fill="#C28B79"/>
+                      <circle cx="89" cy="73" r="4.5" fill="#DCD4C7"/>
+                      <rect x="54" y="64" width="26" height="29" rx="13" fill="#C28B79"/>
+                      <ellipse cx="66" cy="81" rx="8" ry="10" fill="#DCD4C7"/>
+                      <path d="M55 54L58 41C58.6 39 61.3 39 62.3 40.8L67 50Z" fill="#C28B79"/>
+                      <path d="M79 54L76 41C75.4 39 72.7 39 71.7 40.8L67 50Z" fill="#C28B79"/>
+                      <rect x="51" y="48" width="32" height="23" rx="11.5" fill="#C28B79"/>
+                      <path d="M51 60C51 56 56 56 60 61C63 64.5 64 71 64 71H59C54 71 51 66.5 51 60Z" fill="#DCD4C7"/>
+                      <path d="M83 60C83 56 78 56 74 61C71 64.5 70 71 70 71H75C80 71 83 66.5 83 60Z" fill="#DCD4C7"/>
+                      <circle cx="61" cy="59" r="1.9" fill="#24211E"/>
+                      <circle cx="73" cy="59" r="1.9" fill="#24211E"/>
+                      <ellipse cx="67" cy="65" rx="3" ry="2.2" fill="#24211E"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="tile-title">Forest Friends</div>
+              </div>
+
+              <!-- Tile 3 Dark: Meadow Sorter -->
+              <div class="game-tile wash-sky" onclick="tapTile('Meadow Sorter (Dim Airplane Cabin)')">
+                <div class="tile-art">
+                  <svg width="112" height="112" viewBox="0 0 112 112" fill="none">
+                    <ellipse cx="56" cy="82" rx="44" ry="15" fill="#81A0B5" fill-opacity="0.34"/>
+                    <ellipse cx="56" cy="83" rx="33" ry="9" fill="#81A0B5" fill-opacity="0.28"/>
+                    <ellipse cx="83" cy="79" rx="10" ry="4.5" fill="#82A189"/>
+                    <g>
+                      <path d="M27 65C27 57 35 55 43 56H66C74 56 80 62 80 70C80 78 72 82 55 82C38 82 27 77 27 65Z" fill="#C2A874"/>
+                      <path d="M40 65C40 61 45 60 54 61C60 62 63 66 61 70C59 74 47 74 42 71C40 69.5 40 67.5 40 65Z" fill="#3B3427" fill-opacity="0.45"/>
+                      <circle cx="66" cy="46" r="14" fill="#C2A874"/>
+                      <rect x="76" y="45" width="13" height="7" rx="3.5" fill="#C28B79"/>
+                      <circle cx="70" cy="44" r="2.1" fill="#24211E"/>
+                    </g>
+                    <path d="M32 88H48" stroke="#E6DFD3" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.35"/>
+                    <path d="M60 90H72" stroke="#E6DFD3" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.3"/>
+                  </svg>
+                </div>
+                <div class="tile-title">Meadow Sorter</div>
+              </div>
+
+              <!-- Tile 4 Dark: Sleepy Owls -->
+              <div class="game-tile wash-plum" onclick="tapTile('Sleepy Owls (Dim Airplane Cabin)')">
+                <div class="tile-art">
+                  <svg width="112" height="112" viewBox="0 0 112 112" fill="none">
+                    <path d="M84 23C76.5 23 71 29 71 36.5C71 44 76.5 50 84 50C86.6 50 89 49.2 91 47.9C88.5 52.8 83.4 56 77.5 56C69.2 56 62.5 49.3 62.5 41C62.5 32.7 69.2 26 77.5 26C79.9 26 82.1 26.5 84 27.5V23Z" fill="#C2A874"/>
+                    <path d="M18 88C38 83 72 83 94 87" stroke="#6E5B49" stroke-width="7" stroke-linecap="round"/>
+                    <ellipse cx="86" cy="79" rx="7" ry="4" transform="rotate(-24 86 79)" fill="#82A189"/>
+                    <g>
+                      <circle cx="38" cy="41" r="6" fill="#9E87A3"/>
+                      <circle cx="62" cy="41" r="6" fill="#9E87A3"/>
+                      <rect x="30" y="39" width="40" height="46" rx="20" fill="#9E87A3"/>
+                      <ellipse cx="50" cy="69" rx="13" ry="12" fill="#DCD4C7"/>
+                      <path d="M44 67C45.5 69 47.5 69 49 67" stroke="#6D5A72" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55"/>
+                      <path d="M51 67C52.5 69 54.5 69 56 67" stroke="#6D5A72" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55"/>
+                      <circle cx="42" cy="52" r="7.5" fill="#DCD4C7"/>
+                      <circle cx="58" cy="52" r="7.5" fill="#DCD4C7"/>
+                      <path d="M38.5 52.5C40 54.5 44 54.5 45.5 52.5" stroke="#24211E" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M54.5 52.5C56 54.5 60 54.5 61.5 52.5" stroke="#24211E" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M47 56L50 60.5L53 56H47Z" fill="#C2A874"/>
+                      <rect x="42" y="83" width="5" height="5" rx="2.5" fill="#C2A874"/>
+                      <rect x="53" y="83" width="5" height="5" rx="2.5" fill="#C2A874"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="tile-title">Sleepy Owls</div>
+              </div>
+            </div>
+
+            <div class="home-indicator-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MOCKUP 4: IN-GAME CALM SHELL (Quiet Farm + Parent Gate Drawer)
+         ============================================================ -->
+    <section class="mockup-column">
+      <div class="mockup-meta">
+        <div>
+          <div class="mockup-label">4. In-Game Calm Shell</div>
+          <div class="mockup-sublabel">Hold 600ms Home • Parent Gate Drawer</div>
+        </div>
+        <div class="mini-toggle">
+          <button class="active" id="drawer-open-btn" onclick="setDrawer(true)">Drawer</button>
+          <button id="drawer-closed-btn" onclick="setDrawer(false)">Full Scene</button>
+        </div>
+      </div>
+
+      <div class="phone-outer">
+        <div class="phone-chassis">
+          <div class="phone-screen theme-light">
+            <div class="status-bar" style="background: var(--light-sky-tint);">
+              <span>9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+                <svg width="22" height="12" viewBox="0 0 22 12" fill="none"><rect x="0.75" y="0.75" width="18.5" height="10.5" rx="3" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="2.5" width="13" height="7" rx="1.5" fill="currentColor"/><rect x="20" y="4" width="1.8" height="4" rx="0.9" fill="currentColor"/></svg>
+              </div>
+            </div>
+
+            <div class="ingame-viewport" id="ingame-viewport">
+              <!-- Top-Leading Accidental-Exit-Safe Home Button (64pt hit target, 600ms hold) -->
+              <button
+                class="calm-home-hit"
+                id="calm-home-btn"
+                title="Press and hold 600ms to return home"
+                onpointerdown="startHomeHold()"
+                onpointerup="cancelHomeHold()"
+                onpointerleave="cancelHomeHold()"
+              >
+                <span class="calm-home-visual">
+                  <svg class="hold-ring-svg" viewBox="0 0 60 60">
+                    <circle class="hold-ring-progress" cx="30" cy="30" r="28"/>
+                  </svg>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 11L12 4.5L20 11"/>
+                    <path d="M6.5 9.5V18.5C6.5 19.3 7.2 20 8 20H16C16.8 20 17.5 19.3 17.5 18.5V9.5"/>
+                  </svg>
+                </span>
+              </button>
+
+              <!-- 3-Layer Calm Wooden-Toy Quiet Farm Scene (SVG) -->
+              <svg width="393" height="798" viewBox="0 0 393 798" fill="none" style="display:block;">
+                <!-- Layer 1: Quiet Mist Blue Sky + Matte Ochre Sun -->
+                <rect width="393" height="798" fill="#DCE5EB"/>
+                <circle cx="316" cy="96" r="34" fill="#EFE7D4"/>
+                <circle cx="316" cy="96" r="24" fill="#B89D68" fill-opacity="0.55"/>
+                <!-- Soft static cloud (never drifts on its own) -->
+                <path d="M126 112C126 101 135 94 146 95C151 86 164 84 173 91C182 90 191 97 191 107C191 114 185 119 178 119H134C129 119 126 116 126 112Z" fill="#F7F3EB" fill-opacity="0.88"/>
+
+                <!-- Layer 2: Soft Rolling Sage Hill -->
+                <path d="M-20 336C64 268 184 264 276 306C330 330 374 328 415 304V520H-20V336Z" fill="#DDE6DF"/>
+                <path d="M-20 392C72 346 218 352 393 398V560H-20V392Z" fill="#76947D" fill-opacity="0.45"/>
+
+                <!-- Layer 3: Warm Meadow Ground -->
+                <rect x="0" y="458" width="393" height="340" fill="#EFE7D4"/>
+                <path d="M0 458C110 432 280 434 393 464V510H0V458Z" fill="#DDE6DF"/>
+
+                <!-- Wooden Fence (simple rounded posts) -->
+                <g fill="#D8CFC0">
+                  <rect x="24" y="392" width="12" height="58" rx="6"/>
+                  <rect x="74" y="394" width="12" height="56" rx="6"/>
+                  <rect x="124" y="396" width="12" height="54" rx="6"/>
+                  <rect x="18" y="408" width="126" height="9" rx="4.5"/>
+                  <rect x="18" y="428" width="126" height="9" rx="4.5"/>
+                </g>
+
+                <!-- Matte Wooden Barn (Interactive) -->
+                <g class="farm-interactive" onclick="nudgeElement(this, 'Barn tapped — soft wooden tok sound (≤ -12 LUFS)')">
+                  <ellipse cx="268" cy="462" rx="88" ry="12" fill="#38332E" fill-opacity="0.07"/>
+                  <path d="M196 346L262 282C265.5 278.5 270.5 278.5 274 282L340 346V450C340 456.6 334.6 462 328 462H208C201.4 462 196 456.6 196 450V346Z" fill="#B8806E"/>
+                  <path d="M182 348L262 273C265.5 269.5 270.5 269.5 274 273L354 348" stroke="#8C5F51" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="252" y="318" width="32" height="32" rx="8" fill="#EFE7D4"/>
+                  <rect x="236" y="378" width="64" height="84" rx="10" fill="#EEDCD5"/>
+                  <path d="M268 378V462" stroke="#B8806E" stroke-width="4"/>
+                </g>
+
+                <!-- Calm Wooden Sheep #1 (Interactive, >= 72pt target) -->
+                <g class="farm-interactive" onclick="nudgeElement(this, 'Sheep tapped — gentle 350ms nod & soft marimba note')">
+                  <ellipse cx="118" cy="488" rx="42" ry="8" fill="#38332E" fill-opacity="0.07"/>
+                  <rect x="96" y="460" width="9" height="26" rx="4.5" fill="#635B52"/>
+                  <rect x="128" y="460" width="9" height="26" rx="4.5" fill="#635B52"/>
+                  <circle cx="96" cy="444" r="22" fill="#F7F3EB"/>
+                  <circle cx="118" cy="434" r="24" fill="#F7F3EB"/>
+                  <circle cx="138" cy="446" r="21" fill="#F7F3EB"/>
+                  <circle cx="117" cy="454" r="22" fill="#F7F3EB"/>
+                  <rect x="68" y="428" width="34" height="32" rx="16" fill="#635B52"/>
+                  <ellipse cx="94" cy="432" rx="10" ry="5.5" transform="rotate(-18 94 432)" fill="#635B52"/>
+                  <circle cx="80" cy="441" r="3" fill="#F7F3EB"/>
+                  <path d="M77 450C80 452.5 85 452.5 88 450" stroke="#F7F3EB" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="86" cy="426" r="9" fill="#F7F3EB"/>
+                </g>
+
+                <!-- Calm Ochre Hay Bale + Little Wooden Lamb (visible when drawer collapsed) -->
+                <g class="farm-interactive" onclick="nudgeElement(this, 'Hay bale tapped — soft paper rustle')">
+                  <rect x="256" y="556" width="92" height="56" rx="16" fill="#B89D68"/>
+                  <path d="M278 556V612M326 556V612" stroke="#8C735B" stroke-width="4" stroke-opacity="0.45"/>
+                </g>
+
+                <g class="farm-interactive" onclick="nudgeElement(this, 'Little lamb tapped — gentle 350ms settle')">
+                  <ellipse cx="144" cy="636" rx="34" ry="7" fill="#38332E" fill-opacity="0.06"/>
+                  <rect x="128" y="614" width="7" height="20" rx="3.5" fill="#635B52"/>
+                  <rect x="152" y="614" width="7" height="20" rx="3.5" fill="#635B52"/>
+                  <circle cx="132" cy="602" r="16" fill="#F7F3EB"/>
+                  <circle cx="148" cy="596" r="18" fill="#F7F3EB"/>
+                  <circle cx="162" cy="604" r="15" fill="#F7F3EB"/>
+                  <rect x="108" y="592" width="26" height="24" rx="12" fill="#635B52"/>
+                  <circle cx="118" cy="602" r="2.4" fill="#F7F3EB"/>
+                  <circle cx="122" cy="590" r="7" fill="#F7F3EB"/>
+                </g>
+              </svg>
+
+              <!-- Quiet Parent Gate Drawer Preview -->
+              <div class="drawer-scrim" onclick="setDrawer(false)"></div>
+              <div class="parent-drawer" role="dialog" aria-label="Parent Settings">
+                <div class="drawer-grabber"></div>
+                <div class="drawer-header">
+                  <h3 class="drawer-title">Parent Settings</h3>
+                  <button class="drawer-done-btn" onclick="setDrawer(false)">Done</button>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Dim Airplane Cabin</div>
+                    <div class="setting-desc">Lock zero-glare dark palette</div>
+                  </div>
+                  <button class="calm-switch on" onclick="toggleCalmSwitch(this, 'Dim Airplane Cabin')" aria-label="Dim Airplane Cabin"></button>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Gentle Acoustic Audio</div>
+                    <div class="setting-desc">Soft wood &amp; marimba (≤ -12 LUFS)</div>
+                  </div>
+                  <button class="calm-switch on" onclick="toggleCalmSwitch(this, 'Gentle Acoustic Audio')" aria-label="Gentle Acoustic Audio"></button>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Soft Tactile Haptics</div>
+                    <div class="setting-desc">Subtle wooden snap feedback</div>
+                  </div>
+                  <button class="calm-switch" onclick="toggleCalmSwitch(this, 'Soft Tactile Haptics')" aria-label="Soft Tactile Haptics"></button>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Calm Session Boundary</div>
+                    <div class="setting-desc">15 min • Quiet wind-down (no clock)</div>
+                  </div>
+                  <button class="calm-switch on" onclick="toggleCalmSwitch(this, 'Calm Session Boundary (15 min)')" aria-label="Calm Session Boundary"></button>
+                </div>
+
+                <div class="drawer-footer-caption">100% Offline • Zero Tracking • v1.0</div>
+              </div>
+            </div>
+
+            <div class="home-indicator-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MOCKUP 5: "ANIMALS ARE RESTING" WIND-DOWN & CALM BLOCKER
+         ============================================================ -->
+    <section class="mockup-column">
+      <div class="mockup-meta">
+        <div>
+          <div class="mockup-label">5. Animals Are Resting Blocker</div>
+          <div class="mockup-sublabel">2-Min Moon Cue • #24211E • Hold 2.0s Lock</div>
+        </div>
+        <div class="mini-toggle">
+          <button id="resting-cue-btn" onclick="setRestingState('cue')">2m Cue</button>
+          <button class="active" id="resting-blocker-btn" onclick="setRestingState('blocker')">Resting</button>
+        </div>
+      </div>
+
+      <div class="phone-outer">
+        <div class="phone-chassis">
+          <div class="phone-screen theme-dark" id="resting-phone">
+            <div class="status-bar" id="resting-status-bar">
+              <span>9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+                <svg width="22" height="12" viewBox="0 0 22 12" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="18.5" height="10.5" rx="3" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="2.5" width="13" height="7" rx="1.5" fill="currentColor"/><rect x="20" y="4" width="1.8" height="4" rx="0.9" fill="currentColor"/></svg>
+              </div>
+            </div>
+
+            <div class="resting-stage blocker-active" id="resting-stage">
+              <!-- LAYER A: 2-Minute Quiet Wind-Down Cue (Active Playfield + Static 24pt Moon @ 40% inkMuted) -->
+              <div class="winddown-moon-cue" title="Quiet 2-minute wind-down cue (40% inkMuted, zero pulse, zero countdown)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M16.5 14.8C15.6 15.2 14.6 15.4 13.5 15.4C9.9 15.4 7 12.5 7 8.9C7 7.1 7.7 5.5 8.9 4.3C5.8 5.2 3.5 8.1 3.5 11.5C3.5 15.6 6.9 19 11 19C13.9 19 16.4 17.3 17.6 14.8H16.5Z" fill="currentColor"/>
+                  <path d="M15.2 5.2H18.4L15.4 8.2H18.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M18.8 9.6H21L19 11.6H21.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <!-- Quiet Top-Leading Home Button on the Wind-Down Playfield -->
+              <div class="calm-home-hit" style="pointer-events:none;">
+                <span class="calm-home-visual">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 11L12 4.5L20 11"/>
+                    <path d="M6.5 9.5V18.5C6.5 19.3 7.2 20 8 20H16C16.8 20 17.5 19.3 17.5 18.5V9.5"/>
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Calm Meadow Scene behind the 2-minute cue (zero numeric countdown, zero flashing) -->
+              <svg width="393" height="798" viewBox="0 0 393 798" fill="none" style="display:block;">
+                <rect width="393" height="798" fill="#DCE5EB"/>
+                <circle cx="316" cy="96" r="34" fill="#EFE7D4"/>
+                <circle cx="316" cy="96" r="24" fill="#B89D68" fill-opacity="0.55"/>
+                <path d="M-20 356C64 288 184 284 276 326C330 350 374 348 415 324V540H-20V356Z" fill="#DDE6DF"/>
+                <path d="M-20 412C72 366 218 372 393 418V580H-20V412Z" fill="#76947D" fill-opacity="0.45"/>
+                <rect x="0" y="478" width="393" height="320" fill="#EFE7D4"/>
+                <path d="M0 478C110 452 280 454 393 484V530H0V478Z" fill="#DDE6DF"/>
+                <!-- Quiet Wooden Barn -->
+                <ellipse cx="268" cy="482" rx="84" ry="11" fill="#38332E" fill-opacity="0.06"/>
+                <path d="M200 372L262 312C265.5 308.5 270.5 308.5 274 312L336 372V470C336 476.6 330.6 482 324 482H212C205.4 482 200 476.6 200 470V372Z" fill="#B8806E"/>
+                <path d="M188 374L262 303C265.5 299.5 270.5 299.5 274 303L348 374" stroke="#8C5F51" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="252" y="344" width="30" height="30" rx="8" fill="#EFE7D4"/>
+                <rect x="238" y="402" width="60" height="80" rx="10" fill="#EEDCD5"/>
+                <path d="M268 402V482" stroke="#B8806E" stroke-width="4"/>
+                <!-- Calm Wooden Sheep -->
+                <ellipse cx="122" cy="512" rx="40" ry="7" fill="#38332E" fill-opacity="0.06"/>
+                <rect x="100" y="486" width="9" height="24" rx="4.5" fill="#635B52"/>
+                <rect x="132" y="486" width="9" height="24" rx="4.5" fill="#635B52"/>
+                <circle cx="100" cy="470" r="21" fill="#F7F3EB"/>
+                <circle cx="122" cy="460" r="23" fill="#F7F3EB"/>
+                <circle cx="141" cy="472" r="20" fill="#F7F3EB"/>
+                <circle cx="121" cy="480" r="21" fill="#F7F3EB"/>
+                <rect x="74" y="454" width="33" height="30" rx="15" fill="#635B52"/>
+                <circle cx="85" cy="467" r="2.8" fill="#F7F3EB"/>
+                <circle cx="91" cy="452" r="8.5" fill="#F7F3EB"/>
+              </svg>
+
+              <!-- LAYER B: FULL-SCREEN DIM CABIN CALM BLOCKER (#24211E, 600ms cross-dissolve) -->
+              <div class="calm-blocker-layer" id="calm-blocker-layer" onclick="tapRestingCanvas(event)">
+                <!-- Quiet Top-Trailing 2.0s Hold Parent Gate Trigger -->
+                <div class="blocker-header">
+                  <button
+                    class="blocker-gate-btn"
+                    id="blocker-gate-btn"
+                    title="Press and hold 2.0s for Parent Gate unlock"
+                    aria-label="Parent Gate — hold 2 seconds to unlock"
+                    onpointerdown="startBlockerHold(event)"
+                    onpointerup="cancelBlockerHold()"
+                    onpointerleave="cancelBlockerHold()"
+                    onpointercancel="cancelBlockerHold()"
+                    onclick="event.stopPropagation()"
+                  >
+                    <svg class="blocker-hold-ring" viewBox="0 0 40 40" aria-hidden="true">
+                      <circle class="blocker-hold-progress" cx="20" cy="20" r="18"/>
+                    </svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="5" y="11" width="14" height="10" rx="3"/>
+                      <path d="M8 11V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V11"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Centered Single Sleeping Wooden-Toy Fox + Calm Typography (Zero Interactive Toys) -->
+                <div class="blocker-center">
+                  <div class="blocker-illustration">
+                    <svg width="204" height="176" viewBox="0 0 204 176" fill="none" aria-label="Sleeping wooden fox">
+                      <!-- Quiet crescent moon resting gently above (static, soft ochre @ 55%) -->
+                      <path d="M156 20C147.2 20 140.5 27.1 140.5 35.8C140.5 44.5 147.2 51.6 156 51.6C159.1 51.6 162 50.6 164.4 49.1C161.4 55 155.3 59 148.3 59C138.4 59 130.5 51.1 130.5 41.2C130.5 31.3 138.4 23.4 148.3 23.4C151.1 23.4 153.7 24 156 25.2V20Z" fill="#C2A874" fill-opacity="0.58"/>
+                      <!-- Soft resting wooden-rug pebble base -->
+                      <ellipse cx="102" cy="146" rx="76" ry="15" fill="#302C28"/>
+                      <!-- Curled sleeping fox body (matte muted clay #C28B79) -->
+                      <path d="M40 128C40 96 67 74 104 74C139 74 166 96 166 126C166 140 154 148 134 148H68C51 148 40 141 40 128Z" fill="#C28B79"/>
+                      <!-- Soft darker inner fold -->
+                      <path d="M58 130C66 112 86 104 114 106C136 108 150 118 154 132" stroke="#9A6A5B" stroke-width="3" stroke-linecap="round" stroke-opacity="0.5"/>
+                      <!-- Curled bushy tail tucked around front -->
+                      <path d="M104 148C136 148 164 139 167 120C169 107 157 99 144 104C132 109 124 123 106 126C95 128 89 135 92 142C94 146 98 148 104 148Z" fill="#C28B79"/>
+                      <!-- Warm parchment tail tip (zero glare #DCD4C7) -->
+                      <path d="M92 142C90 135 96 128 107 126C113 125 117 129 116 135C115 142 108 148 100 148C95 148 93 145 92 142Z" fill="#DCD4C7"/>
+                      <!-- Sleeping head resting calmly on paws -->
+                      <g>
+                        <!-- Soft folded ears -->
+                        <path d="M52 102L46 80C45.3 77.5 48.2 75.7 50.4 77.2L69 89Z" fill="#C28B79"/>
+                        <path d="M53 96L49.5 84L61 91Z" fill="#9A6A5B"/>
+                        <path d="M96 98L102 77C102.7 74.5 99.8 72.7 97.6 74.2L79 86Z" fill="#C28B79"/>
+                        <path d="M94 93L97.5 81L86 88Z" fill="#9A6A5B"/>
+                        <!-- Rounded head -->
+                        <rect x="44" y="88" width="60" height="44" rx="22" fill="#C28B79"/>
+                        <!-- Soft parchment cheeks -->
+                        <path d="M44 111C44 104 52 104 59 112C64 118 66 132 66 132H58C49 132 44 123 44 111Z" fill="#DCD4C7"/>
+                        <path d="M104 111C104 104 96 104 89 112C84 118 82 132 82 132H90C99 132 104 123 104 111Z" fill="#DCD4C7"/>
+                        <!-- Peaceful closed curved eyes -->
+                        <path d="M56 108C58.5 111.5 63.5 111.5 66 108" stroke="#24211E" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M82 108C84.5 111.5 89.5 111.5 92 108" stroke="#24211E" stroke-width="2.6" stroke-linecap="round"/>
+                        <!-- Tiny resting nose -->
+                        <ellipse cx="74" cy="121" rx="4.5" ry="3.2" fill="#24211E"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <p class="blocker-copy-primary">All done for now</p>
+                  <p class="blocker-copy-secondary">The animals are resting</p>
+                </div>
+
+                <!-- Parent-Only Unlock Sheet (only opens after full 2.0s hold) -->
+                <div class="blocker-unlock-scrim" onclick="closeBlockerUnlock(event)"></div>
+                <div class="blocker-unlock-sheet" role="dialog" aria-label="Parent Unlock" onclick="event.stopPropagation()">
+                  <div class="dark-grabber"></div>
+                  <h3 class="dark-sheet-title">Session Complete</h3>
+                  <p class="dark-sheet-sub">Unlocked via 2.0s parent hold</p>
+                  <div class="dark-sheet-actions">
+                    <button class="dark-sheet-btn primary" onclick="unlockAndExtend()">Add 10 Quiet Minutes</button>
+                    <button class="dark-sheet-btn" onclick="closeBlockerUnlock(event)">Keep Resting</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="home-indicator-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MOCKUP 6: IPAD LANDSCAPE TRAY-TABLE SHELF (1180 x 820 pt)
+         ============================================================ -->
+    <div class="ipad-row">
+      <section class="ipad-column">
+        <div class="ipad-meta">
+          <div>
+            <div class="mockup-label">6. iPad Landscape Tray-Table Shelf</div>
+            <div class="mockup-sublabel">1180×820pt • 960pt centered reach • 28pt corners • 40pt margins • 24pt gutters</div>
+          </div>
+          <div class="ipad-controls-wrap">
+            <div class="mini-toggle" role="group" aria-label="iPad Columns">
+              <button class="active" id="ipad-cols-3" onclick="setIpadCols(3, this)">3-Col Shelf</button>
+              <button id="ipad-cols-4" onclick="setIpadCols(4, this)">4-Col Grid</button>
+            </div>
+            <div class="mini-toggle" role="group" aria-label="iPad Theme">
+              <button class="active" id="ipad-mode-light" onclick="setIpadTheme('light', this)">Day</button>
+              <button id="ipad-mode-dark" onclick="setIpadTheme('dark', this)">Cabin Dark</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ipad-outer">
+          <div class="ipad-chassis">
+            <div class="ipad-screen theme-light" id="ipad-screen">
+              <!-- Clean iPadOS Status Bar (Airplane Mode + Battery, zero Dynamic Island) -->
+              <div class="ipad-status-bar">
+                <span>9:41 AM</span>
+                <div class="status-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                  </svg>
+                  <svg width="24" height="12" viewBox="0 0 22 12" fill="none" aria-hidden="true">
+                    <rect x="0.75" y="0.75" width="18.5" height="10.5" rx="3" stroke="currentColor" stroke-width="1.3"/>
+                    <rect x="2.5" y="2.5" width="14" height="7" rx="1.5" fill="currentColor"/>
+                    <rect x="20" y="4" width="1.8" height="4" rx="0.9" fill="currentColor"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Quiet 56pt Header with Top-Trailing Parent Gate (24pt inset) -->
+              <div class="ipad-header">
+                <button class="parent-gate-btn" title="Hold 2.0s for Parent Gate" onclick="announce('iPad Tray-Table Parent Gate — top-trailing 24pt inset, 2.0s hold')">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="4" y1="6" x2="20" y2="6"/>
+                    <circle cx="9" cy="6" r="2.2" fill="currentColor"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/>
+                    <circle cx="15" cy="12" r="2.2" fill="currentColor"/>
+                    <line x1="4" y1="18" x2="20" y2="18"/>
+                    <circle cx="11" cy="18" r="2.2" fill="currentColor"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Centered 960pt Reach Envelope • 40pt Margins • 24pt Gutters -->
+              <div class="ipad-shelf-stage">
+                <div class="ipad-shelf-container">
+                  <div class="ipad-tile-grid" id="ipad-tile-grid">
+                    <!-- Tile 1: Quiet Farm -->
+                    <div class="ipad-tile wash-terracotta" onclick="tapTile('Quiet Farm (iPad Tray-Table)')">
+                      <div class="ipad-tile-art">
+                        <svg class="svg-light" viewBox="0 0 112 112" fill="none">
+                          <ellipse cx="56" cy="94" rx="42" ry="6" fill="#38332E" fill-opacity="0.07"/>
+                          <path d="M26 52L48 30C50 28 53 28 55 30L77 52V88C77 90.5 75 92 72.5 92H30.5C28 92 26 90.5 26 88V52Z" fill="#B8806E"/>
+                          <path d="M21 53L48 27C50 25 53 25 55 27L82 53" stroke="#8C5F51" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                          <rect x="45.5" y="42" width="12" height="12" rx="4" fill="#EFE7D4"/>
+                          <rect x="40.5" y="63" width="22" height="29" rx="6" fill="#EEDCD5"/>
+                          <path d="M51.5 63V92" stroke="#B8806E" stroke-width="2.2"/>
+                          <rect x="65" y="83" width="4.5" height="11" rx="2.2" fill="#635B52"/>
+                          <rect x="77" y="83" width="4.5" height="11" rx="2.2" fill="#635B52"/>
+                          <circle cx="67" cy="76" r="10" fill="#F7F3EB"/>
+                          <circle cx="75" cy="72" r="10.5" fill="#F7F3EB"/>
+                          <circle cx="82" cy="77" r="9.5" fill="#F7F3EB"/>
+                          <circle cx="74" cy="80" r="9.5" fill="#F7F3EB"/>
+                          <rect x="55" y="69" width="15" height="14" rx="7" fill="#635B52"/>
+                          <circle cx="60.5" cy="75" r="1.6" fill="#F7F3EB"/>
+                          <circle cx="63" cy="68.5" r="4" fill="#F7F3EB"/>
+                        </svg>
+                        <svg class="svg-dark" viewBox="0 0 112 112" fill="none">
+                          <path d="M26 52L48 30C50 28 53 28 55 30L77 52V88C77 90.5 75 92 72.5 92H30.5C28 92 26 90.5 26 88V52Z" fill="#C28B79"/>
+                          <path d="M21 53L48 27C50 25 53 25 55 27L82 53" stroke="#9A6A5B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                          <rect x="45.5" y="42" width="12" height="12" rx="4" fill="#3B3427"/>
+                          <rect x="40.5" y="63" width="22" height="29" rx="6" fill="#4B3933"/>
+                          <path d="M51.5 63V92" stroke="#C28B79" stroke-width="2.2"/>
+                          <rect x="65" y="83" width="4.5" height="11" rx="2.2" fill="#7D756B"/>
+                          <rect x="77" y="83" width="4.5" height="11" rx="2.2" fill="#7D756B"/>
+                          <circle cx="67" cy="76" r="10" fill="#DCD4C7"/>
+                          <circle cx="75" cy="72" r="10.5" fill="#DCD4C7"/>
+                          <circle cx="82" cy="77" r="9.5" fill="#DCD4C7"/>
+                          <circle cx="74" cy="80" r="9.5" fill="#DCD4C7"/>
+                          <rect x="55" y="69" width="15" height="14" rx="7" fill="#5A534B"/>
+                          <circle cx="60.5" cy="75" r="1.6" fill="#E6DFD3"/>
+                          <circle cx="63" cy="68.5" r="4" fill="#DCD4C7"/>
+                        </svg>
+                      </div>
+                      <div class="tile-title">Quiet Farm</div>
+                    </div>
+
+                    <!-- Tile 2: Forest Friends -->
+                    <div class="ipad-tile wash-sage" onclick="tapTile('Forest Friends (iPad Tray-Table)')">
+                      <div class="ipad-tile-art">
+                        <svg class="svg-light" viewBox="0 0 112 112" fill="none">
+                          <ellipse cx="56" cy="95" rx="40" ry="6" fill="#38332E" fill-opacity="0.07"/>
+                          <rect x="33" y="76" width="8" height="17" rx="3" fill="#8C735B"/>
+                          <path d="M37 25L56 54C57.5 56.3 55.8 59.5 53 59.5H21C18.2 59.5 16.5 56.3 18 54L37 25Z" fill="#76947D"/>
+                          <path d="M37 42L59 75C60.5 77.3 58.8 80.5 56 80.5H18C15.2 80.5 13.5 77.3 15 75L37 42Z" fill="#64816B"/>
+                          <path d="M77 88C88 88 94 81 91 72C88.5 64.5 80 68 78 75" fill="#B8806E"/>
+                          <circle cx="89" cy="73" r="4.5" fill="#F7F3EB"/>
+                          <rect x="54" y="64" width="26" height="29" rx="13" fill="#B8806E"/>
+                          <ellipse cx="66" cy="81" rx="8" ry="10" fill="#F7F3EB"/>
+                          <path d="M55 54L58 41C58.6 39 61.3 39 62.3 40.8L67 50Z" fill="#B8806E"/>
+                          <path d="M79 54L76 41C75.4 39 72.7 39 71.7 40.8L67 50Z" fill="#B8806E"/>
+                          <rect x="51" y="48" width="32" height="23" rx="11.5" fill="#B8806E"/>
+                          <path d="M51 60C51 56 56 56 60 61C63 64.5 64 71 64 71H59C54 71 51 66.5 51 60Z" fill="#F7F3EB"/>
+                          <path d="M83 60C83 56 78 56 74 61C71 64.5 70 71 70 71H75C80 71 83 66.5 83 60Z" fill="#F7F3EB"/>
+                          <circle cx="61" cy="59" r="1.9" fill="#38332E"/>
+                          <circle cx="73" cy="59" r="1.9" fill="#38332E"/>
+                          <ellipse cx="67" cy="65" rx="3" ry="2.2" fill="#38332E"/>
+                        </svg>
+                        <svg class="svg-dark" viewBox="0 0 112 112" fill="none">
+                          <rect x="33" y="76" width="8" height="17" rx="3" fill="#6E5B49"/>
+                          <path d="M37 25L56 54C57.5 56.3 55.8 59.5 53 59.5H21C18.2 59.5 16.5 56.3 18 54L37 25Z" fill="#82A189"/>
+                          <path d="M37 42L59 75C60.5 77.3 58.8 80.5 56 80.5H18C15.2 80.5 13.5 77.3 15 75L37 42Z" fill="#6C8A73"/>
+                          <path d="M77 88C88 88 94 81 91 72C88.5 64.5 80 68 78 75" fill="#C28B79"/>
+                          <circle cx="89" cy="73" r="4.5" fill="#DCD4C7"/>
+                          <rect x="54" y="64" width="26" height="29" rx="13" fill="#C28B79"/>
+                          <ellipse cx="66" cy="81" rx="8" ry="10" fill="#DCD4C7"/>
+                          <path d="M55 54L58 41C58.6 39 61.3 39 62.3 40.8L67 50Z" fill="#C28B79"/>
+                          <path d="M79 54L76 41C75.4 39 72.7 39 71.7 40.8L67 50Z" fill="#C28B79"/>
+                          <rect x="51" y="48" width="32" height="23" rx="11.5" fill="#C28B79"/>
+                          <path d="M51 60C51 56 56 56 60 61C63 64.5 64 71 64 71H59C54 71 51 66.5 51 60Z" fill="#DCD4C7"/>
+                          <path d="M83 60C83 56 78 56 74 61C71 64.5 70 71 70 71H75C80 71 83 66.5 83 60Z" fill="#DCD4C7"/>
+                          <circle cx="61" cy="59" r="1.9" fill="#24211E"/>
+                          <circle cx="73" cy="59" r="1.9" fill="#24211E"/>
+                          <ellipse cx="67" cy="65" rx="3" ry="2.2" fill="#24211E"/>
+                        </svg>
+                      </div>
+                      <div class="tile-title">Forest Friends</div>
+                    </div>
+
+                    <!-- Tile 3: Meadow Sorter -->
+                    <div class="ipad-tile wash-sky" onclick="tapTile('Meadow Sorter (iPad Tray-Table)')">
+                      <div class="ipad-tile-art">
+                        <svg class="svg-light" viewBox="0 0 112 112" fill="none">
+                          <ellipse cx="56" cy="82" rx="44" ry="15" fill="#7393A8" fill-opacity="0.42"/>
+                          <ellipse cx="56" cy="83" rx="33" ry="9" fill="#7393A8" fill-opacity="0.32"/>
+                          <ellipse cx="83" cy="79" rx="10" ry="4.5" fill="#76947D"/>
+                          <path d="M27 65C27 57 35 55 43 56H66C74 56 80 62 80 70C80 78 72 82 55 82C38 82 27 77 27 65Z" fill="#B89D68"/>
+                          <path d="M40 65C40 61 45 60 54 61C60 62 63 66 61 70C59 74 47 74 42 71C40 69.5 40 67.5 40 65Z" fill="#EFE7D4" fill-opacity="0.65"/>
+                          <circle cx="66" cy="46" r="14" fill="#B89D68"/>
+                          <rect x="76" y="45" width="13" height="7" rx="3.5" fill="#B8806E"/>
+                          <circle cx="70" cy="44" r="2.1" fill="#38332E"/>
+                        </svg>
+                        <svg class="svg-dark" viewBox="0 0 112 112" fill="none">
+                          <ellipse cx="56" cy="82" rx="44" ry="15" fill="#81A0B5" fill-opacity="0.34"/>
+                          <ellipse cx="56" cy="83" rx="33" ry="9" fill="#81A0B5" fill-opacity="0.28"/>
+                          <ellipse cx="83" cy="79" rx="10" ry="4.5" fill="#82A189"/>
+                          <path d="M27 65C27 57 35 55 43 56H66C74 56 80 62 80 70C80 78 72 82 55 82C38 82 27 77 27 65Z" fill="#C2A874"/>
+                          <path d="M40 65C40 61 45 60 54 61C60 62 63 66 61 70C59 74 47 74 42 71C40 69.5 40 67.5 40 65Z" fill="#3B3427" fill-opacity="0.45"/>
+                          <circle cx="66" cy="46" r="14" fill="#C2A874"/>
+                          <rect x="76" y="45" width="13" height="7" rx="3.5" fill="#C28B79"/>
+                          <circle cx="70" cy="44" r="2.1" fill="#24211E"/>
+                        </svg>
+                      </div>
+                      <div class="tile-title">Meadow Sorter</div>
+                    </div>
+
+                    <!-- Tile 4: Sleepy Owls -->
+                    <div class="ipad-tile wash-plum" onclick="tapTile('Sleepy Owls (iPad Tray-Table)')">
+                      <div class="ipad-tile-art">
+                        <svg class="svg-light" viewBox="0 0 112 112" fill="none">
+                          <path d="M84 23C76.5 23 71 29 71 36.5C71 44 76.5 50 84 50C86.6 50 89 49.2 91 47.9C88.5 52.8 83.4 56 77.5 56C69.2 56 62.5 49.3 62.5 41C62.5 32.7 69.2 26 77.5 26C79.9 26 82.1 26.5 84 27.5V23Z" fill="#B89D68"/>
+                          <path d="M18 88C38 83 72 83 94 87" stroke="#8C735B" stroke-width="7" stroke-linecap="round"/>
+                          <ellipse cx="86" cy="79" rx="7" ry="4" transform="rotate(-24 86 79)" fill="#76947D"/>
+                          <circle cx="38" cy="41" r="6" fill="#8F7894"/>
+                          <circle cx="62" cy="41" r="6" fill="#8F7894"/>
+                          <rect x="30" y="39" width="40" height="46" rx="20" fill="#8F7894"/>
+                          <ellipse cx="50" cy="69" rx="13" ry="12" fill="#F7F3EB"/>
+                          <circle cx="42" cy="52" r="7.5" fill="#F7F3EB"/>
+                          <circle cx="58" cy="52" r="7.5" fill="#F7F3EB"/>
+                          <path d="M38.5 52.5C40 54.5 44 54.5 45.5 52.5" stroke="#38332E" stroke-width="2.2" stroke-linecap="round"/>
+                          <path d="M54.5 52.5C56 54.5 60 54.5 61.5 52.5" stroke="#38332E" stroke-width="2.2" stroke-linecap="round"/>
+                          <path d="M47 56L50 60.5L53 56H47Z" fill="#B89D68"/>
+                        </svg>
+                        <svg class="svg-dark" viewBox="0 0 112 112" fill="none">
+                          <path d="M84 23C76.5 23 71 29 71 36.5C71 44 76.5 50 84 50C86.6 50 89 49.2 91 47.9C88.5 52.8 83.4 56 77.5 56C69.2 56 62.5 49.3 62.5 41C62.5 32.7 69.2 26 77.5 26C79.9 26 82.1 26.5 84 27.5V23Z" fill="#C2A874"/>
+                          <path d="M18 88C38 83 72 83 94 87" stroke="#6E5B49" stroke-width="7" stroke-linecap="round"/>
+                          <ellipse cx="86" cy="79" rx="7" ry="4" transform="rotate(-24 86 79)" fill="#82A189"/>
+                          <circle cx="38" cy="41" r="6" fill="#9E87A3"/>
+                          <circle cx="62" cy="41" r="6" fill="#9E87A3"/>
+                          <rect x="30" y="39" width="40" height="46" rx="20" fill="#9E87A3"/>
+                          <ellipse cx="50" cy="69" rx="13" ry="12" fill="#DCD4C7"/>
+                          <circle cx="42" cy="52" r="7.5" fill="#DCD4C7"/>
+                          <circle cx="58" cy="52" r="7.5" fill="#DCD4C7"/>
+                          <path d="M38.5 52.5C40 54.5 44 54.5 45.5 52.5" stroke="#24211E" stroke-width="2.2" stroke-linecap="round"/>
+                          <path d="M54.5 52.5C56 54.5 60 54.5 61.5 52.5" stroke="#24211E" stroke-width="2.2" stroke-linecap="round"/>
+                          <path d="M47 56L50 60.5L53 56H47Z" fill="#C2A874"/>
+                        </svg>
+                      </div>
+                      <div class="tile-title">Sleepy Owls</div>
+                    </div>
+
+                    <!-- Tile 5: Pond Turtles (Wooden Turtle in Ochre Tint) -->
+                    <div class="ipad-tile wash-ochre" onclick="tapTile('Pond Turtles (iPad Tray-Table)')">
+                      <div class="ipad-tile-art">
+                        <svg class="svg-light" viewBox="0 0 112 112" fill="none">
+                          <ellipse cx="56" cy="86" rx="42" ry="8" fill="#38332E" fill-opacity="0.06"/>
+                          <rect x="30" y="71" width="12" height="14" rx="6" fill="#B89D68"/>
+                          <rect x="64" y="71" width="12" height="14" rx="6" fill="#B89D68"/>
+                          <circle cx="84" cy="63" r="11" fill="#B89D68"/>
+                          <circle cx="88" cy="61" r="2" fill="#38332E"/>
+                          <path d="M22 72C22 50 37 38 54 38C71 38 82 50 82 72C82 76 79 78 75 78H29C25 78 22 76 22 72Z" fill="#76947D"/>
+                          <path d="M34 72C34 59 43 52 53 52C63 52 70 59 70 72" stroke="#DDE6DF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.55"/>
+                        </svg>
+                        <svg class="svg-dark" viewBox="0 0 112 112" fill="none">
+                          <rect x="30" y="71" width="12" height="14" rx="6" fill="#C2A874"/>
+                          <rect x="64" y="71" width="12" height="14" rx="6" fill="#C2A874"/>
+                          <circle cx="84" cy="63" r="11" fill="#C2A874"/>
+                          <circle cx="88" cy="61" r="2" fill="#24211E"/>
+                          <path d="M22 72C22 50 37 38 54 38C71 38 82 50 82 72C82 76 79 78 75 78H29C25 78 22 76 22 72Z" fill="#82A189"/>
+                          <path d="M34 72C34 59 43 52 53 52C63 52 70 59 70 72" stroke="#2C362E" stroke-width="3" stroke-linecap="round" stroke-opacity="0.5"/>
+                        </svg>
+                      </div>
+                      <div class="tile-title">Pond Turtles</div>
+                    </div>
+
+                    <!-- Tile 6: Gentle Whales (Wooden Whale in Sky Tint) -->
+                    <div class="ipad-tile wash-sky" onclick="tapTile('Gentle Whales (iPad Tray-Table)')">
+                      <div class="ipad-tile-art">
+                        <svg class="svg-light" viewBox="0 0 112 112" fill="none">
+                          <path d="M18 82C34 76 52 76 68 82C80 86 90 85 96 81" stroke="#7393A8" stroke-width="4" stroke-linecap="round" stroke-opacity="0.4"/>
+                          <path d="M22 65C22 46 37 36 56 36C74 36 86 48 86 64C86 73 79 78 66 78H36C27 78 22 73 22 65Z" fill="#7393A8"/>
+                          <path d="M84 62L96 52C98 50.5 100 52 99 54.5L94 64L99 72C100 74.5 98 76 96 74.5L84 66Z" fill="#7393A8"/>
+                          <path d="M26 71C32 66 44 65 56 68C63 70 68 74 66 78H36C30 78 26 75 26 71Z" fill="#F7F3EB"/>
+                          <circle cx="38" cy="57" r="2.2" fill="#38332E"/>
+                        </svg>
+                        <svg class="svg-dark" viewBox="0 0 112 112" fill="none">
+                          <path d="M18 82C34 76 52 76 68 82C80 86 90 85 96 81" stroke="#81A0B5" stroke-width="4" stroke-linecap="round" stroke-opacity="0.35"/>
+                          <path d="M22 65C22 46 37 36 56 36C74 36 86 48 86 64C86 73 79 78 66 78H36C27 78 22 73 22 65Z" fill="#81A0B5"/>
+                          <path d="M84 62L96 52C98 50.5 100 52 99 54.5L94 64L99 72C100 74.5 98 76 96 74.5L84 66Z" fill="#81A0B5"/>
+                          <path d="M26 71C32 66 44 65 56 68C63 70 68 74 66 78H36C30 78 26 75 26 71Z" fill="#DCD4C7"/>
+                          <circle cx="38" cy="57" r="2.2" fill="#24211E"/>
+                        </svg>
+                      </div>
+                      <div class="tile-title">Gentle Whales</div>
+                    </div>
+
+                    <!-- Tile 7 (4-Col Grid): Cozy Bears -->
+                    <div class="ipad-tile wash-terracotta extra-col4-tile" onclick="tapTile('Cozy Bears (iPad Tray-Table)')">
+                      <div class="ipad-tile-art">
+                        <svg class="svg-light" viewBox="0 0 112 112" fill="none">
+                          <circle cx="36" cy="40" r="10" fill="#8C735B"/>
+                          <circle cx="76" cy="40" r="10" fill="#8C735B"/>
+                          <rect x="30" y="38" width="52" height="50" rx="26" fill="#8C735B"/>
+                          <ellipse cx="56" cy="69" rx="15" ry="12" fill="#F7F3EB"/>
+                          <circle cx="46" cy="56" r="2.3" fill="#38332E"/>
+                          <circle cx="66" cy="56" r="2.3" fill="#38332E"/>
+                          <ellipse cx="56" cy="65" rx="4.5" ry="3.2" fill="#38332E"/>
+                        </svg>
+                        <svg class="svg-dark" viewBox="0 0 112 112" fill="none">
+                          <circle cx="36" cy="40" r="10" fill="#9A7E66"/>
+                          <circle cx="76" cy="40" r="10" fill="#9A7E66"/>
+                          <rect x="30" y="38" width="52" height="50" rx="26" fill="#9A7E66"/>
+                          <ellipse cx="56" cy="69" rx="15" ry="12" fill="#DCD4C7"/>
+                          <circle cx="46" cy="56" r="2.3" fill="#24211E"/>
+                          <circle cx="66" cy="56" r="2.3" fill="#24211E"/>
+                          <ellipse cx="56" cy="65" rx="4.5" ry="3.2" fill="#24211E"/>
+                        </svg>
+                      </div>
+                      <div class="tile-title">Cozy Bears</div>
+                    </div>
+
+                    <!-- Tile 8 (4-Col Grid): Garden Snails -->
+                    <div class="ipad-tile wash-sage extra-col4-tile" onclick="tapTile('Garden Snails (iPad Tray-Table)')">
+                      <div class="ipad-tile-art">
+                        <svg class="svg-light" viewBox="0 0 112 112" fill="none">
+                          <rect x="24" y="68" width="66" height="16" rx="8" fill="#B89D68"/>
+                          <circle cx="80" cy="60" r="10" fill="#B89D68"/>
+                          <path d="M77 51L75 43M84 51L86 43" stroke="#B89D68" stroke-width="3" stroke-linecap="round"/>
+                          <circle cx="75" cy="42" r="2.5" fill="#B89D68"/>
+                          <circle cx="86" cy="42" r="2.5" fill="#B89D68"/>
+                          <circle cx="83" cy="59" r="1.8" fill="#38332E"/>
+                          <circle cx="49" cy="57" r="21" fill="#B8806E"/>
+                          <path d="M49 46C55 46 59 51 59 57C59 63 54 67 48 67C43 67 40 63 40 58C40 54 43 51 47 51" stroke="#EEDCD5" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <svg class="svg-dark" viewBox="0 0 112 112" fill="none">
+                          <rect x="24" y="68" width="66" height="16" rx="8" fill="#C2A874"/>
+                          <circle cx="80" cy="60" r="10" fill="#C2A874"/>
+                          <path d="M77 51L75 43M84 51L86 43" stroke="#C2A874" stroke-width="3" stroke-linecap="round"/>
+                          <circle cx="75" cy="42" r="2.5" fill="#C2A874"/>
+                          <circle cx="86" cy="42" r="2.5" fill="#C2A874"/>
+                          <circle cx="83" cy="59" r="1.8" fill="#24211E"/>
+                          <circle cx="49" cy="57" r="21" fill="#C28B79"/>
+                          <path d="M49 46C55 46 59 51 59 57C59 63 54 67 48 67C43 67 40 63 40 58C40 54 43 51 47 51" stroke="#3D2E29" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                      <div class="tile-title">Garden Snails</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ipad-home-indicator"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Verified Token Palette Reference -->
+  <section class="token-strip" aria-label="Verified Color Tokens">
+    <h2>Verified Dual-Mode Color Tokens (Daylight Calm / Dim Airplane Cabin) — Max Accent HSB Sat ≤ 45%</h2>
+    <div class="swatch-grid">
+      <div class="swatch-item">
+        <div class="swatch-dual"><span style="background:#EFE9DD"></span><span style="background:#24211E"></span></div>
+        <div class="swatch-meta"><div class="swatch-name">canvasPrimary</div><div class="swatch-hex">#EFE9DD / #24211E</div></div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-dual"><span style="background:#F7F3EB"></span><span style="background:#302C28"></span></div>
+        <div class="swatch-meta"><div class="swatch-name">surfaceTile</div><div class="swatch-hex">#F7F3EB / #302C28</div></div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-dual"><span style="background:#E4DCCE"></span><span style="background:#3B3631"></span></div>
+        <div class="swatch-meta"><div class="swatch-name">surfaceSubtle</div><div class="swatch-hex">#E4DCCE / #3B3631</div></div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-dual"><span style="background:#38332E"></span><span style="background:#E6DFD3"></span></div>
+        <div class="swatch-meta"><div class="swatch-name">inkPrimary</div><div class="swatch-hex">#38332E / #E6DFD3</div></div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-dual"><span style="background:#76947D"></span><span style="background:#82A189"></span></div>
+        <div class="swatch-meta"><div class="swatch-name">accentSage</div><div class="swatch-hex">#76947D / #82A189</div></div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-dual"><span style="background:#7393A8"></span><span style="background:#81A0B5"></span></div>
+        <div class="swatch-meta"><div class="swatch-name">accentDustySky</div><div class="swatch-hex">#7393A8 / #81A0B5</div></div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-dual"><span style="background:#B8806E"></span><span style="background:#C28B79"></span></div>
+        <div class="swatch-meta"><div class="swatch-name">accentTerracotta</div><div class="swatch-hex">#B8806E / #C28B79</div></div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-dual"><span style="background:#B89D68"></span><span style="background:#C2A874"></span></div>
+        <div class="swatch-meta"><div class="swatch-name">accentOchre</div><div class="swatch-hex">#B89D68 / #C2A874</div></div>
+      </div>
+      <div class="swatch-item">
+        <div class="swatch-dual"><span style="background:#8F7894"></span><span style="background:#9E87A3"></span></div>
+        <div class="swatch-meta"><div class="swatch-name">accentSoftPlum</div><div class="swatch-hex">#8F7894 / #9E87A3</div></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function announce(msg) {
+      const el = document.getElementById('studio-status');
+      if (el) el.textContent = msg;
+    }
+
+    function setScale(val, btn) {
+      document.documentElement.style.setProperty('--phone-scale', String(val));
+      document.documentElement.style.setProperty('--ipad-scale', val === 1.0 ? '0.86' : '0.62');
+      document.querySelectorAll('#scale-overview, #scale-actual').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      announce(val === 1.0 ? 'Viewing at 1:1 iPhone pt scale (393×852) & large iPad tray-table view' : 'Viewing full studio overview');
+    }
+
+    function setLaunchMode(mode, btn) {
+      const stage = document.getElementById('launch-stage');
+      const phone = document.getElementById('launch-phone');
+      stage.dataset.mode = mode;
+      stage.classList.remove('dissolved');
+      document.getElementById('dissolve-btn').classList.remove('active');
+
+      phone.classList.toggle('theme-dark', mode === 'dark');
+      phone.classList.toggle('theme-light', mode !== 'dark');
+
+      btn.parentElement.querySelectorAll('button:not(#dissolve-btn)').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      announce('Launch screen: ' + (mode === 'split' ? 'Split Daylight & Dim Cabin' : mode === 'dark' ? 'Dim Airplane Cabin (#24211E)' : 'Daylight Calm (#EFE9DD)'));
+    }
+
+    function toggleLaunchDissolve(btn) {
+      const stage = document.getElementById('launch-stage');
+      const isDissolved = stage.classList.toggle('dissolved');
+      btn.classList.toggle('active', isDissolved);
+      announce(isDissolved ? 'Previewing 250ms zero-flash cross-dissolve into tile grid' : 'Reset to Launch Screen');
+    }
+
+    function tapTile(label) {
+      announce('Opened ' + label + ' — tactile 0.97 press (150ms easeOut)');
+    }
+
+    function setDrawer(open) {
+      const vp = document.getElementById('ingame-viewport');
+      vp.classList.toggle('drawer-closed', !open);
+      document.getElementById('drawer-open-btn').classList.toggle('active', open);
+      document.getElementById('drawer-closed-btn').classList.toggle('active', !open);
+      announce(open ? 'Showing Quiet Parent Gate Drawer preview' : 'Showing full Quiet Farm playfield — tap the sheep or barn');
+    }
+
+    function toggleCalmSwitch(el, name) {
+      const on = el.classList.toggle('on');
+      announce(name + ': ' + (on ? 'On' : 'Off'));
+    }
+
+    function nudgeElement(el, msg) {
+      el.classList.add('nod');
+      announce(msg);
+      setTimeout(() => el.classList.remove('nod'), 380);
+    }
+
+    let holdTimer = null;
+    function startHomeHold() {
+      const btn = document.getElementById('calm-home-btn');
+      btn.classList.add('holding');
+      announce('Holding Home button (600ms accidental-exit protection)...');
+      holdTimer = setTimeout(() => {
+        announce('600ms hold complete — calmly returning to Home Tile Grid');
+      }, 600);
+    }
+
+    function cancelHomeHold() {
+      const btn = document.getElementById('calm-home-btn');
+      btn.classList.remove('holding');
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+    }
+
+    /* Frame 5: "Animals Are Resting" Wind-Down & Calm Blocker Controls */
+    function setRestingState(state) {
+      const stage = document.getElementById('resting-stage');
+      const phone = document.getElementById('resting-phone');
+      const layer = document.getElementById('calm-blocker-layer');
+      const isBlocker = state === 'blocker';
+      layer.classList.remove('unlocked');
+      stage.classList.toggle('blocker-active', isBlocker);
+      phone.classList.toggle('theme-dark', isBlocker);
+      phone.classList.toggle('theme-light', !isBlocker);
+      document.getElementById('resting-cue-btn').classList.toggle('active', !isBlocker);
+      document.getElementById('resting-blocker-btn').classList.toggle('active', isBlocker);
+      announce(isBlocker
+        ? '600ms cross-dissolve into "Animals Are Resting" (#24211E) — zero interactive toys; hold top-right lock 2.0s'
+        : '2-minute quiet wind-down cue: static 24pt moon @ 40% inkMuted, zero ticking clock, zero alarm');
+    }
+
+    function tapRestingCanvas(e) {
+      const layer = document.getElementById('calm-blocker-layer');
+      if (layer.classList.contains('unlocked')) return;
+      announce('Zero response — tapping the resting blocker produces no animation, sound, or haptics');
+    }
+
+    let blockerHoldTimer = null;
+    function startBlockerHold(e) {
+      e.stopPropagation();
+      const btn = document.getElementById('blocker-gate-btn');
+      btn.classList.add('holding');
+      announce('Holding Parent Gate lock (2.0s continuous hold required)...');
+      blockerHoldTimer = setTimeout(() => {
+        btn.classList.remove('holding');
+        document.getElementById('calm-blocker-layer').classList.add('unlocked');
+        announce('2.0s Parent Gate hold complete — parent-only unlock sheet revealed');
+      }, 2000);
+    }
+
+    function cancelBlockerHold() {
+      const btn = document.getElementById('blocker-gate-btn');
+      if (btn) btn.classList.remove('holding');
+      if (blockerHoldTimer) {
+        clearTimeout(blockerHoldTimer);
+        blockerHoldTimer = null;
+      }
+    }
+
+    function closeBlockerUnlock(e) {
+      if (e) e.stopPropagation();
+      document.getElementById('calm-blocker-layer').classList.remove('unlocked');
+      announce('Returned to "Animals Are Resting" calm blocker');
+    }
+
+    function unlockAndExtend() {
+      document.getElementById('calm-blocker-layer').classList.remove('unlocked');
+      setRestingState('cue');
+      announce('Parent extended session by 10 quiet minutes');
+    }
+
+    /* Frame 6: iPad Landscape Tray-Table Shelf Controls */
+    function setIpadTheme(mode, btn) {
+      const screen = document.getElementById('ipad-screen');
+      const isDark = mode === 'dark';
+      screen.classList.toggle('theme-dark', isDark);
+      screen.classList.toggle('theme-light', !isDark);
+      document.getElementById('ipad-mode-light').classList.toggle('active', !isDark);
+      document.getElementById('ipad-mode-dark').classList.toggle('active', isDark);
+      announce('iPad Landscape Shelf: ' + (isDark ? 'Dim Airplane Cabin (#24211E, zero shadow)' : 'Daylight Calm (#EFE9DD)'));
+    }
+
+    function setIpadCols(cols, btn) {
+      const grid = document.getElementById('ipad-tile-grid');
+      grid.classList.toggle('cols-4', cols === 4);
+      document.getElementById('ipad-cols-3').classList.toggle('active', cols === 3);
+      document.getElementById('ipad-cols-4').classList.toggle('active', cols === 4);
+      announce(cols === 3
+        ? 'iPad 3-Column Centered Shelf (6 tiles • 960pt max width • 40pt margins • 24pt gutters)'
+        : 'iPad 4-Column Grid (8 tiles • 202×202pt square tiles • 28pt corners)');
+    }
+  </script>
+</body>
+</html>
