@@ -39,52 +39,60 @@ The core architectural goal is **zero-friction extensibility**: adding Game #10 
 
 ### 2.1 Repository & Local Swift Package Layout
 
+iOS sources live under `ios/` alongside platform-agnostic `docs/`, `design/`, and `scripts/` so a future `android/` tree (Stage 5/6) drops in cleanly with zero `git mv` churn. Editable vector masters (`.svg`) and uncompressed audio masters (`.wav`) live in `design/assets/` before platform-specific export to iOS `.pdf`/`.caf`/`.m4a` (and future Android Vector Drawables / `.ogg`).
+
 ```text
 screentime/
-├── CalmPlay.xcodeproj                # Thin iOS App project referencing local Swift Packages
-├── AppShell/                         # Thin executable target (zero game-specific logic)
-│   ├── CalmPlayApp.swift             # @main entry point & lifecycle wiring
-│   ├── Registry/
-│   │   └── GameRegistry.swift        # Single registration list for all mini-games
-│   ├── Views/
-│   │   ├── HomeGridView.swift        # Adaptive calm tile grid (LazyVGrid, iPhone + iPad)
-│   │   ├── GameHostView.swift        # Mounts/unmounts active mini-game + calm return button
-│   │   ├── SessionBlockerOverlay.swift # Calm full-screen timer blocker & subtle T-2m wind-down indicator
-│   │   └── ParentGateView.swift      # Parent-only 2s hold gate for settings & session timer
-│   ├── Services/
-│   │   ├── AudioSessionCoordinator.swift
-│   │   ├── SessionTimerCoordinator.swift # Global offline-resilient session timer & blocker state
-│   │   └── AppSettingsStore.swift
-│   ├── Resources/
-│   │   └── Assets.xcassets/          # LaunchBackground color set + AppIcon
-│   └── Info.plist                    # Declarative UILaunchScreen & minimal permissions
-├── Packages/
-│   ├── CoreDesignSystem/             # Local SPM: Ellie's design tokens & calm UI primitives
-│   │   ├── Package.swift
-│   │   └── Sources/CoreDesignSystem/
-│   │       ├── Tokens/               # CalmColors, CalmTypography, CalmSpacing, CalmMotion
-│   │       ├── Components/           # CalmTileButton, CalmHomeButton, CalmCanvasBackground
-│   │       └── Resources/            # Shared calm UI sounds / bundled fonts (if any)
-│   ├── MiniGameKit/                  # Local SPM: Pure protocol contract & shared services
-│   │   ├── Package.swift
-│   │   └── Sources/MiniGameKit/
-│   │       ├── MiniGameModule.swift
-│   │       ├── MiniGameDescriptor.swift
-│   │       ├── MiniGameContext.swift
-│   │       ├── MiniGameStorage.swift
-│   │       └── CalmAudioService.swift
-│   └── Games/                        # One isolated Local SPM per mini-game
-│       ├── AnimalSounds/             # Example Game #1
+├── ios/                              # Native iOS / iPadOS workspace
+│   ├── CalmPlay.xcodeproj            # Thin iOS App project referencing local Swift Packages
+│   ├── AppShell/                     # Thin executable target (zero game-specific logic)
+│   │   ├── CalmPlayApp.swift         # @main entry point & lifecycle wiring
+│   │   ├── Registry/
+│   │   │   └── GameRegistry.swift    # Single registration list for all mini-games
+│   │   ├── Views/
+│   │   │   ├── HomeGridView.swift    # Adaptive calm tile grid (LazyVGrid, iPhone + iPad)
+│   │   │   ├── GameHostView.swift    # Mounts/unmounts active mini-game + 600ms hold Back-to-Tiles
+│   │   │   ├── SessionBlockerOverlay.swift # Calm full-screen timer blocker & subtle T-2m wind-down indicator
+│   │   │   └── ParentGateView.swift  # Parent-only 2s hold gate for settings, audio mode & session timer
+│   │   ├── Services/
+│   │   │   ├── AudioSessionCoordinator.swift # AVAudioSession + 3 Master Audio Modes + headphone-unplug stop
+│   │   │   ├── SessionTimerCoordinator.swift # Shell-owned offline-resilient session timer (0 idle redraws)
+│   │   │   └── AppSettingsStore.swift        # MasterAudioMode, game visibility/order, timer prefs
+│   │   ├── Resources/
+│   │   │   └── Assets.xcassets/      # LaunchBackground color set + AppIcon
+│   │   └── Info.plist                # Declarative UILaunchScreen & minimal permissions
+│   └── Packages/
+│       ├── CoreDesignSystem/         # Local SPM: Ellie's design tokens & calm UI primitives
 │       │   ├── Package.swift
-│       │   └── Sources/AnimalSounds/
-│       │       ├── AnimalSoundsModule.swift
-│       │       ├── AnimalSoundsView.swift
-│       │       └── Resources/        # Bundle.module: images & audio scoped to this game
-│       └── WoodenBlocks/             # Example Game #2
-│           ├── Package.swift
-│           └── Sources/WoodenBlocks/
-│               └── ...
-└── docs/                             # Stage 1 specs, architecture, and design system
+│       │   └── Sources/CoreDesignSystem/
+│       │       ├── Tokens/           # CalmColors, CalmTypography, CalmSpacing, CalmMotion
+│       │       ├── Components/       # CalmTileButton, CalmHomeButton, CalmCanvasBackground
+│       │       └── Resources/        # Shared calm UI sounds / bundled fonts (if any)
+│       ├── MiniGameKit/              # Local SPM: Pure protocol contract & shared services
+│       │   ├── Package.swift
+│       │   └── Sources/MiniGameKit/
+│       │       ├── MiniGameModule.swift
+│       │       ├── MiniGameDescriptor.swift
+│       │       ├── MiniGameContext.swift
+│       │       ├── MiniGameStorage.swift
+│       │       └── CalmAudioService.swift
+│       └── Games/                    # One isolated Local SPM per mini-game
+│           ├── AnimalSounds/         # Example Game #1
+│           │   ├── Package.swift
+│           │   └── Sources/AnimalSounds/
+│           │       ├── AnimalSoundsModule.swift
+│           │       ├── AnimalSoundsView.swift
+│           │       └── Resources/    # Bundle.module: exported .pdf/.png/.caf/.m4a scoped to this game
+│           └── WoodenBlocks/         # Example Game #2
+│               ├── Package.swift
+│               └── Sources/WoodenBlocks/
+│                   └── ...
+├── android/                          # Reserved for Stage 5/6 Kotlin/Compose parity (zero git mv churn)
+├── design/                           # Shared platform-agnostic design source of truth
+│   ├── tokens/tokens.json            # Ellie's canonical design tokens
+│   └── assets/                       # Platform-agnostic masters (.svg vectors, .wav audio masters)
+├── scripts/                          # Build/export helpers (e.g., token/asset validation)
+└── docs/                             # Stage 1+ specs, architecture, ADRs, and design system
 ```
 
 ### 2.2 Module Dependency Graph
@@ -121,10 +129,20 @@ flowchart TD
 Every mini-game package exposes a single public entry type conforming to `MiniGameModule`.
 
 ```swift
-/// Immutable metadata rendered on the calm Home Grid without instantiating the game.
+/// Age-3 developmental domain tags (Parent Panel display only; aligned with PRD §6.1).
+public enum DevelopmentalDomain: String, Hashable, Sendable, CaseIterable {
+    case causeAndEffect
+    case auditoryRecognition
+    case matchingAndSorting
+    case spatialAndFineMotor
+    case earlyCounting
+    case calmImagination
+}
+
+/// Immutable metadata rendered on the calm Home Grid and Parent Panel without instantiating the game.
 public struct MiniGameDescriptor: Identifiable, Hashable, Sendable {
-    /// Stable reverse-domain or slug identifier (e.g., "com.calmplay.animalsounds").
-    /// Used to namespace local storage and diagnostics.
+    /// Stable reverse-domain or slug identifier (e.g., "quiet-farm" or "com.calmplay.quietfarm").
+    /// Used to namespace local storage, parent visibility, and sort order.
     public let id: String
 
     /// Child-friendly or parent-readable title (used for accessibility & parent settings).
@@ -132,6 +150,12 @@ public struct MiniGameDescriptor: Identifiable, Hashable, Sendable {
 
     /// VoiceOver / accessibility label describing the tile.
     public let accessibilityLabel: LocalizedStringResource
+
+    /// 1-sentence developmental summary shown ONLY inside the Parent Panel (never on child screens).
+    public let parentDescription: String
+
+    /// 1+ age-3 developmental domain tags shown ONLY inside the Parent Panel (PRD §6.1).
+    public let developmentalDomains: [DevelopmentalDomain]
 
     /// Asset name inside `resourceBundle` for the calm tile illustration (non-reader friendly).
     public let tileArtworkName: String
@@ -195,8 +219,8 @@ public struct MiniGameSession {
 
 Adding Game #N requires exactly three mechanical steps and **zero edits** to `HomeGridView`, `GameHostView`, or any sibling game:
 
-1. Create `Packages/Games/<NewGame>/` conforming to `MiniGameModule`.
-2. Add the local Swift Package to `AppShell` in Xcode (`Frameworks, Libraries, and Embedded Content`).
+1. Create `ios/Packages/Games/<NewGame>/` conforming to `MiniGameModule`.
+2. Add the local Swift Package to `AppShell` in `ios/CalmPlay.xcodeproj` (`Frameworks, Libraries, and Embedded Content`).
 3. Append **1 line** to `GameRegistry.allModules`:
 
 ```swift
@@ -222,7 +246,7 @@ public enum GameRegistry {
 
 - **Asset Namespacing**: Each mini-game uses `Bundle.module` via SwiftPM resources. Two games can both include `tap.caf` or `tile_art.pdf` with zero filename collision.
 - **State Isolation**: `MiniGameStorage` automatically prefixes every key with `game.<descriptor.id>.` and encodes/decodes `Codable` values defensively. Corrupt or outdated persisted state silently falls back to defaults—never crashing the shell.
-- **Memory & Lifecycle Isolation**: `GameHostView` mounts only one `MiniGameSession` at a time. When the child taps the calm Home button, `GameHostView` calls `lifecycle?.onExit()`, calls `audio.stopAllForCurrentGame()`, and releases the `MiniGameSession` reference so SpriteKit scenes, decoded bitmaps, and audio buffers are deallocated immediately.
+- **Memory & Lifecycle Isolation**: `GameHostView` mounts only one `MiniGameSession` at a time. When the child completes the **canonical `600 ms` calm hold** on the Back-to-Tiles Home button (`motion.accidentalExitHomeHoldMs` in `design/tokens/tokens.json`), `GameHostView` calls `lifecycle?.onExit()`, calls `audio.stopAllForCurrentGame()`, and releases the `MiniGameSession` reference so SpriteKit scenes, decoded bitmaps, and audio buffers are deallocated immediately.
 
 ---
 
@@ -240,7 +264,7 @@ A 3-year-old handing a parent's iPhone back and forth on a plane cannot wait for
       <string>LaunchBackground</string>
   </dict>
   ```
-- **Color Sync with Ellie's Design System (Daylight Calm + Dim Airplane Cabin Mode)**: `LaunchBackground` in `AppShell/Resources/Assets.xcassets` MUST match `color.canvasPrimary` in `design/tokens/tokens.json` for **both** appearances:
+- **Color Sync with Ellie's Design System (Daylight Calm + Dim Airplane Cabin Mode)**: `LaunchBackground` in `ios/AppShell/Resources/Assets.xcassets` MUST match `color.canvasPrimary` in `design/tokens/tokens.json` for **both** appearances:
   - **Any / Light Appearance (Daylight Calm)**: `#EFE9DD` (*Warm Oat*)
   - **Dark Appearance (Dim Airplane Cabin)**: `#24211E` (*Charcoal-Taupe*)
   - Configuring both appearances in `Assets.xcassets` ensures iOS/iPadOS renders the exact matching matte background from frame 0—eliminating both bright white flashes in Light Mode and jarring cream-to-charcoal flashes in Dim Cabin Dark Mode (PRD FR-1 / AC-1.1 & AC-1.2).
@@ -283,7 +307,7 @@ sequenceDiagram
     Host->>Game: lifecycle.onEnter()
     Game->>Child: Interactive calm play
 
-    Child->>Host: Taps calm Home button (or Parent Gate)
+    Child->>Host: Completes 600ms calm hold on Back-to-Tiles Home button
     Host->>Game: lifecycle.onExit()
     Host->>Audio: stopAll(fadeOut: 0.15s)
     Host->>Host: Releases MiniGameSession (frees memory)
@@ -308,27 +332,43 @@ The app is offline by **architecture**, not merely by policy:
 
 ### 4.2 100% Local Asset Bundling
 
-- Every image, audio clip, and font lives inside its package's `Resources/` directory and is declared via `.process("Resources")` in `Package.swift`.
-- **Recommended Asset Formats**:
-  - **Illustrations**: Vector PDFs (single-scale, crisp at any iPhone size) or losslessly/lightly compressed PNG/HEIC `@2x`/`@3x` assets.
-  - **Audio**: `.caf` (uncompressed PCM for tiny `< 1s` UI taps) or `.m4a` (AAC 128 kbps for gentle melodies/voice prompts, hardware-decoded with minimal app size).
+- **Master-to-Platform Asset Pipeline**: Keep editable **`.svg` vector masters** and uncompressed **`.wav` audio masters** in `design/assets/` so both iOS and future Android builds export from one canonical source of truth.
+- Every iOS image, audio clip, and font lives inside its package's `Resources/` directory and is declared via `.process("Resources")` in `Package.swift`.
+- **Recommended iOS Export Formats**:
+  - **Illustrations**: Vector PDFs (single-scale, exported from `design/assets/` `.svg` masters) or losslessly/lightly compressed PNG/HEIC `@2x`/`@3x` assets.
+  - **Audio**: `.caf` (uncompressed PCM for tiny `< 1s` UI taps) or `.m4a` (AAC 128 kbps for gentle melodies/voice prompts, exported from `design/assets/` `.wav` masters, hardware-decoded with minimal app size).
 - **App Size Target**: Keep each mini-game under `2–5 MB` so a 20-game suite stays comfortably under `~80 MB` total on-device.
 
-### 4.3 Airplane-Ready Audio Session Management
+### 4.3 Airplane-Ready Audio Session Management & Master Audio Modes
 
-Audio mishaps on an airplane (suddenly blasting out of the iPhone speaker when headphones disconnect, or ignoring the parent's silent switch) ruin calm play. `AudioSessionCoordinator` enforces three rules:
+Audio mishaps on an airplane (suddenly blasting out of the iPhone speaker when headphones disconnect, or ignoring the parent's silent switch) ruin calm play. `AppSettingsStore` + `AudioSessionCoordinator` expose **3 Master Audio Modes** behind the Parent Panel and enforce four audio safety rules:
 
-1. **Default Category: `.ambient`**:
+```swift
+/// Persisted in AppSettingsStore under `shell.audio.masterMode`
+public enum MasterAudioMode: String, CaseIterable, Sendable {
+    /// Default soft gain ceiling (calibrated to <= -12 LUFS per tokens.json).
+    case normalSoft
+    /// Additional cabin attenuation (e.g., -6 to -9 dB below normalSoft) for sleeping cabins.
+    case quiet
+    /// All in-app audio silenced; every game guarantees 100% mute parity.
+    case muted
+}
+```
+
+1. **Master Audio Mode Enforcement (`AppSettingsStore` + `AudioSessionCoordinator`)**:
+   - `AppSettingsStore` persists `masterAudioMode: MasterAudioMode` (default `.normalSoft`) and propagates changes immediately to `AudioSessionCoordinator` and `CalmAudioService`.
+   - Switching to `.muted` fades out and stops active sounds immediately and suppresses new playback triggers; `.quiet` applies an extra soft gain ceiling for dim airplane cabins.
+2. **Default Category: `.ambient`**:
    - Respects the iPhone's physical **Ring/Silent switch** (instant hardware panic-mute for parents).
    - Routes cleanly to **Bluetooth kids' headphones** when paired.
    - Mixes politely without abruptly hijacking system audio.
-2. **Optional Parent-Gate Override ("Headphone Mode when Muted")**:
-   - Some parents keep their iPhone permanently on Silent while their toddler wears Bluetooth headphones. A hidden parent-gate setting lets them switch to `.playback` with `.mixWithOthers` **only when an external audio route (Bluetooth/wired headphones) is active**, automatically falling back to `.ambient` if headphones disconnect.
-3. **Headphone Unplug Safety (`AVAudioSession.routeChangeNotification`)**:
+3. **Optional Parent-Gate Override ("Headphone Mode when Muted")**:
+   - Some parents keep their iPhone permanently on Silent while their toddler wears Bluetooth headphones. A hidden parent-gate setting lets them switch to `.playback` with `.mixWithOthers` **only when an external audio route (Bluetooth/wired headphones) is active** (and `masterAudioMode != .muted`), automatically falling back to `.ambient` if headphones disconnect.
+4. **Headphone Unplug Safety (`AVAudioSession.routeChangeNotification`)**:
    - Listening for `.oldDeviceUnavailable`: if Bluetooth kids' headphones disconnect or run out of battery mid-flight, `AudioSessionCoordinator` **immediately stops all active playback** so sound never unexpectedly blasts into a quiet airplane cabin.
-4. **Interruption & Soft-Envelope Discipline**:
+5. **Interruption & Soft-Envelope Discipline**:
    - Observes `AVAudioSession.interruptionNotification` (pauses active game via `lifecycle.onPause()` during calls/alarms/PA interruptions).
-   - `CalmAudioService` caps maximum internal gain (soft ceiling) and applies gentle `100–200 ms` fade-in/fade-out ramps to prevent harsh clicks or startling volume spikes.
+   - `CalmAudioService` caps maximum internal gain per `MasterAudioMode` and applies gentle `100–200 ms` fade-in/fade-out ramps on normal clips, and a `600 ms` fade-out (`250 ms` under Reduce Motion) on session expiration to prevent harsh clicks or startling volume spikes.
 
 ### 4.4 Battery, Thermal & Guided Access Compatibility
 
@@ -348,9 +388,9 @@ Supporting both **iPhone** and **iPad** is first-class in the architecture—esp
 
 ### 5.1 Single Universal Target & Full-Screen Lockout
 
-- **Single Universal App Target**: Configure `TARGETED_DEVICE_FAMILY = "1,2"` in `CalmPlay.xcodeproj` (`AppShell` target). Both iPhone (`1`) and iPad (`2`) compile from the exact same `AppShell`, `CoreDesignSystem`, `MiniGameKit`, and `Packages/Games/*` modules.
+- **Single Universal App Target**: Configure `TARGETED_DEVICE_FAMILY = "1,2"` in `ios/CalmPlay.xcodeproj` (`AppShell` target). Both iPhone (`1`) and iPad (`2`) compile from the exact same `ios/AppShell`, `CoreDesignSystem`, `MiniGameKit`, and `ios/Packages/Games/*` modules.
 - **Disable Split View & Slide Over (`UIRequiresFullScreen = YES`)**:
-  - Add `<key>UIRequiresFullScreen</key><true/>` to `AppShell/Info.plist`.
+  - Add `<key>UIRequiresFullScreen</key><true/>` to `ios/AppShell/Info.plist`.
   - **Why**: On iPadOS, edge swipes and the top multitasking pill (`...`) let a 3-year-old accidentally drag another app into Split View or Slide Over. Setting `UIRequiresFullScreen = YES` disables iPad multitasking gestures at the OS level, keeping the toddler calmly inside the shell even before Guided Access is enabled.
 
 ### 5.2 Device-Specific Orientation Policy
@@ -409,30 +449,35 @@ To support predictable, tear-free screen-time boundaries without duplicating log
   - **Optional Wind-Down**: Toggleable gentle `T - 2 min` visual cue (enabled by default).
   - **Active Actions**: Start / Reset / Extend (`+5m` / `+10m`) / Clear Lockout.
 
-### 6.2 Offline-Resilient State Persistence (Anti-Bypass)
+### 6.2 Offline-Resilient State Persistence & Zero-Redraw Scheduling (Anti-Bypass)
 
-Because the app is 100% offline and a toddler (or accidental gesture) may lock the screen, switch apps, or force-quit and reopen the app, timer state cannot rely solely on an in-memory `Timer`:
+Because the app is 100% offline and a toddler (or accidental gesture) may lock the screen, switch apps, or force-quit and reopen the app, timer state cannot rely solely on an in-memory `Timer`. At the same time, **zero per-second `@Observable` redraws** are permitted while the child is playing (protecting idle battery and thermal budgets):
 
 ```swift
-/// Persisted in UserDefaults under `shell.sessionTimer.*`
+/// Discrete child-observed phase only (NO `remaining: TimeInterval` on `@Observable` state -> 0 per-second redraws).
 public enum SessionTimerState: Equatable, Sendable {
     case off
-    case active(remaining: TimeInterval)
-    case windingDown(remaining: TimeInterval) // T <= 120s (optional gentle cue)
-    case sessionEnded                         // T <= 0: full-screen calm blocker
+    case active
+    case windingDown  // T <= 120s (optional gentle corner cue)
+    case sessionEnded // T <= 0: full-screen calm blocker
 }
 ```
 
-- **Persisted Keys (`UserDefaults`)**:
-  - `shell.sessionTimer.endDate: Date?` (`sessionEndDate`) — Absolute wall-clock timestamp when the current session expires.
-  - `shell.sessionTimer.isLockedByTimer: Bool` (`isLockedByTimer`) — Latched `true` the instant `Date.now >= sessionEndDate` so an expired session remains locked across restarts.
+- **Persisted Keys (`UserDefaults` under `shell.sessionTimer.*`)**:
+  - `shell.sessionTimer.endEpochSeconds: Double?` (derived from `Date.timeIntervalSince1970`, UTC epoch seconds) — Time-zone-resilient absolute UTC expiration instant so crossing time zones on a flight never shifts or resets the remaining session duration.
+  - `shell.sessionTimer.isLockedByTimer: Bool` (`isLockedByTimer`) — Latched `true` the instant `Date.now.timeIntervalSince1970 >= endEpochSeconds` so an expired session remains locked across restarts.
   - `shell.sessionTimer.windDownEnabled: Bool` — Whether the subtle `T - 2 min` cue is active.
+- **Event-Driven One-Shot Scheduling (Zero 1-Second Tick)**:
+  - `SessionTimerCoordinator` schedules **at most two one-shot transitions** (e.g., via cancellable `Task.sleep` / `DispatchWorkItem`):
+    1. One-shot wake at `T - 120s` (when `windDownEnabled == true` and remaining > 120s) to transition `.active -> .windingDown`.
+    2. One-shot wake at `T = 0` to latch `isLockedByTimer = true` and transition to `.sessionEnded`.
+  - **On-Demand Parent Readout Only**: Remaining minutes are computed on demand (`remainingTime(at: .now)`) **only when `ParentGateView` / Parent Panel is open**, never published to child-facing views.
 - **Anti-Bypass Enforcement**:
-  - On **cold launch**, **foreground return (`scenePhase == .active`)**, and **1-second foreground tick**, `SessionTimerCoordinator` evaluates:
+  - On **cold launch**, **foreground return (`scenePhase == .active`)**, and **one-shot boundary fire**, `SessionTimerCoordinator` re-evaluates against UTC `Date.now.timeIntervalSince1970` and reschedules any remaining one-shot transition:
     1. If `isLockedByTimer == true` -> immediately present `.sessionEnded` (cannot be bypassed by force-quitting and reopening).
-    2. Else if let `endDate = sessionEndDate`, and `Date.now >= endDate` -> latch `isLockedByTimer = true`, trigger expiration teardown, and present `.sessionEnded` (cannot be bypassed by locking the screen or backgrounding the app while time elapses).
-    3. Else if `endDate.timeIntervalSinceNow <= 120` (and wind-down enabled) -> publish `.windingDown`.
-    4. Else -> publish `.active`.
+    2. Else if let `endEpoch = endEpochSeconds`, and `Date.now.timeIntervalSince1970 >= endEpoch` -> latch `isLockedByTimer = true`, trigger expiration teardown, and present `.sessionEnded` (cannot be bypassed by locking the screen, backgrounding the app, or crossing time zones while time elapses).
+    3. Else if `endEpoch - Date.now.timeIntervalSince1970 <= 120` (and wind-down enabled) -> publish `.windingDown` and schedule only the `T = 0` one-shot.
+    4. Else -> publish `.active` and schedule the `T - 120s` (if enabled) and `T = 0` one-shots.
 
 ### 6.3 Lifecycle Integration & Calm Expiration Sequence
 
@@ -454,7 +499,7 @@ sequenceDiagram
     Timer->>Timer: Persist isLockedByTimer = true
     Timer->>Host: Notify .sessionEnded
     Host->>Game: lifecycle.onPause()
-    Host->>Audio: fadeOutAndStop(duration: 0.35s)
+    Host->>Audio: fadeOutAndStop(duration: 0.60s / 0.25s Reduce Motion)
     Timer->>Shell: Present full-screen SessionBlockerOverlay (.sessionEnded)
     Note over Shell: All game & Home Grid touches blocked
 
@@ -469,7 +514,7 @@ sequenceDiagram
 2. **At `T = 0` (Calm Session End)**:
    - Persists `isLockedByTimer = true` immediately to `UserDefaults`.
    - Invokes `activeGame.lifecycle?.onPause()` so animations, SpriteKit physics, and interactive loops freeze cleanly without losing canvas state.
-   - Instructs `AudioSessionCoordinator` to **gently fade out** active audio over `~350 ms` (zero abrupt click or pop).
+   - Instructs `AudioSessionCoordinator` to **gently fade out** active audio over `600 ms` (`250 ms` when Reduce Motion is enabled, synchronized with the blocker cross-dissolve — zero abrupt click or pop).
    - Cross-dissolves (`600 ms` `easeInOut`, or `250 ms` when Reduce Motion is enabled) to the full-screen `SessionBlockerOverlay` (`.sessionEnded`) above the entire shell (`HomeGridView` and `GameHostView`), displaying the dusk surface (`#24211E`), sleeping wooden-toy animal illustration, and calm copy (*"All done for now — the animals are resting"*, per `design/tokens/tokens.json`) with no loud sounds, no countdown guilt, and no toddler-tappable dismissal controls.
 3. **Unlocking / Extending**:
    - Only a parent completing the **Parent Gate (2-second continuous hold)** on the blocker overlay can clear `isLockedByTimer`, extend the session (`+5m` / `+10m` / new preset), or turn the timer `Off`.
@@ -514,7 +559,7 @@ Because this is a personal app (not distributed on the public App Store), it is 
   - *If on Option A (Free Apple ID)*: **Re-build and install from Xcode onto both iPhone and iPad the night before departure** to reset the 7-day clock (confirm your trip is `<= 6 days`, or upgrade to Option B).
   - *If on Option B (TestFlight / Paid Direct)*: Open the TestFlight app (or check Xcode) on each device and verify > 14 days remain on the current build.
 - [ ] **Airplane Mode Cold-Launch Test**: Turn on **Airplane Mode** on the iPhone/iPad, force-quit the app, and cold-launch it in both Light Mode and Dark Mode (Dim Cabin). Verify instant launch (`< 400 ms`), zero white flash, and zero error dialogs.
-- [ ] **Smoke-Test Every Enabled Mini-Game**: Tap every tile on the Home Grid, interact briefly, and tap the Home button to confirm clean exit and return.
+- [ ] **Smoke-Test Every Enabled Mini-Game**: Tap every tile on the Home Grid, interact briefly, and complete the `600 ms` calm hold on the Back-to-Tiles Home button to confirm clean exit and return.
 - [ ] **Bluetooth Kids' Headphones & Mute Test**:
   - Pair the toddler's Bluetooth headphones and verify calm volume level.
   - Flip the device's **Silent/Mute switch** (or Control Center Silent Mode on iPad) and verify expected behavior.
@@ -534,6 +579,7 @@ All non-trivial technical decisions and trade-offs are recorded under `docs/arch
 | [ADR-002](./adr/ADR-002-universal-iphone-ipad-fullscreen.md) | Universal iPhone + iPad Target (`1,2`) with `UIRequiresFullScreen` Lockout | Accepted |
 | [ADR-003](./adr/ADR-003-offline-session-timer-coordinator.md) | Shell-Owned Offline-Resilient `SessionTimerCoordinator` & Anti-Bypass Persistence | Accepted |
 | [ADR-004](./adr/ADR-004-personal-ios-signing-free-vs-testflight.md) | Personal iOS Signing Strategy (Free Apple ID 7-Day vs. Paid Developer / TestFlight) | Accepted |
+| [ADR-005](./adr/ADR-005-stage3-animal-games-and-audio.md) | Stage 3 Animal Mini-Game Packages, Offline Calm Audio Synthesis & App Icon Integration | Accepted |
 
 ---
 
@@ -541,9 +587,9 @@ All non-trivial technical decisions and trade-offs are recorded under `docs/arch
 
 | Counterparty | Contract & Architectural Alignment |
 | :--- | :--- |
-| **Srini (`pm-srini`)** | Implements PRD FR-1 through FR-7 (`docs/specs/platform-requirements.md`). Every Stage 3+ mini-game must pass Srini's developmental scope check, live in `Packages/Games/<Name>` conforming to `MiniGameModule`, and pass Ellie's Low-Stimulation Gate before being added to `GameRegistry`. |
+| **Srini (`pm-srini`)** | Implements PRD FR-1 through FR-7 (`docs/specs/platform-requirements.md`). Every Stage 3+ mini-game must pass Srini's developmental scope check, live in `ios/Packages/Games/<Name>` conforming to `MiniGameModule`, and pass Ellie's Low-Stimulation Gate before being added to `GameRegistry`. |
 | **Ellie (`designer-ellie`)** | `CoreDesignSystem` codifies `docs/design/design-system.md` and `design/tokens/tokens.json` into typed Swift tokens (colors, `SF Pro Rounded` scale, touch target floors, damped springs, and wind-down/blocker tokens). `LaunchBackground` matches `canvasPrimary` 1:1 in both Light (`#EFE9DD`) and Dark (`#24211E`) modes. |
-| **Jessica (`ios-jessica`)** | Consumes this architecture blueprint, [ADRs](./adr/), and `design/tokens/tokens.json` to implement `AppShell`, `CoreDesignSystem`, `MiniGameKit`, and isolated `Packages/Games/*` in Stage 2+. Must keep zero external dependencies, use `Bundle.module` for all game assets, escalate protocol/contract gaps to Ram, and request explicit user approval before changing signing settings or deployment targets. |
-| **Veena (`qa-veena`)** | Verifies Stage 2+ builds with `PASS` / `BLOCK` / `MANUAL CHECK` verdicts against the `< 400 ms` cold-start budget, zero white/mode flash in Light & Dim Cabin Dark modes, age-3 touch targets (`>= 64pt`, tiles `140pt+` iPhone / `180pt+` iPad), iPhone/iPad orientation & `UIRequiresFullScreen` lockout, Airplane Mode cold-launch, headphone disconnect mute safety, `SessionTimerCoordinator` anti-bypass persistence, and the Pre-Flight physical device checklist. |
+| **Jessica (`ios-jessica`)** | Consumes this architecture blueprint, [ADRs](./adr/), and `design/tokens/tokens.json` to implement `ios/AppShell`, `CoreDesignSystem`, `MiniGameKit`, and isolated `ios/Packages/Games/*` in Stage 2+. Must keep zero external dependencies, use `Bundle.module` for all game assets, escalate protocol/contract gaps to Ram, and request explicit user approval before changing signing settings or deployment targets. |
+| **Veena (`qa-veena`)** | Verifies Stage 2+ builds with `PASS` / `BLOCK` / `MANUAL CHECK` verdicts against the `< 400 ms` cold-start budget, zero white/mode flash in Light & Dim Cabin Dark modes, age-3 touch targets (`>= 64pt`, tiles `140pt+` iPhone / `180pt+` iPad), iPhone/iPad orientation & `UIRequiresFullScreen` lockout, Airplane Mode cold-launch, headphone disconnect mute safety, `SessionTimerCoordinator` zero-redraw one-shot scheduling & anti-bypass persistence, and the Pre-Flight physical device checklist. |
 | **Bharat (`security-bharat`)** | Strictly read-only security & offline auditor before any commit, milestone, or device install. Audits `Package.swift`, `Package.resolved`, `project.pbxproj`, `Info.plist`, and Swift sources for banned network APIs, remote URLs (`http://`/`https://`), telemetry/analytics SDKs, unnecessary permissions/entitlements, unexpected build-phase shell scripts, and child-privacy compliance (0 Critical / 0 High gate). |
-| **Pavi (`android-pavi`)** *(Future)* | When an Android port is initiated, the same module boundaries (`CoreDesignSystem`, `MiniGameKit`, isolated game modules, central registry, and shell-owned `SessionTimerCoordinator`) map cleanly to Gradle feature modules and Jetpack Compose without altering the core contracts. |
+| **Pavi (`android-pavi`)** *(Future)* | When an Android port is initiated in Stage 5/6 under `android/`, the same module boundaries (`CoreDesignSystem`, `MiniGameKit`, isolated game modules, central registry, `MasterAudioMode`, and shell-owned `SessionTimerCoordinator`) map cleanly to Gradle feature modules and Jetpack Compose alongside shared `design/tokens/tokens.json` and `design/assets/` masters with zero `git mv` churn. |

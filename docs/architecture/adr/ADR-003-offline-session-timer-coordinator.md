@@ -14,15 +14,15 @@ Per PRD FR-7, punitive in-game countdown timers remain strictly banned, while an
 
 ## Decision
 
-1. **Exclusive `AppShell` Ownership**: Implement `SessionTimerCoordinator` as a single `@Observable` `@MainActor` service inside `AppShell`. Individual mini-games never see, render, or manage session timers.
+1. **Exclusive `AppShell` Ownership**: Implement `SessionTimerCoordinator` as a single `@Observable` `@MainActor` service inside `ios/AppShell`. Individual mini-games never see, render, or manage session timers. Child-observed `@Observable` state (`SessionTimerState`) exposes **only discrete phases** (`.off`, `.active`, `.windingDown`, `.sessionEnded`) with **no `remaining: TimeInterval`** property so child views incur zero per-second redraws. Remaining minutes are computed on demand (`remainingTime(at: .now)`) *only* when the Parent Panel is open.
 2. **Persisted Anti-Bypass State (`UserDefaults` under `shell.sessionTimer.*`)**:
-   - `shell.sessionTimer.endDate: Date?` — Absolute expiration wall-clock timestamp.
-   - `shell.sessionTimer.isLockedByTimer: Bool` — Latched `true` once `Date.now >= endDate` so force-quitting and reopening cannot clear the blocker.
+   - `shell.sessionTimer.endEpochSeconds: Double?` (UTC epoch seconds from `Date.timeIntervalSince1970`) — Time-zone-resilient absolute UTC expiration instant so crossing time zones on a flight never shifts session duration.
+   - `shell.sessionTimer.isLockedByTimer: Bool` — Latched `true` once `Date.now.timeIntervalSince1970 >= endEpochSeconds` so force-quitting and reopening cannot clear the blocker.
    - `shell.sessionTimer.windDownEnabled: Bool` — Toggles the subtle `T - 2 min` cue (enabled by default).
-3. **Deterministic Re-Evaluation**: Evaluate state on **cold launch**, **foreground return (`scenePhase == .active`)**, and a **1-second foreground tick** (zero background modes required).
+3. **Event-Driven One-Shot Scheduling (Zero 1-Second Foreground Tick)**: Schedule **at most two cancellable one-shot transitions** (`T - 120s` wind-down and `T = 0` blocker), and re-evaluate against UTC `Date.now.timeIntervalSince1970` on **cold launch** and **foreground return (`scenePhase == .active`)** (zero background modes, zero idle polling).
 4. **Calm Expiration Choreography**:
    - At `T - 2 min`: Show a subtle, non-interactive `moon.zzz` corner indicator (`inkMuted` at 40% opacity, `500 ms` fade-in, zero sound, zero numeric countdown).
-   - At `T = 0`: Latch `isLockedByTimer = true`, call `activeGame.lifecycle?.onPause()`, fade out active audio over `~350 ms`, and cross-dissolve (`600 ms`, or `250 ms` under Reduce Motion) to the full-screen `SessionBlockerOverlay` (*"All done for now — the animals are resting"*).
+   - At `T = 0`: Latch `isLockedByTimer = true`, call `activeGame.lifecycle?.onPause()`, fade out active audio over `600 ms` (`250 ms` under Reduce Motion), and cross-dissolve (`600 ms`, or `250 ms` under Reduce Motion) to the full-screen `SessionBlockerOverlay` (*"All done for now — the animals are resting"*).
 5. **Parent-Gate Unlock**: Only completing the 2-second continuous hold on `ParentGateView` clears `isLockedByTimer`, extends the session (`+5m` / `+10m`), or turns the timer `Off`. Extending resumes the paused game via `lifecycle?.onResume()`.
 
 ## Alternatives Considered
@@ -31,12 +31,13 @@ Per PRD FR-7, punitive in-game countdown timers remain strictly banned, while an
 | :--- | :--- |
 | **In-memory `Timer` / `Task.sleep` only** | Easily bypassed by force-quitting or sleeping the device; loses lockout state across app restarts. |
 | **iOS `Screen Time` / `FamilyControls` API** | Requires special Apple entitlements, Screen Time setup, and system modals that break calm UX and add unnecessary complexity (YAGNI). |
+| **1-second foreground `Timer` publishing `remaining`** | Causes unnecessary per-second SwiftUI body re-evaluations and idle battery drain across child-facing views (blocked by QA). |
 | **Per-game timer handling** | Duplicates logic across every package, risks inconsistent audio fade-out, and violates the strict ban on in-game timer logic. |
 
 ## Consequences
 
-- **Positive**: Zero timer code inside `Packages/Games/*`; survives screen lock, backgrounding, and force-quit with zero Background Modes or network calls; aligns 1:1 with Ellie's calm wind-down and blocker tokens.
-- **Trade-offs**: Wall-clock `Date.now` comparison assumes the parent does not manually change the iOS system clock backward (acceptable for a 3-year-old threat model).
+- **Positive**: Zero timer code inside `ios/Packages/Games/*`; zero per-second idle redraws; survives screen lock, backgrounding, force-quit, and airplane time-zone changes with zero Background Modes or network calls; aligns 1:1 with Ellie's calm wind-down and blocker tokens (`600 ms` / `250 ms` Reduce Motion).
+- **Trade-offs**: Wall-clock UTC epoch comparison (`Date.now.timeIntervalSince1970`) assumes the parent does not manually change the iOS system clock backward (acceptable for a 3-year-old threat model).
 
 ## Reversal Cost
 

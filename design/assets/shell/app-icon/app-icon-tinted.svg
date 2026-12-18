@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="CalmPlay App Icon — iOS Tinted Monochrome">
+  <!-- Transparent root canvas so iOS Home Screen Tinted Mode supplies the tinted backdrop -->
+  <!-- Subtle concentric medallion halo (0% saturation neutral gray, L_rel = 0.215) -->
+  <circle cx="512" cy="512" r="392" fill="#808080" fill-opacity="0.16"/>
+  <circle cx="512" cy="512" r="390" fill="none" stroke="#B0B0B0" stroke-opacity="0.32" stroke-width="4"/>
+
+  <!-- Grounding meadow pebble (mid-dark neutral gray: #6E6E6E) -->
+  <path d="M 224 726 C 320 666, 704 666, 800 726 C 724 816, 624 854, 512 854 C 400 854, 300 816, 224 726 Z" fill="#6E6E6E"/>
+
+  <!-- Left sage leaf silhouette (medium neutral gray: #9A9A9A) -->
+  <path d="M 244 692 C 206 624, 224 558, 254 550 C 284 542, 326 592, 314 668 C 308 696, 266 710, 244 692 Z" fill="#9A9A9A"/>
+  <path d="M 256 576 C 266 614, 274 648, 282 686" fill="none" stroke="#2B2B2B" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Right sage leaf sprig (medium neutral gray: #9A9A9A) -->
+  <path d="M 690 656 C 718 574, 782 544, 802 558 C 822 572, 814 642, 744 686 C 714 704, 680 684, 690 656 Z" fill="#9A9A9A"/>
+  <path d="M 786 578 C 762 608, 738 636, 712 666" fill="none" stroke="#2B2B2B" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Curled fox tail (mid-light neutral gray: #A8A8A8 + bright highlight tip: #E0E0E0) -->
+  <path d="M 558 594 C 712 552, 786 648, 718 724 C 668 780, 560 784, 476 756 C 450 747, 444 714, 468 698 C 524 662, 548 634, 558 594 Z" fill="#A8A8A8"/>
+  <path d="M 476 756 C 450 747, 444 714, 468 698 C 492 682, 520 676, 542 688 C 538 724, 514 756, 476 756 Z" fill="#E0E0E0"/>
+
+  <!-- Seated fox body (light-mid neutral gray: #B8B8B8) -->
+  <path d="M 358 548 C 358 492, 606 492, 606 548 L 618 700 C 618 746, 574 762, 482 762 C 390 762, 346 746, 346 700 Z" fill="#B8B8B8"/>
+
+  <!-- Chest bib (high-contrast soft light gray: #E0E0E0, L_rel = 0.745 <= 0.75) -->
+  <ellipse cx="482" cy="656" rx="68" ry="82" fill="#E0E0E0"/>
+
+  <!-- Left & right rounded fox ears -->
+  <path d="M 318 424 C 296 314, 336 238, 386 254 C 426 266, 452 332, 448 398 Z" fill="#B8B8B8"/>
+  <path d="M 342 396 C 330 330, 354 282, 382 292 C 406 300, 422 342, 420 388 Z" fill="#E0E0E0"/>
+  <path d="M 646 424 C 668 314, 628 238, 578 254 C 538 266, 512 332, 516 398 Z" fill="#B8B8B8"/>
+  <path d="M 622 396 C 634 330, 610 282, 582 292 C 558 300, 542 342, 544 388 Z" fill="#E0E0E0"/>
+
+  <!-- Fox head silhouette -->
+  <path d="M 294 452 C 294 358, 378 320, 482 320 C 586 320, 670 358, 670 452 C 670 538, 576 588, 482 588 C 388 588, 294 538, 294 452 Z" fill="#B8B8B8"/>
+
+  <!-- Fox cheek mask (#E0E0E0) -->
+  <path d="M 296 462 C 304 540, 392 588, 482 588 L 482 512 C 442 478, 360 450, 296 462 Z" fill="#E0E0E0"/>
+  <path d="M 668 462 C 660 540, 572 588, 482 588 L 482 512 C 522 478, 604 450, 668 462 Z" fill="#E0E0E0"/>
+
+  <!-- Crisp dark-neutral facial features (#2B2B2B, L_rel = 0.024 >= 0.015) -->
+  <circle cx="404" cy="460" r="18" fill="#2B2B2B"/>
+  <circle cx="560" cy="460" r="18" fill="#2B2B2B"/>
+  <ellipse cx="482" cy="520" rx="24" ry="17" fill="#2B2B2B"/>
+  <path d="M 456 544 Q 482 564 508 544" fill="none" stroke="#2B2B2B" stroke-width="10" stroke-linecap="round"/>
+</svg>

@@ -1,50 +1,17 @@
 # macOS
 .DS_Store
-._*
-.Spotlight-V100
-.Trashes
 
-# Xcode & Swift Package Manager
+# Swift Package Manager & Xcode build artifacts
+ios/Packages/*/.build/
+ios/Packages/*/*/.build/
 DerivedData/
-.build/
-.swiftpm/xcode/xcuserdata/
-xcuserdata/
 *.xcuserstate
-*.xcscmblueprint
-*.xccheckout
-*.moved-aside
-*.hmap
-*.ipa
-*.dSYM.zip
-*.dSYM
-*.xcarchive
+xcuserdata/
+.swiftpm/
 *.xcresult
-*.playground/timeline.xctimeline
-*.playground/playground.xcworkspace
 
-# Signing, Certificates & Secrets (Never commit)
-*.p12
-*.cer
-*.mobileprovision
-*.provisionprofile
-*.keystore
-*.jks
-*.key
-.env
-.env.*
-local.properties
+# Demo recordings (raw/encoded videos)
+demo/
 
-# Android & Gradle (Future Parity)
-.gradle/
-**/build/
-captures/
-.cxx/
-*.apk
-*.aab
-
-# Editors & Temp Files
-.idea/
-.vscode/
-*.swp
-*.swo
-*~
+# Local Xcode signing overrides
+ios/Local.xcconfig

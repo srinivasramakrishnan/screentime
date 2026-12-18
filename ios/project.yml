@@ -1,0 +1,100 @@
+name: CalmPlay
+options:
+  bundleIdPrefix: com.srini
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+  minimumXcodeGenVersion: "2.38.0"
+
+packages:
+  CoreDesignSystem:
+    path: Packages/CoreDesignSystem
+  MiniGameKit:
+    path: Packages/MiniGameKit
+  QuietFarm:
+    path: Packages/Games/QuietFarm
+  ForestFriends:
+    path: Packages/Games/ForestFriends
+  MeadowAnimalSorter:
+    path: Packages/Games/MeadowAnimalSorter
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+  configs:
+    Debug:
+      ONLY_ACTIVE_ARCH: YES
+
+targets:
+  CalmPlay:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: AppShell
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.srini.calmplay
+        PRODUCT_NAME: CalmPlay
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: AppShell/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_EMIT_LOC_STRINGS: YES
+    dependencies:
+      - package: CoreDesignSystem
+      - package: MiniGameKit
+      - package: QuietFarm
+      - package: ForestFriends
+      - package: MeadowAnimalSorter
+
+  AppShellUnitTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: AppShellUnitTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.srini.calmplay.unittests
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: CalmPlay
+      - package: CoreDesignSystem
+      - package: MiniGameKit
+
+  AppShellUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: AppShellUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.srini.calmplay.uitests
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: CalmPlay
+    dependencies:
+      - target: CalmPlay
+
+schemes:
+  CalmPlay:
+    build:
+      targets:
+        CalmPlay: all
+        AppShellUnitTests: [test]
+        AppShellUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - AppShellUnitTests
+        - AppShellUITests

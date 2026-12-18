@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="CalmPlay App Icon — Dim Airplane Cabin">
+  <!-- Full-bleed Charcoal-Taupe matte canvas (canvasPrimary.dark: #24211E) -->
+  <rect width="1024" height="1024" fill="#24211E"/>
+
+  <!-- Soft Muted Umber inner medallion (surfaceTile.dark: #302C28, borderHairline.dark: #47413B) -->
+  <circle cx="512" cy="512" r="392" fill="#302C28"/>
+  <circle cx="512" cy="512" r="390" fill="none" stroke="#47413B" stroke-width="4"/>
+
+  <!-- Grounding Deep Moss wooden meadow pebble (accentSageTint.dark: #2C362E) -->
+  <path d="M 224 726 C 320 666, 704 666, 800 726 C 724 816, 624 854, 512 854 C 400 854, 300 816, 224 726 Z" fill="#2C362E"/>
+
+  <!-- Left wooden sage leaf accent (accentSage.dark / Moonlit Sage: #82A189, vein: #2C362E) -->
+  <path d="M 244 692 C 206 624, 224 558, 254 550 C 284 542, 326 592, 314 668 C 308 696, 266 710, 244 692 Z" fill="#82A189"/>
+  <path d="M 256 576 C 266 614, 274 648, 282 686" fill="none" stroke="#2C362E" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Right wooden sage leaf sprig (accentSage.dark / Moonlit Sage: #82A189, vein: #2C362E) -->
+  <path d="M 690 656 C 718 574, 782 544, 802 558 C 822 572, 814 642, 744 686 C 714 704, 680 684, 690 656 Z" fill="#82A189"/>
+  <path d="M 786 578 C 762 608, 738 636, 712 666" fill="none" stroke="#2C362E" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Painted wooden fox curled tail (accentTerracotta.light / Warm Terracotta: #B8806E + Warm Parchment tip: #E6DFD3) -->
+  <path d="M 558 594 C 712 552, 786 648, 718 724 C 668 780, 560 784, 476 756 C 450 747, 444 714, 468 698 C 524 662, 548 634, 558 594 Z" fill="#B8806E"/>
+  <path d="M 476 756 C 450 747, 444 714, 468 698 C 492 682, 520 676, 542 688 C 538 724, 514 756, 476 756 Z" fill="#E6DFD3"/>
+
+  <!-- Painted wooden fox seated body (accentTerracotta.dark / Muted Clay: #C28B79) -->
+  <path d="M 358 548 C 358 492, 606 492, 606 548 L 618 700 C 618 746, 574 762, 482 762 C 390 762, 346 746, 346 700 Z" fill="#C28B79"/>
+
+  <!-- Fox Warm Parchment chest bib (inkPrimary.dark / illustrationCream.dark: #E6DFD3) -->
+  <ellipse cx="482" cy="656" rx="68" ry="82" fill="#E6DFD3"/>
+
+  <!-- Left rounded wooden fox ear -->
+  <path d="M 318 424 C 296 314, 336 238, 386 254 C 426 266, 452 332, 448 398 Z" fill="#C28B79"/>
+  <path d="M 342 396 C 330 330, 354 282, 382 292 C 406 300, 422 342, 420 388 Z" fill="#E6DFD3"/>
+
+  <!-- Right rounded wooden fox ear -->
+  <path d="M 646 424 C 668 314, 628 238, 578 254 C 538 266, 512 332, 516 398 Z" fill="#C28B79"/>
+  <path d="M 622 396 C 634 330, 610 282, 582 292 C 558 300, 542 342, 544 388 Z" fill="#E6DFD3"/>
+
+  <!-- Fox head silhouette (accentTerracotta.dark / Muted Clay: #C28B79) -->
+  <path d="M 294 452 C 294 358, 378 320, 482 320 C 586 320, 670 358, 670 452 C 670 538, 576 588, 482 588 C 388 588, 294 538, 294 452 Z" fill="#C28B79"/>
+
+  <!-- Fox Warm Parchment cheek mask (inkPrimary.dark / illustrationCream.dark: #E6DFD3) -->
+  <path d="M 296 462 C 304 540, 392 588, 482 588 L 482 512 C 442 478, 360 450, 296 462 Z" fill="#E6DFD3"/>
+  <path d="M 668 462 C 660 540, 572 588, 482 588 L 482 512 C 522 478, 604 450, 668 462 Z" fill="#E6DFD3"/>
+
+  <!-- Calm minimalist facial features (inkPrimary.light / Warm Espresso: #38332E) -->
+  <circle cx="404" cy="460" r="18" fill="#38332E"/>
+  <circle cx="560" cy="460" r="18" fill="#38332E"/>
+  <ellipse cx="482" cy="520" rx="24" ry="17" fill="#38332E"/>
+  <path d="M 456 544 Q 482 564 508 544" fill="none" stroke="#38332E" stroke-width="10" stroke-linecap="round"/>
+</svg>

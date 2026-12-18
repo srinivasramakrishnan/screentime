@@ -1,0 +1,713 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		014A82BE1C72B18936C22E1C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 21BFCE907673A48F8490D535 /* Assets.xcassets */; };
+		062C3B175189FB48C220B5C4 /* HomeGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E03E3CB0C110168ACC18A496 /* HomeGridView.swift */; };
+		077AA2E881F65454014A4F13 /* SessionTimerCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B122E0566E3829C14A08C6C0 /* SessionTimerCoordinator.swift */; };
+		1DB14E819EC6328E2D7D86E8 /* MiniGameKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC7369310F978F0A8750E2F2 /* MiniGameKit */; };
+		4F9275CB60E60368FD4D9691 /* MeadowAnimalSorter in Frameworks */ = {isa = PBXBuildFile; productRef = FF3106573D17AFEB8097E001 /* MeadowAnimalSorter */; };
+		51E3689263ADF560D92C176F /* AppShellUnitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FBA4A055024657C7490EA0F /* AppShellUnitTests.swift */; };
+		62905390A22B879C7ABF0BA9 /* AudioSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FCB3A34C367FDE6179CB32A /* AudioSessionCoordinator.swift */; };
+		64C596B202C90BA6103FE761 /* ParentPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD9753881873AA69375AADE /* ParentPanelView.swift */; };
+		71E62774F3E27468ABBC007A /* ParentGateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74905C3BCE9AB12C5667FCC9 /* ParentGateView.swift */; };
+		882C9040E079D951E8AF77E9 /* CalmPlayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3A6FC4B7E370F2B4B4FC6B /* CalmPlayApp.swift */; };
+		89A7623E56ECEB54169FD38C /* CalmPlayDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 241D2201CF3B1A4C076E5CD3 /* CalmPlayDemoUITests.swift */; };
+		9B9C7B58DBC0CB64832F299E /* MiniGameKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9F147A14601DE977AEBADBFA /* MiniGameKit */; };
+		A330BE8BA797659C4A2ADFAE /* WindDownIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C186581FDFCA0E9008D06531 /* WindDownIndicatorView.swift */; };
+		A34A34F6E801EEC42E820840 /* GameHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3AF878C8A3CD92E1CB31C48 /* GameHostView.swift */; };
+		AA3584D8F6228418F4FDA8D0 /* AppShellUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422F636FDE899D631505C1D4 /* AppShellUITests.swift */; };
+		C4280F21D81F7AE67A1E546E /* EdgeSwipeDeferralBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0BCFD9CB5E55F4B07197521 /* EdgeSwipeDeferralBridge.swift */; };
+		CCAFA41B7902DBE0329B7A89 /* CoreDesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 6924C8A9D86DEE051DEEB9F7 /* CoreDesignSystem */; };
+		CF95FD198C7D5C64C3598F37 /* GameRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F3502C09A9EEFCA693CB65A /* GameRegistry.swift */; };
+		D48D8CD9189AF9D663ABB761 /* ForestFriends in Frameworks */ = {isa = PBXBuildFile; productRef = 2E3C7F70C5AAC50F23D9A29D /* ForestFriends */; };
+		EA72295925729664571C5856 /* CalmAcousticSynthesizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EEEB56D07B971ADD06B576 /* CalmAcousticSynthesizer.swift */; };
+		EC768D46AF0F77299A52958A /* SessionBlockerOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7CC02C02ABAE756DF50673B /* SessionBlockerOverlay.swift */; };
+		ED2E81C93212E4EF01BBB43F /* CoreDesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = B54D7E87B20A87845EFFA5EB /* CoreDesignSystem */; };
+		F5AA40BE7D61609F927EAA3D /* AppSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17B1F33C0C2C38E6767672E4 /* AppSettingsStore.swift */; };
+		FC96F1F54E41A6B49BEFAF7E /* QuietFarm in Frameworks */ = {isa = PBXBuildFile; productRef = F5498687EED53941CA82850E /* QuietFarm */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0B8BBB89CB76FBF500185EE1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BD681AE6B831D41E6728D17D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 48E93738664C8DD4ECA26E30;
+			remoteInfo = CalmPlay;
+		};
+		59C0FAD77CEE7C8C7B4335CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BD681AE6B831D41E6728D17D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 48E93738664C8DD4ECA26E30;
+			remoteInfo = CalmPlay;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0FCB3A34C367FDE6179CB32A /* AudioSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionCoordinator.swift; sourceTree = "<group>"; };
+		127105E6F3B20765CAE08E4A /* AppShellUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AppShellUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		17B1F33C0C2C38E6767672E4 /* AppSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsStore.swift; sourceTree = "<group>"; };
+		1F3502C09A9EEFCA693CB65A /* GameRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameRegistry.swift; sourceTree = "<group>"; };
+		21BFCE907673A48F8490D535 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		241D2201CF3B1A4C076E5CD3 /* CalmPlayDemoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalmPlayDemoUITests.swift; sourceTree = "<group>"; };
+		2FBA4A055024657C7490EA0F /* AppShellUnitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShellUnitTests.swift; sourceTree = "<group>"; };
+		422F636FDE899D631505C1D4 /* AppShellUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShellUITests.swift; sourceTree = "<group>"; };
+		508764BE942ED5110F65BAEB /* AppShellUnitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AppShellUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		59827365EB27662ACFF63E2A /* MeadowAnimalSorter */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MeadowAnimalSorter; path = Packages/Games/MeadowAnimalSorter; sourceTree = SOURCE_ROOT; };
+		5A73CB58C541CF64B98AE505 /* CoreDesignSystem */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CoreDesignSystem; path = Packages/CoreDesignSystem; sourceTree = SOURCE_ROOT; };
+		5D8DBFFBCD11086C93375364 /* MiniGameKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MiniGameKit; path = Packages/MiniGameKit; sourceTree = SOURCE_ROOT; };
+		64EEEB56D07B971ADD06B576 /* CalmAcousticSynthesizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalmAcousticSynthesizer.swift; sourceTree = "<group>"; };
+		74905C3BCE9AB12C5667FCC9 /* ParentGateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentGateView.swift; sourceTree = "<group>"; };
+		78730CC80B0FAB83F98B35E0 /* CalmPlay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CalmPlay.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7C3A6FC4B7E370F2B4B4FC6B /* CalmPlayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalmPlayApp.swift; sourceTree = "<group>"; };
+		7CD9753881873AA69375AADE /* ParentPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentPanelView.swift; sourceTree = "<group>"; };
+		92FF2E720CB0B68AEA709EB0 /* QuietFarm */ = {isa = PBXFileReference; lastKnownFileType = folder; name = QuietFarm; path = Packages/Games/QuietFarm; sourceTree = SOURCE_ROOT; };
+		A0BCFD9CB5E55F4B07197521 /* EdgeSwipeDeferralBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgeSwipeDeferralBridge.swift; sourceTree = "<group>"; };
+		B122E0566E3829C14A08C6C0 /* SessionTimerCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimerCoordinator.swift; sourceTree = "<group>"; };
+		B28FCAF9B3259F44128325FB /* ForestFriends */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ForestFriends; path = Packages/Games/ForestFriends; sourceTree = SOURCE_ROOT; };
+		C186581FDFCA0E9008D06531 /* WindDownIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindDownIndicatorView.swift; sourceTree = "<group>"; };
+		E03E3CB0C110168ACC18A496 /* HomeGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeGridView.swift; sourceTree = "<group>"; };
+		F3AF878C8A3CD92E1CB31C48 /* GameHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameHostView.swift; sourceTree = "<group>"; };
+		F7CC02C02ABAE756DF50673B /* SessionBlockerOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionBlockerOverlay.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		35FF2887B998A98A330B26ED /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED2E81C93212E4EF01BBB43F /* CoreDesignSystem in Frameworks */,
+				9B9C7B58DBC0CB64832F299E /* MiniGameKit in Frameworks */,
+				FC96F1F54E41A6B49BEFAF7E /* QuietFarm in Frameworks */,
+				D48D8CD9189AF9D663ABB761 /* ForestFriends in Frameworks */,
+				4F9275CB60E60368FD4D9691 /* MeadowAnimalSorter in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4EC9BE2A5A823CB69D0D9C7C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CCAFA41B7902DBE0329B7A89 /* CoreDesignSystem in Frameworks */,
+				1DB14E819EC6328E2D7D86E8 /* MiniGameKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0416D76561105C92FB077FFF /* AppShell */ = {
+			isa = PBXGroup;
+			children = (
+				7C3A6FC4B7E370F2B4B4FC6B /* CalmPlayApp.swift */,
+				765042A770A2C19E82888F0C /* Registry */,
+				792E922D1ACE33D6BEF7D27E /* Resources */,
+				A3048B5E3BCB12E20CE6EE71 /* Services */,
+				1C660686FF46B8FC86C24796 /* Views */,
+			);
+			path = AppShell;
+			sourceTree = "<group>";
+		};
+		1C660686FF46B8FC86C24796 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A0BCFD9CB5E55F4B07197521 /* EdgeSwipeDeferralBridge.swift */,
+				F3AF878C8A3CD92E1CB31C48 /* GameHostView.swift */,
+				E03E3CB0C110168ACC18A496 /* HomeGridView.swift */,
+				74905C3BCE9AB12C5667FCC9 /* ParentGateView.swift */,
+				7CD9753881873AA69375AADE /* ParentPanelView.swift */,
+				F7CC02C02ABAE756DF50673B /* SessionBlockerOverlay.swift */,
+				C186581FDFCA0E9008D06531 /* WindDownIndicatorView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		2CA1F7789F080519366C68F7 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				5A73CB58C541CF64B98AE505 /* CoreDesignSystem */,
+				B28FCAF9B3259F44128325FB /* ForestFriends */,
+				59827365EB27662ACFF63E2A /* MeadowAnimalSorter */,
+				5D8DBFFBCD11086C93375364 /* MiniGameKit */,
+				92FF2E720CB0B68AEA709EB0 /* QuietFarm */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		5D6ED8BB6163D99D1132FE80 /* AppShellUITests */ = {
+			isa = PBXGroup;
+			children = (
+				422F636FDE899D631505C1D4 /* AppShellUITests.swift */,
+				241D2201CF3B1A4C076E5CD3 /* CalmPlayDemoUITests.swift */,
+			);
+			path = AppShellUITests;
+			sourceTree = "<group>";
+		};
+		765042A770A2C19E82888F0C /* Registry */ = {
+			isa = PBXGroup;
+			children = (
+				1F3502C09A9EEFCA693CB65A /* GameRegistry.swift */,
+			);
+			path = Registry;
+			sourceTree = "<group>";
+		};
+		792E922D1ACE33D6BEF7D27E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				21BFCE907673A48F8490D535 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A3048B5E3BCB12E20CE6EE71 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				17B1F33C0C2C38E6767672E4 /* AppSettingsStore.swift */,
+				0FCB3A34C367FDE6179CB32A /* AudioSessionCoordinator.swift */,
+				64EEEB56D07B971ADD06B576 /* CalmAcousticSynthesizer.swift */,
+				B122E0566E3829C14A08C6C0 /* SessionTimerCoordinator.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		BB5EB2300F6F5560FB2562CC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				127105E6F3B20765CAE08E4A /* AppShellUITests.xctest */,
+				508764BE942ED5110F65BAEB /* AppShellUnitTests.xctest */,
+				78730CC80B0FAB83F98B35E0 /* CalmPlay.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E52BEA721B45B6169599FA9D = {
+			isa = PBXGroup;
+			children = (
+				0416D76561105C92FB077FFF /* AppShell */,
+				5D6ED8BB6163D99D1132FE80 /* AppShellUITests */,
+				F5EC265785A31C3ECADC87E4 /* AppShellUnitTests */,
+				2CA1F7789F080519366C68F7 /* Packages */,
+				BB5EB2300F6F5560FB2562CC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F5EC265785A31C3ECADC87E4 /* AppShellUnitTests */ = {
+			isa = PBXGroup;
+			children = (
+				2FBA4A055024657C7490EA0F /* AppShellUnitTests.swift */,
+			);
+			path = AppShellUnitTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		06D63C2501BF2EC4424032F4 /* AppShellUnitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F4EE5375E2B3E7E2CA187F91 /* Build configuration list for PBXNativeTarget "AppShellUnitTests" */;
+			buildPhases = (
+				9F43720EABBE81B207F5ED78 /* Sources */,
+				4EC9BE2A5A823CB69D0D9C7C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CF8643D0C66CA302C35508B5 /* PBXTargetDependency */,
+			);
+			name = AppShellUnitTests;
+			packageProductDependencies = (
+				6924C8A9D86DEE051DEEB9F7 /* CoreDesignSystem */,
+				CC7369310F978F0A8750E2F2 /* MiniGameKit */,
+			);
+			productName = AppShellUnitTests;
+			productReference = 508764BE942ED5110F65BAEB /* AppShellUnitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		48E93738664C8DD4ECA26E30 /* CalmPlay */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A78F4DA1C5DBDA7712930AC2 /* Build configuration list for PBXNativeTarget "CalmPlay" */;
+			buildPhases = (
+				E5CE31A4D8C3304CD2078A57 /* Sources */,
+				7B5A59F79D9D315FF5CBAB59 /* Resources */,
+				35FF2887B998A98A330B26ED /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CalmPlay;
+			packageProductDependencies = (
+				B54D7E87B20A87845EFFA5EB /* CoreDesignSystem */,
+				9F147A14601DE977AEBADBFA /* MiniGameKit */,
+				F5498687EED53941CA82850E /* QuietFarm */,
+				2E3C7F70C5AAC50F23D9A29D /* ForestFriends */,
+				FF3106573D17AFEB8097E001 /* MeadowAnimalSorter */,
+			);
+			productName = CalmPlay;
+			productReference = 78730CC80B0FAB83F98B35E0 /* CalmPlay.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E21E3E533469E73E69890B16 /* AppShellUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E19BADFADDFE87EC7341032F /* Build configuration list for PBXNativeTarget "AppShellUITests" */;
+			buildPhases = (
+				FEFFE013DBD910C48E265700 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4EBEF6C8D0AB22EE2C35EF70 /* PBXTargetDependency */,
+			);
+			name = AppShellUITests;
+			packageProductDependencies = (
+			);
+			productName = AppShellUITests;
+			productReference = 127105E6F3B20765CAE08E4A /* AppShellUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BD681AE6B831D41E6728D17D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E21E3E533469E73E69890B16 = {
+						TestTargetID = 48E93738664C8DD4ECA26E30;
+					};
+				};
+			};
+			buildConfigurationList = FCAA5838F956551F999AD8CF /* Build configuration list for PBXProject "CalmPlay" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E52BEA721B45B6169599FA9D;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0132C6282D428C9CD794D95F /* XCLocalSwiftPackageReference "Packages/CoreDesignSystem" */,
+				78C1EAAD9128988A1BEE9C98 /* XCLocalSwiftPackageReference "Packages/Games/ForestFriends" */,
+				9B8907FBF448441E7AE4B52B /* XCLocalSwiftPackageReference "Packages/Games/MeadowAnimalSorter" */,
+				B7F2CAEA2AF359F59B8C437C /* XCLocalSwiftPackageReference "Packages/MiniGameKit" */,
+				49EF7099D05572FA138D6BFF /* XCLocalSwiftPackageReference "Packages/Games/QuietFarm" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BB5EB2300F6F5560FB2562CC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				48E93738664C8DD4ECA26E30 /* CalmPlay */,
+				06D63C2501BF2EC4424032F4 /* AppShellUnitTests */,
+				E21E3E533469E73E69890B16 /* AppShellUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7B5A59F79D9D315FF5CBAB59 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				014A82BE1C72B18936C22E1C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9F43720EABBE81B207F5ED78 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51E3689263ADF560D92C176F /* AppShellUnitTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E5CE31A4D8C3304CD2078A57 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F5AA40BE7D61609F927EAA3D /* AppSettingsStore.swift in Sources */,
+				62905390A22B879C7ABF0BA9 /* AudioSessionCoordinator.swift in Sources */,
+				EA72295925729664571C5856 /* CalmAcousticSynthesizer.swift in Sources */,
+				882C9040E079D951E8AF77E9 /* CalmPlayApp.swift in Sources */,
+				C4280F21D81F7AE67A1E546E /* EdgeSwipeDeferralBridge.swift in Sources */,
+				A34A34F6E801EEC42E820840 /* GameHostView.swift in Sources */,
+				CF95FD198C7D5C64C3598F37 /* GameRegistry.swift in Sources */,
+				062C3B175189FB48C220B5C4 /* HomeGridView.swift in Sources */,
+				71E62774F3E27468ABBC007A /* ParentGateView.swift in Sources */,
+				64C596B202C90BA6103FE761 /* ParentPanelView.swift in Sources */,
+				EC768D46AF0F77299A52958A /* SessionBlockerOverlay.swift in Sources */,
+				077AA2E881F65454014A4F13 /* SessionTimerCoordinator.swift in Sources */,
+				A330BE8BA797659C4A2ADFAE /* WindDownIndicatorView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FEFFE013DBD910C48E265700 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA3584D8F6228418F4FDA8D0 /* AppShellUITests.swift in Sources */,
+				89A7623E56ECEB54169FD38C /* CalmPlayDemoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4EBEF6C8D0AB22EE2C35EF70 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 48E93738664C8DD4ECA26E30 /* CalmPlay */;
+			targetProxy = 0B8BBB89CB76FBF500185EE1 /* PBXContainerItemProxy */;
+		};
+		CF8643D0C66CA302C35508B5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 48E93738664C8DD4ECA26E30 /* CalmPlay */;
+			targetProxy = 59C0FAD77CEE7C8C7B4335CC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00C9FF3CD8AEE5ED138BD065 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AppShell/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.srini.calmplay;
+				PRODUCT_NAME = CalmPlay;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		42250A57A8A151FA973777CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4BB3869B1EFD5953BADB3579 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.srini.calmplay.unittests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CalmPlay.app/CalmPlay";
+			};
+			name = Debug;
+		};
+		58BA12A47C3E6C5405F3164E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.srini.calmplay.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CalmPlay;
+			};
+			name = Debug;
+		};
+		5BF03EA1BDF7536621D11916 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		69007DE9159B08866A74D744 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AppShell/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.srini.calmplay;
+				PRODUCT_NAME = CalmPlay;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B8FAD00E8C22DC72102742EF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.srini.calmplay.unittests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CalmPlay.app/CalmPlay";
+			};
+			name = Release;
+		};
+		E5EF1A82F27D4F26487BFF56 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.srini.calmplay.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CalmPlay;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A78F4DA1C5DBDA7712930AC2 /* Build configuration list for PBXNativeTarget "CalmPlay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00C9FF3CD8AEE5ED138BD065 /* Debug */,
+				69007DE9159B08866A74D744 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E19BADFADDFE87EC7341032F /* Build configuration list for PBXNativeTarget "AppShellUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				58BA12A47C3E6C5405F3164E /* Debug */,
+				E5EF1A82F27D4F26487BFF56 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F4EE5375E2B3E7E2CA187F91 /* Build configuration list for PBXNativeTarget "AppShellUnitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4BB3869B1EFD5953BADB3579 /* Debug */,
+				B8FAD00E8C22DC72102742EF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FCAA5838F956551F999AD8CF /* Build configuration list for PBXProject "CalmPlay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				42250A57A8A151FA973777CC /* Debug */,
+				5BF03EA1BDF7536621D11916 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0132C6282D428C9CD794D95F /* XCLocalSwiftPackageReference "Packages/CoreDesignSystem" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CoreDesignSystem;
+		};
+		49EF7099D05572FA138D6BFF /* XCLocalSwiftPackageReference "Packages/Games/QuietFarm" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Games/QuietFarm;
+		};
+		78C1EAAD9128988A1BEE9C98 /* XCLocalSwiftPackageReference "Packages/Games/ForestFriends" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Games/ForestFriends;
+		};
+		9B8907FBF448441E7AE4B52B /* XCLocalSwiftPackageReference "Packages/Games/MeadowAnimalSorter" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Games/MeadowAnimalSorter;
+		};
+		B7F2CAEA2AF359F59B8C437C /* XCLocalSwiftPackageReference "Packages/MiniGameKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/MiniGameKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2E3C7F70C5AAC50F23D9A29D /* ForestFriends */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ForestFriends;
+		};
+		6924C8A9D86DEE051DEEB9F7 /* CoreDesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CoreDesignSystem;
+		};
+		9F147A14601DE977AEBADBFA /* MiniGameKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MiniGameKit;
+		};
+		B54D7E87B20A87845EFFA5EB /* CoreDesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CoreDesignSystem;
+		};
+		CC7369310F978F0A8750E2F2 /* MiniGameKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MiniGameKit;
+		};
+		F5498687EED53941CA82850E /* QuietFarm */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QuietFarm;
+		};
+		FF3106573D17AFEB8097E001 /* MeadowAnimalSorter */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MeadowAnimalSorter;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = BD681AE6B831D41E6728D17D /* Project object */;
+}

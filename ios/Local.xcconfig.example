@@ -1,0 +1,4 @@
+// Copy to ios/Local.xcconfig and set your Apple Developer Team ID for physical-device builds:
+//   DEVELOPMENT_TEAM = YOUR_TEAM_ID
+// Pass to xcodebuild with: -xcconfig ios/Local.xcconfig
+DEVELOPMENT_TEAM =
