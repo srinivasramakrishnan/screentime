@@ -20,6 +20,8 @@ A personal, **100% offline Universal iOS & iPadOS app** for a 3-year-old child, 
 | 2 | **Forest Friends** | `forest-friends` | Living woodland clearing where toddlers spot peeking forest clues, feed chunky acorns to a squirrel, and gently switch between day and cozy twilight. | [forest-friends.md](docs/specs/games/forest-friends.md) |
 | 3 | **Meadow Animal Sorter** | `meadow-animal-sorter` | Three rotating Montessori wooden-inset boards where toddlers match animals to their homes, favorite foods, and parents. | [meadow-animal-sorter.md](docs/specs/games/meadow-animal-sorter.md) |
 | 4 | **Balance Scale Bridge** | `balance-scale-bridge` | Chunky wooden balance scale spanning a quiet creek where toddlers add and remove unit blocks (`1–5`) to level the bridge and help a woodland friend cross. | [balance-scale-bridge.md](docs/specs/games/balance-scale-bridge.md) |
+| 5 | **Caterpillar Pattern Train** | `caterpillar-pattern-train` | Smiling painted-wood caterpillar train where toddlers complete color-and-shape patterns (`AB`, `AAB`, `ABC`) with a musical pattern echo to chug into a garden station or unfold into a patterned butterfly. | [caterpillar-pattern-train.md](docs/specs/games/caterpillar-pattern-train.md) |
+| 6 | **Berry Basket Ten-Frame** | `berry-basket-ten-frame` | Cozy woodland 5-frame expanding to a 2×5 10-frame where toddlers pluck strawberries from a leafy bush to feed a hungry animal friend with ascending pentatonic counting and crunchy munching. | [berry-basket-ten-frame.md](docs/specs/games/berry-basket-ten-frame.md) |
 
 ## Running on a Test Device (iPhone / iPad)
 

@@ -14,14 +14,18 @@ This is the single source of truth for **built mini-games** and **games queued t
 | 2 | `forest-friends` | Forest Friends | Stage 3.1 (v2.0) | `ForestFriends` (`ForestFriendsModule`) | — | [forest-friends.md](specs/games/forest-friends.md) | Built |
 | 3 | `meadow-animal-sorter` | Meadow Animal Sorter | Stage 3.1 (v2.0) | `MeadowAnimalSorter` (`MeadowAnimalSorterModule`) | — | [meadow-animal-sorter.md](specs/games/meadow-animal-sorter.md) | Built |
 | 4 | `balance-scale-bridge` | Balance Scale Bridge (`Balance Bridge`) | Stage 4+ (v1.0) | `BalanceScaleBridge` (`BalanceScaleBridgeModule`) | — | [balance-scale-bridge.md](specs/games/balance-scale-bridge.md) | Built |
+| 5 | `caterpillar-pattern-train` | Caterpillar Pattern Train (`Pattern Train`) | Stage 4+ (v1.0) | `CaterpillarPatternTrain` (`CaterpillarPatternTrainModule`) | — | [caterpillar-pattern-train.md](specs/games/caterpillar-pattern-train.md) | Built |
+| 6 | `berry-basket-ten-frame` | Berry Basket Ten-Frame (`Berry Basket`) | Stage 4+ (v1.0) | `BerryBasketTenFrame` (`BerryBasketTenFrameModule`) | — | [berry-basket-ten-frame.md](specs/games/berry-basket-ten-frame.md) | Built |
 
 ---
 
 ## Games to Be Built (Backlog)
 
+*No games currently queued. Add an entry below or prompt `/gamedesigner-zack` directly to design and build the next game.*
+
 | Game ID | Title / Prompt | Target Platform(s) | Status | Spec | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `berry-basket-ten-frame` | Berry Basket Ten-Frame (`Berry Basket`) | Universal iOS & iPadOS | `In Design` | [berry-basket-ten-frame.md](specs/games/berry-basket-ten-frame.md) | 5-frame expanding to 2×5 10-frame; hungry woodland animal + strawberry bush; calm blossom celebration replacing confetti |
+| — | — | — | — | — | — |
 
 ---
 

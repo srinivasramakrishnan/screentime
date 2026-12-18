@@ -28,10 +28,10 @@ final class AppShellUnitTests: XCTestCase {
 
     func testGameRegistryListsAllEnabledGames() {
         let modules = GameRegistry.enabledModules
-        XCTAssertEqual(modules.count, 4)
+        XCTAssertEqual(modules.count, 6)
         let ids = modules.map(\.descriptor.id)
-        XCTAssertEqual(ids, ["quiet-farm", "forest-friends", "meadow-animal-sorter", "balance-scale-bridge"])
-        XCTAssertEqual(Set(ids).count, 4)
+        XCTAssertEqual(ids, ["quiet-farm", "forest-friends", "meadow-animal-sorter", "balance-scale-bridge", "berry-basket-ten-frame", "caterpillar-pattern-train"])
+        XCTAssertEqual(Set(ids).count, 6)
         for module in modules {
             XCTAssertFalse(module.descriptor.parentDescription.isEmpty)
             XCTAssertFalse(module.descriptor.developmentalDomains.isEmpty)
@@ -44,16 +44,18 @@ final class AppShellUnitTests: XCTestCase {
         let store = AppSettingsStore(userDefaults: defaults)
         let modules = GameRegistry.enabledModules
 
-        // Can hide first three of four games
+        // Can hide first five of six games
         XCTAssertTrue(store.setGameVisibility("quiet-farm", isVisible: false, among: modules))
         XCTAssertTrue(store.setGameVisibility("forest-friends", isVisible: false, among: modules))
         XCTAssertTrue(store.setGameVisibility("meadow-animal-sorter", isVisible: false, among: modules))
-        XCTAssertEqual(store.visibleModules(from: modules).map(\.descriptor.id), ["balance-scale-bridge"])
+        XCTAssertTrue(store.setGameVisibility("balance-scale-bridge", isVisible: false, among: modules))
+        XCTAssertTrue(store.setGameVisibility("berry-basket-ten-frame", isVisible: false, among: modules))
+        XCTAssertEqual(store.visibleModules(from: modules).map(\.descriptor.id), ["caterpillar-pattern-train"])
 
         // MUST refuse hiding the final visible tile (PRD AC-4.4)
-        XCTAssertFalse(store.canHideGame("balance-scale-bridge", among: modules))
-        XCTAssertFalse(store.setGameVisibility("balance-scale-bridge", isVisible: false, among: modules))
-        XCTAssertEqual(store.visibleModules(from: modules).map(\.descriptor.id), ["balance-scale-bridge"])
+        XCTAssertFalse(store.canHideGame("caterpillar-pattern-train", among: modules))
+        XCTAssertFalse(store.setGameVisibility("caterpillar-pattern-train", isVisible: false, among: modules))
+        XCTAssertEqual(store.visibleModules(from: modules).map(\.descriptor.id), ["caterpillar-pattern-train"])
     }
 
     func testSettingsReorderingAndNewGameAppendedAtEnd() {
@@ -64,7 +66,7 @@ final class AppShellUnitTests: XCTestCase {
         store.moveGame(id: "forest-friends", direction: -1, among: initial)
         XCTAssertEqual(
             store.orderedModules(from: initial).map(\.descriptor.id),
-            ["forest-friends", "quiet-farm", "meadow-animal-sorter", "balance-scale-bridge"]
+            ["forest-friends", "quiet-farm", "meadow-animal-sorter", "balance-scale-bridge", "berry-basket-ten-frame", "caterpillar-pattern-train"]
         )
 
         // Persist across re-instantiation
@@ -72,7 +74,7 @@ final class AppShellUnitTests: XCTestCase {
         let expanded: [any MiniGameModule] = initial + [MockThirdModule()]
         XCTAssertEqual(
             reloaded.orderedModules(from: expanded).map(\.descriptor.id),
-            ["forest-friends", "quiet-farm", "meadow-animal-sorter", "balance-scale-bridge", "mock-third-game"],
+            ["forest-friends", "quiet-farm", "meadow-animal-sorter", "balance-scale-bridge", "berry-basket-ten-frame", "caterpillar-pattern-train", "mock-third-game"],
             "Newly added games must appear at the end without disrupting custom order"
         )
     }
@@ -174,7 +176,7 @@ final class AppShellUnitTests: XCTestCase {
 
     func testCalmAcousticSynthesizerGeneratesValidWAVForAllCues() {
         let synth = CalmAcousticSynthesizer()
-        XCTAssertEqual(CalmAcousticCue.allCases.count, 31)
+        XCTAssertEqual(CalmAcousticCue.allCases.count, 36)
 
         let minFrames = Int(CalmAcousticSynthesizer.minDurationSeconds * Double(CalmAcousticSynthesizer.sampleRate))
         let maxFrames = Int(CalmAcousticSynthesizer.maxDurationSeconds * Double(CalmAcousticSynthesizer.sampleRate))

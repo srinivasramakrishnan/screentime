@@ -1,4 +1,6 @@
 import BalanceScaleBridge
+import BerryBasketTenFrame
+import CaterpillarPatternTrain
 import ForestFriends
 import MeadowAnimalSorter
 import MiniGameKit
@@ -10,7 +12,9 @@ public enum GameRegistry {
         QuietFarmModule(),
         ForestFriendsModule(),
         MeadowAnimalSorterModule(),
-        BalanceScaleBridgeModule()
+        BalanceScaleBridgeModule(),
+        BerryBasketTenFrameModule(),
+        CaterpillarPatternTrainModule()
     ]
 
     public static var enabledModules: [any MiniGameModule] {

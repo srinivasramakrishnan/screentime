@@ -35,7 +35,7 @@ public final class CalmAcousticSynthesizer {
         cache.removeAll()
     }
 
-    // MARK: - Cue Routing (31 Calm Cues, 0.16s–0.75s)
+    // MARK: - Cue Routing (36 Calm Cues, 0.16s–0.75s)
 
     private func synthesizeSamples(for cue: CalmAcousticCue) -> [Double] {
         switch cue {
@@ -328,6 +328,21 @@ public final class CalmAcousticSynthesizer {
 
         case .marimbaA4:
             return renderMarimbaNote(frequency: 440.00)
+
+        case .marimbaC5:
+            return renderMarimbaNote(frequency: 523.25)
+
+        case .marimbaD5:
+            return renderMarimbaNote(frequency: 587.33)
+
+        case .marimbaE5:
+            return renderMarimbaNote(frequency: 659.25)
+
+        case .marimbaG5:
+            return renderMarimbaNote(frequency: 783.99)
+
+        case .marimbaA5:
+            return renderMarimbaNote(frequency: 880.00)
         }
     }
 

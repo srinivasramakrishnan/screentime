@@ -19,6 +19,10 @@ packages:
     path: Packages/Games/MeadowAnimalSorter
   BalanceScaleBridge:
     path: Packages/Games/BalanceScaleBridge
+  BerryBasketTenFrame:
+    path: Packages/Games/BerryBasketTenFrame
+  CaterpillarPatternTrain:
+    path: Packages/Games/CaterpillarPatternTrain
 
 settings:
   base:
@@ -55,6 +59,8 @@ targets:
       - package: ForestFriends
       - package: MeadowAnimalSorter
       - package: BalanceScaleBridge
+      - package: BerryBasketTenFrame
+      - package: CaterpillarPatternTrain
 
   AppShellUnitTests:
     type: bundle.unit-test
