@@ -37,7 +37,7 @@ See [`docs/PROJECT.md`](docs/PROJECT.md) for current stage gates, active roadmap
   - **Android (parity/port)**: Isolated Gradle library module (`:games:<game-id>`) with `dynamicColor = false` and zero `INTERNET` / `ACCESS_NETWORK_STATE` permissions in `AndroidManifest.xml`.
 - **Shared Tokens**: All UI consumes `DesignSystem` derived from `design/tokens/tokens.json` (`SF Pro Rounded` on iOS). Never hardcode raw hex values or ad-hoc animation curves.
 - **Key Project Paths**:
-  - Product & Specs: `docs/PROJECT.md`, `docs/specs/platform-requirements.md`, `docs/specs/games/<game-id>.md`
+  - Product & Specs: `docs/PROJECT.md`, `docs/games-log.md`, `docs/specs/platform-requirements.md`, `docs/specs/games/<game-id>.md`
   - Architecture & ADRs: `docs/architecture/systems-architecture.md`, `docs/architecture/adr/ADR-*.md`
   - Design & Tokens: `docs/design/design-system.md`, `design/tokens/tokens.json`, `design/mockups/*`, `design/assets/*`
   - iOS App & Demo UI Tests: `ios/CalmPlay.xcodeproj`, scheme `CalmPlay`, UI test class `AppShellUITests/CalmPlayDemoUITests`
