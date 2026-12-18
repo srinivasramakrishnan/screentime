@@ -1,8 +1,6 @@
-# Screentime — Offline Calm Toddler Mini-Game Shell (Universal iOS & iPadOS)
+# CalmPlay (`screentime`) — Offline Calm Toddler Mini-Game Shell (Universal iOS & iPadOS)
 
 A personal, **100% offline Universal iOS & iPadOS app** for a 3-year-old child, built for airplane travel (handheld iPhone and iPad Landscape on a tray table) and calm, bounded play. The app launches instantly into a muted grid of mini-game tiles and is architected as a **plug-and-play shell** so new educational, low-stimulation mini-games can be added as isolated local Swift Packages without touching existing games.
-
-> **Current Stage**: Stage 1 — Research, Requirements, Systems Architecture & Design System (no application code until Stage 1 review is approved).
 
 ## Core Principles
 
@@ -12,39 +10,86 @@ A personal, **100% offline Universal iOS & iPadOS app** for a 3-year-old child, 
 - **Age-3 First**: Non-reader friendly, large touch targets, forgiving interactions, no fail states, 100% playable on mute.
 - **Parent-Bounded Sessions**: Optional parent-gated Global Session Timer with a gentle visual wind-down cue and persistent Calm Blocker screen.
 
+## Games
+
+> Keep this list in sync with [`docs/games-log.md`](docs/games-log.md) whenever a new mini-game is added.
+
+| # | Game | ID | Description | Spec |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **Quiet Farm** | `quiet-farm` | Tactile wooden-toy farmyard where toddlers feed friendly animals, hatch a speckled egg, gather soft wool, and drive hay to the barn. | [quiet-farm.md](docs/specs/games/quiet-farm.md) |
+| 2 | **Forest Friends** | `forest-friends` | Living woodland clearing where toddlers spot peeking forest clues, feed chunky acorns to a squirrel, and gently switch between day and cozy twilight. | [forest-friends.md](docs/specs/games/forest-friends.md) |
+| 3 | **Meadow Animal Sorter** | `meadow-animal-sorter` | Three rotating Montessori wooden-inset boards where toddlers match animals to their homes, favorite foods, and parents. | [meadow-animal-sorter.md](docs/specs/games/meadow-animal-sorter.md) |
+| 4 | **Balance Scale Bridge** | `balance-scale-bridge` | Chunky wooden balance scale spanning a quiet creek where toddlers add and remove unit blocks (`1–5`) to level the bridge and help a woodland friend cross. | [balance-scale-bridge.md](docs/specs/games/balance-scale-bridge.md) |
+
+## Running on a Test Device (iPhone / iPad)
+
+### Prerequisites
+
+- **Mac** with **Xcode 15+** signed into your Apple ID (`Xcode > Settings > Accounts`).
+- **iPhone or iPad** running **iOS / iPadOS 17.0+** and a USB cable for initial pairing.
+
+### One-Time Device Setup
+
+1. Connect your iPhone or iPad to your Mac via USB and tap **Trust This Computer** on the device.
+2. On the device, enable **Developer Mode**: `Settings > Privacy & Security > Developer Mode` → toggle **ON** and restart the device.
+3. *(Optional)* In Xcode, open `Window > Devices and Simulators`, select your device, and check **Connect via network** so future builds can deploy over Wi-Fi.
+
+### Build & Install from Xcode
+
+1. Open [`ios/CalmPlay.xcodeproj`](ios/CalmPlay.xcodeproj) in Xcode.
+2. Select the **CalmPlay** target → **Signing & Capabilities** → choose your **Team** (`Personal Team` for a Free Apple ID, or your Paid Apple Developer Team) and set a unique Bundle Identifier if needed (default: `com.srini.calmplay`).
+3. Select your connected iPhone or iPad as the run destination and press **`Cmd + R`** to build and launch.
+4. *(First install on a Free Apple ID only)* On the device, go to `Settings > General > VPN & Device Management`, tap your Apple ID under **Developer App**, and tap **Trust**.
+
+### Build from the Command Line (Optional)
+
+1. Copy [`ios/Local.xcconfig.example`](ios/Local.xcconfig.example) to `ios/Local.xcconfig` and set your `DEVELOPMENT_TEAM` ID (`ios/Local.xcconfig` is gitignored).
+2. Build for a connected device:
+
+   ```bash
+   xcodebuild \
+     -project ios/CalmPlay.xcodeproj \
+     -scheme CalmPlay \
+     -xcconfig ios/Local.xcconfig \
+     -destination 'platform=iOS,name=<Your Device Name>' \
+     -allowProvisioningUpdates \
+     build
+   ```
+
+3. If you add or modify Swift Package entries in [`ios/project.yml`](ios/project.yml), regenerate the Xcode project with `xcodegen generate --spec ios/project.yml --project ios`.
+
+### Signing Expiry & Travel Notes
+
+- **Free Apple ID (`Personal Team`, \$0)**: Provisioning profiles expire after **7 days** per device (up to 3 sideloaded apps per device). Re-install from Xcode the night before short trips (`<= 6 days`).
+- **Paid Apple Developer Program (\$99/yr)**: Direct Xcode installs remain valid for **1 year** offline; Internal TestFlight builds install wirelessly with no App Review and remain valid for **90 days** offline.
+- For the full pre-flight checklist (Airplane Mode cold-launch, Bluetooth headphones, mute switch, and Guided Access), see [`docs/architecture/systems-architecture.md`](docs/architecture/systems-architecture.md#7-ios-device-build-signing--installation-guide).
+
 ## Repository Structure
 
 ```text
 .
-├── docs/
-│   ├── PROJECT.md                              # Project charter, locked Stage 1 decisions & stage gates
-│   ├── specs/
-│   │   └── platform-requirements.md            # Product & plug-and-play platform PRD
-│   ├── architecture/
-│   │   ├── systems-architecture.md             # Universal iOS/iPadOS shell & MiniGame plugin architecture
-│   │   └── adr/                                # Architecture Decision Records (ADR-001 through ADR-004)
-│   ├── design/
-│   │   └── design-system.md                    # Low-stimulation visual, motion, typography & touch guardrails
-│   └── research/
-│       ├── toddler-games-benchmark.md          # Developmental & low-stimulation toddler game research
-│       └── agentic-personas-landscape.md       # Multi-agent workflow & persona governance notes
+├── AGENTS.md                           # Project rules, guardrails & game-catalog conventions
+├── ios/
+│   ├── CalmPlay.xcodeproj              # Universal iOS & iPadOS Xcode project
+│   ├── project.yml                     # XcodeGen project specification
+│   ├── Local.xcconfig.example          # Local signing template for CLI builds
+│   ├── AppShell/                       # Shell UI, GameRegistry, Parent Gate & Session Timer
+│   ├── AppShellUnitTests/              # Unit tests
+│   ├── AppShellUITests/                # UI & demo tests
+│   └── Packages/
+│       ├── CoreDesignSystem/           # Shared Daylight / Dim Cabin design tokens & primitives
+│       ├── MiniGameKit/                # Plug-and-play MiniGameModule protocol
+│       └── Games/                      # Isolated local Swift Packages (1 per mini-game)
 ├── design/
-│   ├── README.md                               # Design artifacts overview
-│   ├── tooling.md                              # Design tooling notes
-│   ├── tokens/tokens.json                      # Shared Light/Dark design tokens
-│   └── mockups/                                # Shell UI mockups (HTML + concept art)
-└── .agents/skills/                             # Workspace agent personas (Amy, Srini, Ram, Ellie, Jessica, Pavi, Veena, Bharat)
+│   ├── tokens/tokens.json              # Shared Light/Dark design tokens
+│   ├── assets/                         # Editable vector & audio masters
+│   └── mockups/                        # Shell UI mockups & concept art
+├── docs/
+│   ├── PROJECT.md                      # Project charter & locked platform decisions
+│   ├── games-log.md                    # Game catalog & build log
+│   ├── specs/                          # Platform PRD & per-game specs
+│   ├── architecture/                   # Systems architecture & device install guide
+│   ├── design/                         # Low-stimulation design system
+│   └── research/                       # Developmental & playability research
+└── scripts/                            # Asset optimization utilities
 ```
-
-## Key Architecture Decisions (ADRs)
-
-- [`ADR-001`](docs/architecture/adr/ADR-001-local-swift-packages-plug-and-play.md) — Local Swift Packages for plug-and-play mini-game isolation
-- [`ADR-002`](docs/architecture/adr/ADR-002-universal-iphone-ipad-fullscreen.md) — Universal iPhone & iPad full-screen layout (Split View / Slide Over disabled)
-- [`ADR-003`](docs/architecture/adr/ADR-003-offline-session-timer-coordinator.md) — Offline Global Session Timer & persistent Calm Blocker coordinator
-- [`ADR-004`](docs/architecture/adr/ADR-004-personal-ios-signing-free-vs-testflight.md) — Personal iOS code-signing strategy (Free Apple ID for Stage 2 local testing vs Paid Developer / TestFlight)
-
-## Stage Roadmap
-
-1. **Stage 1 (Complete / Review)**: Research, PRD, Systems Architecture, ADRs, and Design System.
-2. **Stage 2 (Next)**: Universal iPhone + iPad shell app, `DesignSystem` package, `MiniGame` plugin contract, Parent Gate, Global Session Timer, and local Free Apple ID device install.
-3. **Stage 3+**: Plug-and-play animal-first mini-games (**Quiet Farm**, **Forest Friends**, **Meadow Animal Sorter**, followed by **Sleepy Forest Pairs**, **Pond & River Sounds**, and **Barn Counting 1–5**).

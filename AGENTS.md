@@ -35,6 +35,7 @@ See [`docs/PROJECT.md`](docs/PROJECT.md) for current stage gates, active roadmap
 - **Plug-and-Play Module Isolation**:
   - **iOS**: Each mini-game lives in its own isolated local Swift Package conforming to the `MiniGame` protocol and registered with 1 entry in `GameRegistry`.
   - **Android (parity/port)**: Isolated Gradle library module (`:games:<game-id>`) with `dynamicColor = false` and zero `INTERNET` / `ACCESS_NETWORK_STATE` permissions in `AndroidManifest.xml`.
+- **Game Catalog Sync**: Whenever a new mini-game is added and verified, update **both** `docs/games-log.md` (Built Games table) and `README.md` (Games table).
 - **Shared Tokens**: All UI consumes `DesignSystem` derived from `design/tokens/tokens.json` (`SF Pro Rounded` on iOS). Never hardcode raw hex values or ad-hoc animation curves.
 - **Key Project Paths**:
   - Product & Specs: `docs/PROJECT.md`, `docs/games-log.md`, `docs/specs/platform-requirements.md`, `docs/specs/games/<game-id>.md`
