@@ -1,3 +1,4 @@
+import BalanceScaleBridge
 import ForestFriends
 import MeadowAnimalSorter
 import MiniGameKit
@@ -8,7 +9,8 @@ public enum GameRegistry {
     public static let allModules: [any MiniGameModule] = [
         QuietFarmModule(),
         ForestFriendsModule(),
-        MeadowAnimalSorterModule()
+        MeadowAnimalSorterModule(),
+        BalanceScaleBridgeModule()
     ]
 
     public static var enabledModules: [any MiniGameModule] {

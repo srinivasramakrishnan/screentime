@@ -17,6 +17,8 @@ packages:
     path: Packages/Games/ForestFriends
   MeadowAnimalSorter:
     path: Packages/Games/MeadowAnimalSorter
+  BalanceScaleBridge:
+    path: Packages/Games/BalanceScaleBridge
 
 settings:
   base:
@@ -52,6 +54,7 @@ targets:
       - package: QuietFarm
       - package: ForestFriends
       - package: MeadowAnimalSorter
+      - package: BalanceScaleBridge
 
   AppShellUnitTests:
     type: bundle.unit-test

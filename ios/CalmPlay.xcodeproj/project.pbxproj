@@ -12,6 +12,7 @@
 		077AA2E881F65454014A4F13 /* SessionTimerCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B122E0566E3829C14A08C6C0 /* SessionTimerCoordinator.swift */; };
 		1DB14E819EC6328E2D7D86E8 /* MiniGameKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC7369310F978F0A8750E2F2 /* MiniGameKit */; };
 		4F9275CB60E60368FD4D9691 /* MeadowAnimalSorter in Frameworks */ = {isa = PBXBuildFile; productRef = FF3106573D17AFEB8097E001 /* MeadowAnimalSorter */; };
+		B5B10001A1B2C3D4E5F60001 /* BalanceScaleBridge in Frameworks */ = {isa = PBXBuildFile; productRef = B5B10004A1B2C3D4E5F60004 /* BalanceScaleBridge */; };
 		51E3689263ADF560D92C176F /* AppShellUnitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FBA4A055024657C7490EA0F /* AppShellUnitTests.swift */; };
 		62905390A22B879C7ABF0BA9 /* AudioSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FCB3A34C367FDE6179CB32A /* AudioSessionCoordinator.swift */; };
 		64C596B202C90BA6103FE761 /* ParentPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD9753881873AA69375AADE /* ParentPanelView.swift */; };
@@ -61,6 +62,7 @@
 		422F636FDE899D631505C1D4 /* AppShellUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShellUITests.swift; sourceTree = "<group>"; };
 		508764BE942ED5110F65BAEB /* AppShellUnitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AppShellUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		59827365EB27662ACFF63E2A /* MeadowAnimalSorter */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MeadowAnimalSorter; path = Packages/Games/MeadowAnimalSorter; sourceTree = SOURCE_ROOT; };
+		B5B10002A1B2C3D4E5F60002 /* BalanceScaleBridge */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BalanceScaleBridge; path = Packages/Games/BalanceScaleBridge; sourceTree = SOURCE_ROOT; };
 		5A73CB58C541CF64B98AE505 /* CoreDesignSystem */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CoreDesignSystem; path = Packages/CoreDesignSystem; sourceTree = SOURCE_ROOT; };
 		5D8DBFFBCD11086C93375364 /* MiniGameKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MiniGameKit; path = Packages/MiniGameKit; sourceTree = SOURCE_ROOT; };
 		64EEEB56D07B971ADD06B576 /* CalmAcousticSynthesizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalmAcousticSynthesizer.swift; sourceTree = "<group>"; };
@@ -88,6 +90,7 @@
 				FC96F1F54E41A6B49BEFAF7E /* QuietFarm in Frameworks */,
 				D48D8CD9189AF9D663ABB761 /* ForestFriends in Frameworks */,
 				4F9275CB60E60368FD4D9691 /* MeadowAnimalSorter in Frameworks */,
+				B5B10001A1B2C3D4E5F60001 /* BalanceScaleBridge in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -135,6 +138,7 @@
 				5A73CB58C541CF64B98AE505 /* CoreDesignSystem */,
 				B28FCAF9B3259F44128325FB /* ForestFriends */,
 				59827365EB27662ACFF63E2A /* MeadowAnimalSorter */,
+				B5B10002A1B2C3D4E5F60002 /* BalanceScaleBridge */,
 				5D8DBFFBCD11086C93375364 /* MiniGameKit */,
 				92FF2E720CB0B68AEA709EB0 /* QuietFarm */,
 			);
@@ -249,6 +253,7 @@
 				F5498687EED53941CA82850E /* QuietFarm */,
 				2E3C7F70C5AAC50F23D9A29D /* ForestFriends */,
 				FF3106573D17AFEB8097E001 /* MeadowAnimalSorter */,
+				B5B10004A1B2C3D4E5F60004 /* BalanceScaleBridge */,
 			);
 			productName = CalmPlay;
 			productReference = 78730CC80B0FAB83F98B35E0 /* CalmPlay.app */;
@@ -299,6 +304,7 @@
 				0132C6282D428C9CD794D95F /* XCLocalSwiftPackageReference "Packages/CoreDesignSystem" */,
 				78C1EAAD9128988A1BEE9C98 /* XCLocalSwiftPackageReference "Packages/Games/ForestFriends" */,
 				9B8907FBF448441E7AE4B52B /* XCLocalSwiftPackageReference "Packages/Games/MeadowAnimalSorter" */,
+				B5B10003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "Packages/Games/BalanceScaleBridge" */,
 				B7F2CAEA2AF359F59B8C437C /* XCLocalSwiftPackageReference "Packages/MiniGameKit" */,
 				49EF7099D05572FA138D6BFF /* XCLocalSwiftPackageReference "Packages/Games/QuietFarm" */,
 			);
@@ -384,6 +390,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = TCXCAV664D;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = AppShell/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -563,6 +570,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = TCXCAV664D;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = AppShell/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -672,6 +680,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Games/MeadowAnimalSorter;
 		};
+		B5B10003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "Packages/Games/BalanceScaleBridge" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Games/BalanceScaleBridge;
+		};
 		B7F2CAEA2AF359F59B8C437C /* XCLocalSwiftPackageReference "Packages/MiniGameKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/MiniGameKit;
@@ -706,6 +718,10 @@
 		FF3106573D17AFEB8097E001 /* MeadowAnimalSorter */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MeadowAnimalSorter;
+		};
+		B5B10004A1B2C3D4E5F60004 /* BalanceScaleBridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BalanceScaleBridge;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

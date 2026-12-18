@@ -13,6 +13,7 @@ This is the single source of truth for **built mini-games** and **games queued t
 | 1 | `quiet-farm` | Quiet Farm | Stage 3.1 (v2.0) | `QuietFarm` (`QuietFarmModule`) | — | [quiet-farm.md](specs/games/quiet-farm.md) | Built |
 | 2 | `forest-friends` | Forest Friends | Stage 3.1 (v2.0) | `ForestFriends` (`ForestFriendsModule`) | — | [forest-friends.md](specs/games/forest-friends.md) | Built |
 | 3 | `meadow-animal-sorter` | Meadow Animal Sorter | Stage 3.1 (v2.0) | `MeadowAnimalSorter` (`MeadowAnimalSorterModule`) | — | [meadow-animal-sorter.md](specs/games/meadow-animal-sorter.md) | Built |
+| 4 | `balance-scale-bridge` | Balance Scale Bridge (`Balance Bridge`) | Stage 4+ (v1.0) | `BalanceScaleBridge` (`BalanceScaleBridgeModule`) | — | [balance-scale-bridge.md](specs/games/balance-scale-bridge.md) | Built |
 
 ---
 

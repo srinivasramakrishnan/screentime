@@ -70,6 +70,13 @@ public enum CalmAcousticCue: String, Sendable, CaseIterable {
     case woolFluff
     case fireflyChime
     case dayTwilightShift
+
+    // Stage 4+ pitched pentatonic marimba counting tones (C4–A4)
+    case marimbaC4
+    case marimbaD4
+    case marimbaE4
+    case marimbaG4
+    case marimbaA4
 }
 
 /// Shared calm audio playback contract injected into mini-games via `MiniGameContext`.

@@ -35,7 +35,7 @@ public final class CalmAcousticSynthesizer {
         cache.removeAll()
     }
 
-    // MARK: - Cue Routing (26 Calm Cues, 0.16s–0.75s)
+    // MARK: - Cue Routing (31 Calm Cues, 0.16s–0.75s)
 
     private func synthesizeSamples(for cue: CalmAcousticCue) -> [Double] {
         switch cue {
@@ -313,6 +313,28 @@ public final class CalmAcousticSynthesizer {
                 attack: 0.016,
                 overtoneMix: 0.24
             )
+
+        case .marimbaC4:
+            return renderMarimbaNote(frequency: 261.63)
+
+        case .marimbaD4:
+            return renderMarimbaNote(frequency: 293.66)
+
+        case .marimbaE4:
+            return renderMarimbaNote(frequency: 329.63)
+
+        case .marimbaG4:
+            return renderMarimbaNote(frequency: 392.00)
+
+        case .marimbaA4:
+            return renderMarimbaNote(frequency: 440.00)
+        }
+    }
+
+    private func renderMarimbaNote(frequency: Double) -> [Double] {
+        // 0.22s warm sine + wooden triangle overtone decay (peak-normalized <= 0.22 / <= -12 LUFS)
+        renderTone(duration: 0.22, attack: 0.012, decayRate: 13.5) { t in
+            0.78 * sine(frequency, t) + 0.22 * triangle(frequency * 2.0, t) * exp(-t * 16.0)
         }
     }
 
