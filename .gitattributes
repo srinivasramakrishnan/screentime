@@ -1,0 +1,2 @@
+# Exclude interactive design mockups from GitHub's repository language stats
+design/mockups/** linguist-documentation
