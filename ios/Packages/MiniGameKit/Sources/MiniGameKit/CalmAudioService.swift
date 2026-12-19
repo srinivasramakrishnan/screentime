@@ -84,6 +84,11 @@ public enum CalmAcousticCue: String, Sendable, CaseIterable {
     case marimbaE5
     case marimbaG5
     case marimbaA5
+
+    // Stage 4+ warm toybox vehicle cues (Vehicle Jobs)
+    case fireTruckWeeWoo
+    case tractorChug
+    case ferryHorn
 }
 
 /// Shared calm audio playback contract injected into mini-games via `MiniGameContext`.

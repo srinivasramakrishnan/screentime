@@ -5,8 +5,12 @@ import ColorMixingCauldron
 import ForestFriends
 import MeadowAnimalSorter
 import MiniGameKit
+import PathLetterTracer
 import QuietFarm
+import ReusableStickerSandbox
 import SizeLineup
+import VehicleJobMapper
+import WeatherDressUpCloset
 
 /// Central plug-and-play registry for all bundled mini-game modules (1 line per game).
 public enum GameRegistry {
@@ -18,7 +22,11 @@ public enum GameRegistry {
         BerryBasketTenFrameModule(),
         CaterpillarPatternTrainModule(),
         SizeLineupModule(),
-        ColorMixingCauldronModule()
+        ColorMixingCauldronModule(),
+        PathLetterTracerModule(),
+        ReusableStickerSandboxModule(),
+        VehicleJobMapperModule(),
+        WeatherDressUpClosetModule()
     ]
 
     public static var enabledModules: [any MiniGameModule] {

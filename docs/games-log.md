@@ -18,16 +18,18 @@ This is the single source of truth for **built mini-games** and **games queued t
 | 6 | `berry-basket-ten-frame` | Berry Basket Ten-Frame (`Berry Basket`) | Stage 4+ (v1.0) | `BerryBasketTenFrame` (`BerryBasketTenFrameModule`) | — | [berry-basket-ten-frame.md](specs/games/berry-basket-ten-frame.md) | Built |
 | 7 | `size-lineup` | Size Lineup | Stage 4+ (v1.0) | `SizeLineup` (`SizeLineupModule`) | — | [size-lineup.md](specs/games/size-lineup.md) | Built |
 | 8 | `color-mixing-cauldron` | Color Mixing Cauldron (`Color Cauldron`) | Stage 4+ (v1.0) | `ColorMixingCauldron` (`ColorMixingCauldronModule`) | — | [color-mixing-cauldron.md](specs/games/color-mixing-cauldron.md) | Built |
+| 9 | `reusable-sticker-sandbox` | Reusable Sticker Sandbox (`Sticker Box`) | Stage 4+ (v1.0) | `ReusableStickerSandbox` (`ReusableStickerSandboxModule`) | — | [reusable-sticker-sandbox.md](specs/games/reusable-sticker-sandbox.md) | Built |
+| 10 | `path-letter-tracer` | Path & Letter Tracer (`Path Tracer`) | Stage 4+ (v1.0) | `PathLetterTracer` (`PathLetterTracerModule`) | — | [path-letter-tracer.md](specs/games/path-letter-tracer.md) | Built |
+| 11 | `vehicle-job-mapper` | Vehicle-to-Job Mapper (`Vehicle Jobs`) | Stage 4+ (v1.0) | `VehicleJobMapper` (`VehicleJobMapperModule`) | — | [vehicle-job-mapper.md](specs/games/vehicle-job-mapper.md) | Built |
+| 12 | `weather-dress-up-closet` | Weather & Dress-Up Closet (`Weather Closet`) | Stage 4+ (v1.0) | `WeatherDressUpCloset` (`WeatherDressUpClosetModule`) | — | [weather-dress-up-closet.md](specs/games/weather-dress-up-closet.md) | Built |
 
 ---
 
 ## Games to Be Built (Backlog)
 
-*No games currently queued. Add an entry below or prompt `/gamedesigner-zack` directly to design and build the next game.*
-
 | Game ID | Title / Prompt | Target Platform(s) | Status | Spec | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | — | — |
+| — | *(No games currently queued — invoke `/gamedesigner-zack <idea>` to add one)* | — | — | — | — |
 
 ---
 

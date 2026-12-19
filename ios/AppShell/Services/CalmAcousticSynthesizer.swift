@@ -35,7 +35,7 @@ public final class CalmAcousticSynthesizer {
         cache.removeAll()
     }
 
-    // MARK: - Cue Routing (36 Calm Cues, 0.16s–0.75s)
+    // MARK: - Cue Routing (39 Calm Cues, 0.16s–0.75s)
 
     private func synthesizeSamples(for cue: CalmAcousticCue) -> [Double] {
         switch cue {
@@ -343,7 +343,127 @@ public final class CalmAcousticSynthesizer {
 
         case .marimbaA5:
             return renderMarimbaNote(frequency: 880.00)
+
+        case .fireTruckWeeWoo:
+            // Warm mellow two-tone wooden-flute/chime "wee-woo" (C5 -> G4), never a harsh siren
+            return renderFireTruckWeeWoo(duration: 0.68, seed: 0xF12E_0011)
+
+        case .tractorChug:
+            // Soft rhythmic low wooden engine "chug-chug-chug" (filtered pink noise + warm low pulse)
+            return renderTractorChug(duration: 0.64, seed: 0x72AC_0012)
+
+        case .ferryHorn:
+            // Warm mellow low-brass/woodwind double boat horn "tooo-tooo" (fundamental + gentle 2nd/3rd harmonics)
+            return renderFerryHorn(duration: 0.72, seed: 0xFE22_0013)
         }
+    }
+
+    private func renderFireTruckWeeWoo(duration: Double, seed: UInt64) -> [Double] {
+        let sr = Double(Self.sampleRate)
+        let frameCount = max(1, Int(duration * sr))
+        var buffer = [Double](repeating: 0.0, count: frameCount)
+        var noise = PinkNoiseGenerator(seed: seed)
+        var airFilter = BiquadFilter.bandpass(centerFrequency: 980.0, q: 2.0, sampleRate: sr)
+        var warmth = BiquadFilter.lowpass(cutoff: 1650.0, q: 0.707, sampleRate: sr)
+        var phase = 0.0
+
+        // Gentle two-tone flute intervals: soft "wee" (523.25 Hz) -> warm "woo" (392.00 Hz)
+        let tones: [(start: Double, length: Double, fStart: Double, fEnd: Double, gain: Double)] = [
+            (0.00, 0.30, 510.0, 523.25, 0.92),
+            (0.28, 0.38, 405.0, 392.00, 1.00)
+        ]
+
+        for i in 0..<frameCount {
+            let t = Double(i) / sr
+            var sample = 0.0
+            for tone in tones where t >= tone.start && t <= tone.start + tone.length {
+                let localT = t - tone.start
+                let u = min(localT / tone.length, 1.0)
+                let vibrato = 1.0 + 0.006 * sin(2.0 * .pi * 4.8 * localT)
+                let freq = (tone.fStart + (tone.fEnd - tone.fStart) * min(u * 2.5, 1.0)) * vibrato
+                phase += freq / sr
+
+                let env = smoothEnvelope(t: localT, duration: tone.length, attack: 0.032, decayRate: 2.8)
+                let body = 0.58 * sin(2.0 * .pi * phase)
+                    + 0.30 * trianglePhase(phase)
+                    + 0.12 * sin(4.0 * .pi * phase) * exp(-localT * 4.0)
+                let breath = airFilter.process(noise.nextPink()) * 0.10
+                sample += (body + breath) * env * tone.gain
+            }
+            buffer[i] = warmth.process(sample)
+        }
+        return buffer
+    }
+
+    private func renderTractorChug(duration: Double, seed: UInt64) -> [Double] {
+        let sr = Double(Self.sampleRate)
+        let frameCount = max(1, Int(duration * sr))
+        var buffer = [Double](repeating: 0.0, count: frameCount)
+        var noise = PinkNoiseGenerator(seed: seed)
+        var chugNoiseFilter = BiquadFilter.bandpass(centerFrequency: 310.0, q: 1.6, sampleRate: sr)
+        var warmth = BiquadFilter.lowpass(cutoff: 720.0, q: 0.707, sampleRate: sr)
+        var phase = 0.0
+
+        // Three cozy rhythmic wooden engine "chug-chug-chug" puffs
+        let chugs: [(start: Double, length: Double, pitch: Double, gain: Double)] = [
+            (0.00, 0.18, 98.0, 0.90),
+            (0.21, 0.18, 104.0, 1.00),
+            (0.42, 0.20, 96.0, 0.86)
+        ]
+
+        for i in 0..<frameCount {
+            let t = Double(i) / sr
+            var sample = 0.0
+            for chug in chugs where t >= chug.start && t <= chug.start + chug.length {
+                let localT = t - chug.start
+                let freq = chug.pitch - 14.0 * min(localT / chug.length, 1.0)
+                phase += freq / sr
+
+                let env = smoothEnvelope(t: localT, duration: chug.length, attack: 0.018, decayRate: 9.0)
+                let body = 0.56 * trianglePhase(phase) + 0.28 * sin(2.0 * .pi * phase) + 0.16 * sin(4.0 * .pi * phase)
+                let puff = chugNoiseFilter.process(noise.nextPink()) * 0.42
+                sample += (body + puff) * env * chug.gain
+            }
+            buffer[i] = warmth.process(sample)
+        }
+        return buffer
+    }
+
+    private func renderFerryHorn(duration: Double, seed: UInt64) -> [Double] {
+        let sr = Double(Self.sampleRate)
+        let frameCount = max(1, Int(duration * sr))
+        var buffer = [Double](repeating: 0.0, count: frameCount)
+        var noise = PinkNoiseGenerator(seed: seed)
+        var airFilter = BiquadFilter.bandpass(centerFrequency: 340.0, q: 1.5, sampleRate: sr)
+        var warmth = BiquadFilter.lowpass(cutoff: 680.0, q: 0.707, sampleRate: sr)
+        var phase = 0.0
+
+        // Two mellow low-brass/woodwind blasts: warm "tooo-tooo" (D3 with gentle 2nd & 3rd harmonics)
+        let blasts: [(start: Double, length: Double, f0: Double, gain: Double)] = [
+            (0.00, 0.30, 146.83, 0.90),
+            (0.35, 0.36, 146.83, 1.00)
+        ]
+
+        for i in 0..<frameCount {
+            let t = Double(i) / sr
+            var sample = 0.0
+            for blast in blasts where t >= blast.start && t <= blast.start + blast.length {
+                let localT = t - blast.start
+                let u = min(localT / blast.length, 1.0)
+                let pitch = blast.f0 * (1.0 - 0.015 * u)
+                phase += pitch / sr
+
+                let env = smoothEnvelope(t: localT, duration: blast.length, attack: 0.048, decayRate: 2.0)
+                // Fundamental + warm 2nd harmonic + gentle 3rd harmonic
+                let brass = 0.62 * sin(2.0 * .pi * phase)
+                    + 0.28 * sin(4.0 * .pi * phase)
+                    + 0.14 * sin(6.0 * .pi * phase) * (0.7 + 0.3 * sin(.pi * u))
+                let air = airFilter.process(noise.nextPink()) * 0.09
+                sample += (brass + air) * env * blast.gain
+            }
+            buffer[i] = warmth.process(sample)
+        }
+        return buffer
     }
 
     private func renderMarimbaNote(frequency: Double) -> [Double] {

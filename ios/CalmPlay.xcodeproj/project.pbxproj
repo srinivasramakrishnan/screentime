@@ -14,6 +14,10 @@
 		3616FE8A7E76F51A1A114120 /* CaterpillarPatternTrain in Frameworks */ = {isa = PBXBuildFile; productRef = 1CEEC1B3785AB30818B417BD /* CaterpillarPatternTrain */; };
 		D1E2F3A4B5C60718293A4B5C /* SizeLineup in Frameworks */ = {isa = PBXBuildFile; productRef = D4E5F6A7B8C90A1B2C3D4E5F /* SizeLineup */; };
 		C1D2E3F4A5B60718293A4B5C /* ColorMixingCauldron in Frameworks */ = {isa = PBXBuildFile; productRef = C4D5E6F7A8B90A1B2C3D4E5F /* ColorMixingCauldron */; };
+		A1B2C3D4E5F60718293A4B5C /* PathLetterTracer in Frameworks */ = {isa = PBXBuildFile; productRef = A4B5C6D7E8F90A1B2C3D4E5F /* PathLetterTracer */; };
+		E1F2A3B4C5D60718293A4B5C /* ReusableStickerSandbox in Frameworks */ = {isa = PBXBuildFile; productRef = E4F5A6B7C8D90A1B2C3D4E5F /* ReusableStickerSandbox */; };
+		F1A2B3C4D5E60718293A4B5C /* VehicleJobMapper in Frameworks */ = {isa = PBXBuildFile; productRef = F4A5B6C7D8E90A1B2C3D4E5F /* VehicleJobMapper */; };
+		F91000010000000000000001 /* WeatherDressUpCloset in Frameworks */ = {isa = PBXBuildFile; productRef = F91000010000000000000004 /* WeatherDressUpCloset */; };
 		4B397248C4A4F449854912CF /* BalanceScaleBridge in Frameworks */ = {isa = PBXBuildFile; productRef = 6327A2A04064E1DCED2ACE30 /* BalanceScaleBridge */; };
 		4F9275CB60E60368FD4D9691 /* MeadowAnimalSorter in Frameworks */ = {isa = PBXBuildFile; productRef = FF3106573D17AFEB8097E001 /* MeadowAnimalSorter */; };
 		51E3689263ADF560D92C176F /* AppShellUnitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FBA4A055024657C7490EA0F /* AppShellUnitTests.swift */; };
@@ -78,6 +82,10 @@
 		95645F9F4729DF8C0CE9865D /* CaterpillarPatternTrain */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CaterpillarPatternTrain; path = Packages/Games/CaterpillarPatternTrain; sourceTree = SOURCE_ROOT; };
 		D2E3F4A5B6C708192A3B4C5D /* SizeLineup */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SizeLineup; path = Packages/Games/SizeLineup; sourceTree = SOURCE_ROOT; };
 		C2D3E4F5A6B708192A3B4C5D /* ColorMixingCauldron */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ColorMixingCauldron; path = Packages/Games/ColorMixingCauldron; sourceTree = SOURCE_ROOT; };
+		A2B3C4D5E6F708192A3B4C5D /* PathLetterTracer */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PathLetterTracer; path = Packages/Games/PathLetterTracer; sourceTree = SOURCE_ROOT; };
+		E2F3A4B5C6D708192A3B4C5D /* ReusableStickerSandbox */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ReusableStickerSandbox; path = Packages/Games/ReusableStickerSandbox; sourceTree = SOURCE_ROOT; };
+		F2A3B4C5D6E708192A3B4C5D /* VehicleJobMapper */ = {isa = PBXFileReference; lastKnownFileType = folder; name = VehicleJobMapper; path = Packages/Games/VehicleJobMapper; sourceTree = SOURCE_ROOT; };
+		F91000010000000000000002 /* WeatherDressUpCloset */ = {isa = PBXFileReference; lastKnownFileType = folder; name = WeatherDressUpCloset; path = Packages/Games/WeatherDressUpCloset; sourceTree = SOURCE_ROOT; };
 		A0BCFD9CB5E55F4B07197521 /* EdgeSwipeDeferralBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgeSwipeDeferralBridge.swift; sourceTree = "<group>"; };
 		B122E0566E3829C14A08C6C0 /* SessionTimerCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimerCoordinator.swift; sourceTree = "<group>"; };
 		B28FCAF9B3259F44128325FB /* ForestFriends */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ForestFriends; path = Packages/Games/ForestFriends; sourceTree = SOURCE_ROOT; };
@@ -103,6 +111,10 @@
 				3616FE8A7E76F51A1A114120 /* CaterpillarPatternTrain in Frameworks */,
 				D1E2F3A4B5C60718293A4B5C /* SizeLineup in Frameworks */,
 				C1D2E3F4A5B60718293A4B5C /* ColorMixingCauldron in Frameworks */,
+				A1B2C3D4E5F60718293A4B5C /* PathLetterTracer in Frameworks */,
+				E1F2A3B4C5D60718293A4B5C /* ReusableStickerSandbox in Frameworks */,
+				F1A2B3C4D5E60718293A4B5C /* VehicleJobMapper in Frameworks */,
+				F91000010000000000000001 /* WeatherDressUpCloset in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -155,8 +167,12 @@
 				B28FCAF9B3259F44128325FB /* ForestFriends */,
 				59827365EB27662ACFF63E2A /* MeadowAnimalSorter */,
 				5D8DBFFBCD11086C93375364 /* MiniGameKit */,
+				A2B3C4D5E6F708192A3B4C5D /* PathLetterTracer */,
 				92FF2E720CB0B68AEA709EB0 /* QuietFarm */,
+				E2F3A4B5C6D708192A3B4C5D /* ReusableStickerSandbox */,
 				D2E3F4A5B6C708192A3B4C5D /* SizeLineup */,
+				F2A3B4C5D6E708192A3B4C5D /* VehicleJobMapper */,
+				F91000010000000000000002 /* WeatherDressUpCloset */,
 			);
 			path = Packages;
 			sourceTree = "<group>";
@@ -274,6 +290,10 @@
 				1CEEC1B3785AB30818B417BD /* CaterpillarPatternTrain */,
 				D4E5F6A7B8C90A1B2C3D4E5F /* SizeLineup */,
 				C4D5E6F7A8B90A1B2C3D4E5F /* ColorMixingCauldron */,
+				A4B5C6D7E8F90A1B2C3D4E5F /* PathLetterTracer */,
+				E4F5A6B7C8D90A1B2C3D4E5F /* ReusableStickerSandbox */,
+				F4A5B6C7D8E90A1B2C3D4E5F /* VehicleJobMapper */,
+				F91000010000000000000004 /* WeatherDressUpCloset */,
 			);
 			productName = CalmPlay;
 			productReference = 78730CC80B0FAB83F98B35E0 /* CalmPlay.app */;
@@ -329,8 +349,12 @@
 				78C1EAAD9128988A1BEE9C98 /* XCLocalSwiftPackageReference "Packages/Games/ForestFriends" */,
 				9B8907FBF448441E7AE4B52B /* XCLocalSwiftPackageReference "Packages/Games/MeadowAnimalSorter" */,
 				B7F2CAEA2AF359F59B8C437C /* XCLocalSwiftPackageReference "Packages/MiniGameKit" */,
+				A3B4C5D6E7F8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/PathLetterTracer" */,
 				49EF7099D05572FA138D6BFF /* XCLocalSwiftPackageReference "Packages/Games/QuietFarm" */,
+				E3F4A5B6C7D8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/ReusableStickerSandbox" */,
 				D3E4F5A6B7C8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/SizeLineup" */,
+				F91000010000000000000003 /* XCLocalSwiftPackageReference "Packages/Games/WeatherDressUpCloset" */,
+				F3A4B5C6D7E8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/VehicleJobMapper" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BB5EB2300F6F5560FB2562CC /* Products */;
@@ -728,6 +752,22 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Games/ColorMixingCauldron;
 		};
+		A3B4C5D6E7F8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/PathLetterTracer" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Games/PathLetterTracer;
+		};
+		E3F4A5B6C7D8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/ReusableStickerSandbox" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Games/ReusableStickerSandbox;
+		};
+		F3A4B5C6D7E8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/VehicleJobMapper" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Games/VehicleJobMapper;
+		};
+		F91000010000000000000003 /* XCLocalSwiftPackageReference "Packages/Games/WeatherDressUpCloset" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Games/WeatherDressUpCloset;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -742,6 +782,22 @@
 		C4D5E6F7A8B90A1B2C3D4E5F /* ColorMixingCauldron */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ColorMixingCauldron;
+		};
+		F91000010000000000000004 /* WeatherDressUpCloset */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WeatherDressUpCloset;
+		};
+		A4B5C6D7E8F90A1B2C3D4E5F /* PathLetterTracer */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PathLetterTracer;
+		};
+		E4F5A6B7C8D90A1B2C3D4E5F /* ReusableStickerSandbox */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ReusableStickerSandbox;
+		};
+		F4A5B6C7D8E90A1B2C3D4E5F /* VehicleJobMapper */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VehicleJobMapper;
 		};
 		2E3C7F70C5AAC50F23D9A29D /* ForestFriends */ = {
 			isa = XCSwiftPackageProductDependency;

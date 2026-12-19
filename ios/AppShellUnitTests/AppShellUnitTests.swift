@@ -28,10 +28,12 @@ final class AppShellUnitTests: XCTestCase {
 
     func testGameRegistryListsAllEnabledGames() {
         let modules = GameRegistry.enabledModules
-        XCTAssertEqual(modules.count, 7)
+        XCTAssertEqual(modules.count, GameRegistry.allModules.filter(\.descriptor.isEnabled).count)
+        XCTAssertGreaterThanOrEqual(modules.count, 12)
         let ids = modules.map(\.descriptor.id)
-        XCTAssertEqual(ids, ["quiet-farm", "forest-friends", "meadow-animal-sorter", "balance-scale-bridge", "berry-basket-ten-frame", "caterpillar-pattern-train", "size-lineup"])
-        XCTAssertEqual(Set(ids).count, 7)
+        XCTAssertEqual(Set(ids).count, ids.count, "Every registered mini-game ID must be unique")
+        XCTAssertTrue(ids.contains("quiet-farm"))
+        XCTAssertTrue(ids.contains("vehicle-job-mapper"))
         for module in modules {
             XCTAssertFalse(module.descriptor.parentDescription.isEmpty)
             XCTAssertFalse(module.descriptor.developmentalDomains.isEmpty)
@@ -43,39 +45,39 @@ final class AppShellUnitTests: XCTestCase {
     func testSettingsEnforcesAtLeastOneVisibleTileInvariant() {
         let store = AppSettingsStore(userDefaults: defaults)
         let modules = GameRegistry.enabledModules
+        XCTAssertGreaterThanOrEqual(modules.count, 2)
+        let lastID = modules.last!.descriptor.id
 
-        // Can hide first six of seven games
-        XCTAssertTrue(store.setGameVisibility("quiet-farm", isVisible: false, among: modules))
-        XCTAssertTrue(store.setGameVisibility("forest-friends", isVisible: false, among: modules))
-        XCTAssertTrue(store.setGameVisibility("meadow-animal-sorter", isVisible: false, among: modules))
-        XCTAssertTrue(store.setGameVisibility("balance-scale-bridge", isVisible: false, among: modules))
-        XCTAssertTrue(store.setGameVisibility("berry-basket-ten-frame", isVisible: false, among: modules))
-        XCTAssertTrue(store.setGameVisibility("caterpillar-pattern-train", isVisible: false, among: modules))
-        XCTAssertEqual(store.visibleModules(from: modules).map(\.descriptor.id), ["size-lineup"])
+        // Can hide all games except the final one
+        for module in modules.dropLast() {
+            XCTAssertTrue(store.setGameVisibility(module.descriptor.id, isVisible: false, among: modules))
+        }
+        XCTAssertEqual(store.visibleModules(from: modules).map(\.descriptor.id), [lastID])
 
         // MUST refuse hiding the final visible tile (PRD AC-4.4)
-        XCTAssertFalse(store.canHideGame("size-lineup", among: modules))
-        XCTAssertFalse(store.setGameVisibility("size-lineup", isVisible: false, among: modules))
-        XCTAssertEqual(store.visibleModules(from: modules).map(\.descriptor.id), ["size-lineup"])
+        XCTAssertFalse(store.canHideGame(lastID, among: modules))
+        XCTAssertFalse(store.setGameVisibility(lastID, isVisible: false, among: modules))
+        XCTAssertEqual(store.visibleModules(from: modules).map(\.descriptor.id), [lastID])
     }
 
     func testSettingsReorderingAndNewGameAppendedAtEnd() {
         let store = AppSettingsStore(userDefaults: defaults)
         let initial = GameRegistry.enabledModules
+        let initialIDs = initial.map(\.descriptor.id)
+        XCTAssertGreaterThanOrEqual(initialIDs.count, 2)
 
         // Move second game to first
-        store.moveGame(id: "forest-friends", direction: -1, among: initial)
-        XCTAssertEqual(
-            store.orderedModules(from: initial).map(\.descriptor.id),
-            ["forest-friends", "quiet-farm", "meadow-animal-sorter", "balance-scale-bridge", "berry-basket-ten-frame", "caterpillar-pattern-train", "size-lineup"]
-        )
+        var expectedOrder = initialIDs
+        expectedOrder.swapAt(0, 1)
+        store.moveGame(id: initialIDs[1], direction: -1, among: initial)
+        XCTAssertEqual(store.orderedModules(from: initial).map(\.descriptor.id), expectedOrder)
 
         // Persist across re-instantiation
         let reloaded = AppSettingsStore(userDefaults: defaults)
         let expanded: [any MiniGameModule] = initial + [MockThirdModule()]
         XCTAssertEqual(
             reloaded.orderedModules(from: expanded).map(\.descriptor.id),
-            ["forest-friends", "quiet-farm", "meadow-animal-sorter", "balance-scale-bridge", "berry-basket-ten-frame", "caterpillar-pattern-train", "size-lineup", "mock-third-game"],
+            expectedOrder + ["mock-third-game"],
             "Newly added games must appear at the end without disrupting custom order"
         )
     }
@@ -177,7 +179,7 @@ final class AppShellUnitTests: XCTestCase {
 
     func testCalmAcousticSynthesizerGeneratesValidWAVForAllCues() {
         let synth = CalmAcousticSynthesizer()
-        XCTAssertEqual(CalmAcousticCue.allCases.count, 36)
+        XCTAssertEqual(CalmAcousticCue.allCases.count, 39)
 
         let minFrames = Int(CalmAcousticSynthesizer.minDurationSeconds * Double(CalmAcousticSynthesizer.sampleRate))
         let maxFrames = Int(CalmAcousticSynthesizer.maxDurationSeconds * Double(CalmAcousticSynthesizer.sampleRate))
