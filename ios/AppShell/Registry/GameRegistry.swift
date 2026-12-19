@@ -1,10 +1,12 @@
 import BalanceScaleBridge
 import BerryBasketTenFrame
 import CaterpillarPatternTrain
+import ColorMixingCauldron
 import ForestFriends
 import MeadowAnimalSorter
 import MiniGameKit
 import QuietFarm
+import SizeLineup
 
 /// Central plug-and-play registry for all bundled mini-game modules (1 line per game).
 public enum GameRegistry {
@@ -14,7 +16,9 @@ public enum GameRegistry {
         MeadowAnimalSorterModule(),
         BalanceScaleBridgeModule(),
         BerryBasketTenFrameModule(),
-        CaterpillarPatternTrainModule()
+        CaterpillarPatternTrainModule(),
+        SizeLineupModule(),
+        ColorMixingCauldronModule()
     ]
 
     public static var enabledModules: [any MiniGameModule] {

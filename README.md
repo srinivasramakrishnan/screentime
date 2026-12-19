@@ -22,6 +22,8 @@ A personal, **100% offline Universal iOS & iPadOS app** for a 3-year-old child, 
 | 4 | **Balance Scale Bridge** | `balance-scale-bridge` | Chunky wooden balance scale spanning a quiet creek where toddlers add and remove unit blocks (`1–5`) to level the bridge and help a woodland friend cross. | [balance-scale-bridge.md](docs/specs/games/balance-scale-bridge.md) |
 | 5 | **Caterpillar Pattern Train** | `caterpillar-pattern-train` | Smiling painted-wood caterpillar train where toddlers complete color-and-shape patterns (`AB`, `AAB`, `ABC`) with a musical pattern echo to chug into a garden station or unfold into a patterned butterfly. | [caterpillar-pattern-train.md](docs/specs/games/caterpillar-pattern-train.md) |
 | 6 | **Berry Basket Ten-Frame** | `berry-basket-ten-frame` | Cozy woodland 5-frame expanding to a 2×5 10-frame where toddlers pluck strawberries from a leafy bush to feed a hungry animal friend with ascending pentatonic counting and crunchy munching. | [berry-basket-ten-frame.md](docs/specs/games/berry-basket-ten-frame.md) |
+| 7 | **Size Lineup** | `size-lineup` | Montessori seriation toybox where toddlers line up nesting dolls, carved pine trees, and turned wooden bowls from shortest to tallest on stepped pedestals with an ascending xylophone scale and calm sunbeam payoff. | [size-lineup.md](docs/specs/games/size-lineup.md) |
+| 8 | **Color Cauldron** | `color-mixing-cauldron` | Storybook paint-mixing cauldron where toddlers drag or tap primary tempera paint blobs (terracotta red, honey yellow, dusty blue) into two drop-in wells to discover secondary colors and paint waiting woodland friends. | [color-mixing-cauldron.md](docs/specs/games/color-mixing-cauldron.md) |
 
 ## Running on a Test Device (iPhone / iPad)
 

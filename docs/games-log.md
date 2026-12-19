@@ -16,6 +16,8 @@ This is the single source of truth for **built mini-games** and **games queued t
 | 4 | `balance-scale-bridge` | Balance Scale Bridge (`Balance Bridge`) | Stage 4+ (v1.0) | `BalanceScaleBridge` (`BalanceScaleBridgeModule`) | — | [balance-scale-bridge.md](specs/games/balance-scale-bridge.md) | Built |
 | 5 | `caterpillar-pattern-train` | Caterpillar Pattern Train (`Pattern Train`) | Stage 4+ (v1.0) | `CaterpillarPatternTrain` (`CaterpillarPatternTrainModule`) | — | [caterpillar-pattern-train.md](specs/games/caterpillar-pattern-train.md) | Built |
 | 6 | `berry-basket-ten-frame` | Berry Basket Ten-Frame (`Berry Basket`) | Stage 4+ (v1.0) | `BerryBasketTenFrame` (`BerryBasketTenFrameModule`) | — | [berry-basket-ten-frame.md](specs/games/berry-basket-ten-frame.md) | Built |
+| 7 | `size-lineup` | Size Lineup | Stage 4+ (v1.0) | `SizeLineup` (`SizeLineupModule`) | — | [size-lineup.md](specs/games/size-lineup.md) | Built |
+| 8 | `color-mixing-cauldron` | Color Mixing Cauldron (`Color Cauldron`) | Stage 4+ (v1.0) | `ColorMixingCauldron` (`ColorMixingCauldronModule`) | — | [color-mixing-cauldron.md](specs/games/color-mixing-cauldron.md) | Built |
 
 ---
 
