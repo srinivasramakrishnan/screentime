@@ -12,12 +12,6 @@
 		077AA2E881F65454014A4F13 /* SessionTimerCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B122E0566E3829C14A08C6C0 /* SessionTimerCoordinator.swift */; };
 		1DB14E819EC6328E2D7D86E8 /* MiniGameKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC7369310F978F0A8750E2F2 /* MiniGameKit */; };
 		3616FE8A7E76F51A1A114120 /* CaterpillarPatternTrain in Frameworks */ = {isa = PBXBuildFile; productRef = 1CEEC1B3785AB30818B417BD /* CaterpillarPatternTrain */; };
-		D1E2F3A4B5C60718293A4B5C /* SizeLineup in Frameworks */ = {isa = PBXBuildFile; productRef = D4E5F6A7B8C90A1B2C3D4E5F /* SizeLineup */; };
-		C1D2E3F4A5B60718293A4B5C /* ColorMixingCauldron in Frameworks */ = {isa = PBXBuildFile; productRef = C4D5E6F7A8B90A1B2C3D4E5F /* ColorMixingCauldron */; };
-		A1B2C3D4E5F60718293A4B5C /* PathLetterTracer in Frameworks */ = {isa = PBXBuildFile; productRef = A4B5C6D7E8F90A1B2C3D4E5F /* PathLetterTracer */; };
-		E1F2A3B4C5D60718293A4B5C /* ReusableStickerSandbox in Frameworks */ = {isa = PBXBuildFile; productRef = E4F5A6B7C8D90A1B2C3D4E5F /* ReusableStickerSandbox */; };
-		F1A2B3C4D5E60718293A4B5C /* VehicleJobMapper in Frameworks */ = {isa = PBXBuildFile; productRef = F4A5B6C7D8E90A1B2C3D4E5F /* VehicleJobMapper */; };
-		F91000010000000000000001 /* WeatherDressUpCloset in Frameworks */ = {isa = PBXBuildFile; productRef = F91000010000000000000004 /* WeatherDressUpCloset */; };
 		4B397248C4A4F449854912CF /* BalanceScaleBridge in Frameworks */ = {isa = PBXBuildFile; productRef = 6327A2A04064E1DCED2ACE30 /* BalanceScaleBridge */; };
 		4F9275CB60E60368FD4D9691 /* MeadowAnimalSorter in Frameworks */ = {isa = PBXBuildFile; productRef = FF3106573D17AFEB8097E001 /* MeadowAnimalSorter */; };
 		51E3689263ADF560D92C176F /* AppShellUnitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FBA4A055024657C7490EA0F /* AppShellUnitTests.swift */; };
@@ -28,17 +22,24 @@
 		89A7623E56ECEB54169FD38C /* CalmPlayDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 241D2201CF3B1A4C076E5CD3 /* CalmPlayDemoUITests.swift */; };
 		8F25B4F38AF835A4D54492DF /* BerryBasketTenFrame in Frameworks */ = {isa = PBXBuildFile; productRef = 585D7717C1FF57D4CBF16857 /* BerryBasketTenFrame */; };
 		9B9C7B58DBC0CB64832F299E /* MiniGameKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9F147A14601DE977AEBADBFA /* MiniGameKit */; };
+		9F2A1B3C4D5E6F708192A3B4 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9F2A1B3C4D5E6F708192A3B5 /* PrivacyInfo.xcprivacy */; };
+		A1B2C3D4E5F60718293A4B5C /* PathLetterTracer in Frameworks */ = {isa = PBXBuildFile; productRef = A4B5C6D7E8F90A1B2C3D4E5F /* PathLetterTracer */; };
 		A330BE8BA797659C4A2ADFAE /* WindDownIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C186581FDFCA0E9008D06531 /* WindDownIndicatorView.swift */; };
 		A34A34F6E801EEC42E820840 /* GameHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3AF878C8A3CD92E1CB31C48 /* GameHostView.swift */; };
 		AA3584D8F6228418F4FDA8D0 /* AppShellUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422F636FDE899D631505C1D4 /* AppShellUITests.swift */; };
+		C1D2E3F4A5B60718293A4B5C /* ColorMixingCauldron in Frameworks */ = {isa = PBXBuildFile; productRef = C4D5E6F7A8B90A1B2C3D4E5F /* ColorMixingCauldron */; };
 		C4280F21D81F7AE67A1E546E /* EdgeSwipeDeferralBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0BCFD9CB5E55F4B07197521 /* EdgeSwipeDeferralBridge.swift */; };
 		CCAFA41B7902DBE0329B7A89 /* CoreDesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 6924C8A9D86DEE051DEEB9F7 /* CoreDesignSystem */; };
 		CF95FD198C7D5C64C3598F37 /* GameRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F3502C09A9EEFCA693CB65A /* GameRegistry.swift */; };
+		D1E2F3A4B5C60718293A4B5C /* SizeLineup in Frameworks */ = {isa = PBXBuildFile; productRef = D4E5F6A7B8C90A1B2C3D4E5F /* SizeLineup */; };
 		D48D8CD9189AF9D663ABB761 /* ForestFriends in Frameworks */ = {isa = PBXBuildFile; productRef = 2E3C7F70C5AAC50F23D9A29D /* ForestFriends */; };
+		E1F2A3B4C5D60718293A4B5C /* ReusableStickerSandbox in Frameworks */ = {isa = PBXBuildFile; productRef = E4F5A6B7C8D90A1B2C3D4E5F /* ReusableStickerSandbox */; };
 		EA72295925729664571C5856 /* CalmAcousticSynthesizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EEEB56D07B971ADD06B576 /* CalmAcousticSynthesizer.swift */; };
 		EC768D46AF0F77299A52958A /* SessionBlockerOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7CC02C02ABAE756DF50673B /* SessionBlockerOverlay.swift */; };
 		ED2E81C93212E4EF01BBB43F /* CoreDesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = B54D7E87B20A87845EFFA5EB /* CoreDesignSystem */; };
+		F1A2B3C4D5E60718293A4B5C /* VehicleJobMapper in Frameworks */ = {isa = PBXBuildFile; productRef = F4A5B6C7D8E90A1B2C3D4E5F /* VehicleJobMapper */; };
 		F5AA40BE7D61609F927EAA3D /* AppSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17B1F33C0C2C38E6767672E4 /* AppSettingsStore.swift */; };
+		F91000010000000000000001 /* WeatherDressUpCloset in Frameworks */ = {isa = PBXBuildFile; productRef = F91000010000000000000004 /* WeatherDressUpCloset */; };
 		FC96F1F54E41A6B49BEFAF7E /* QuietFarm in Frameworks */ = {isa = PBXBuildFile; productRef = F5498687EED53941CA82850E /* QuietFarm */; };
 /* End PBXBuildFile section */
 
@@ -61,14 +62,14 @@
 
 /* Begin PBXFileReference section */
 		0FCB3A34C367FDE6179CB32A /* AudioSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionCoordinator.swift; sourceTree = "<group>"; };
-		127105E6F3B20765CAE08E4A /* AppShellUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AppShellUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		127105E6F3B20765CAE08E4A /* AppShellUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AppShellUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		17B1F33C0C2C38E6767672E4 /* AppSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsStore.swift; sourceTree = "<group>"; };
 		1F3502C09A9EEFCA693CB65A /* GameRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameRegistry.swift; sourceTree = "<group>"; };
 		21BFCE907673A48F8490D535 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		241D2201CF3B1A4C076E5CD3 /* CalmPlayDemoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalmPlayDemoUITests.swift; sourceTree = "<group>"; };
 		2FBA4A055024657C7490EA0F /* AppShellUnitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShellUnitTests.swift; sourceTree = "<group>"; };
 		422F636FDE899D631505C1D4 /* AppShellUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShellUITests.swift; sourceTree = "<group>"; };
-		508764BE942ED5110F65BAEB /* AppShellUnitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AppShellUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		508764BE942ED5110F65BAEB /* AppShellUnitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AppShellUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		59827365EB27662ACFF63E2A /* MeadowAnimalSorter */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MeadowAnimalSorter; path = Packages/Games/MeadowAnimalSorter; sourceTree = SOURCE_ROOT; };
 		5A73CB58C541CF64B98AE505 /* CoreDesignSystem */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CoreDesignSystem; path = Packages/CoreDesignSystem; sourceTree = SOURCE_ROOT; };
 		5D8DBFFBCD11086C93375364 /* MiniGameKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MiniGameKit; path = Packages/MiniGameKit; sourceTree = SOURCE_ROOT; };
@@ -80,20 +81,21 @@
 		8B6CD9C8E2CF57AC92FB3E62 /* BerryBasketTenFrame */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BerryBasketTenFrame; path = Packages/Games/BerryBasketTenFrame; sourceTree = SOURCE_ROOT; };
 		92FF2E720CB0B68AEA709EB0 /* QuietFarm */ = {isa = PBXFileReference; lastKnownFileType = folder; name = QuietFarm; path = Packages/Games/QuietFarm; sourceTree = SOURCE_ROOT; };
 		95645F9F4729DF8C0CE9865D /* CaterpillarPatternTrain */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CaterpillarPatternTrain; path = Packages/Games/CaterpillarPatternTrain; sourceTree = SOURCE_ROOT; };
-		D2E3F4A5B6C708192A3B4C5D /* SizeLineup */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SizeLineup; path = Packages/Games/SizeLineup; sourceTree = SOURCE_ROOT; };
-		C2D3E4F5A6B708192A3B4C5D /* ColorMixingCauldron */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ColorMixingCauldron; path = Packages/Games/ColorMixingCauldron; sourceTree = SOURCE_ROOT; };
-		A2B3C4D5E6F708192A3B4C5D /* PathLetterTracer */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PathLetterTracer; path = Packages/Games/PathLetterTracer; sourceTree = SOURCE_ROOT; };
-		E2F3A4B5C6D708192A3B4C5D /* ReusableStickerSandbox */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ReusableStickerSandbox; path = Packages/Games/ReusableStickerSandbox; sourceTree = SOURCE_ROOT; };
-		F2A3B4C5D6E708192A3B4C5D /* VehicleJobMapper */ = {isa = PBXFileReference; lastKnownFileType = folder; name = VehicleJobMapper; path = Packages/Games/VehicleJobMapper; sourceTree = SOURCE_ROOT; };
-		F91000010000000000000002 /* WeatherDressUpCloset */ = {isa = PBXFileReference; lastKnownFileType = folder; name = WeatherDressUpCloset; path = Packages/Games/WeatherDressUpCloset; sourceTree = SOURCE_ROOT; };
+		9F2A1B3C4D5E6F708192A3B5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A0BCFD9CB5E55F4B07197521 /* EdgeSwipeDeferralBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgeSwipeDeferralBridge.swift; sourceTree = "<group>"; };
+		A2B3C4D5E6F708192A3B4C5D /* PathLetterTracer */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PathLetterTracer; path = Packages/Games/PathLetterTracer; sourceTree = SOURCE_ROOT; };
 		B122E0566E3829C14A08C6C0 /* SessionTimerCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTimerCoordinator.swift; sourceTree = "<group>"; };
 		B28FCAF9B3259F44128325FB /* ForestFriends */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ForestFriends; path = Packages/Games/ForestFriends; sourceTree = SOURCE_ROOT; };
 		C186581FDFCA0E9008D06531 /* WindDownIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindDownIndicatorView.swift; sourceTree = "<group>"; };
+		C2D3E4F5A6B708192A3B4C5D /* ColorMixingCauldron */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ColorMixingCauldron; path = Packages/Games/ColorMixingCauldron; sourceTree = SOURCE_ROOT; };
 		C911FF774BE320A893E53C86 /* BalanceScaleBridge */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BalanceScaleBridge; path = Packages/Games/BalanceScaleBridge; sourceTree = SOURCE_ROOT; };
+		D2E3F4A5B6C708192A3B4C5D /* SizeLineup */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SizeLineup; path = Packages/Games/SizeLineup; sourceTree = SOURCE_ROOT; };
 		E03E3CB0C110168ACC18A496 /* HomeGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeGridView.swift; sourceTree = "<group>"; };
+		E2F3A4B5C6D708192A3B4C5D /* ReusableStickerSandbox */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ReusableStickerSandbox; path = Packages/Games/ReusableStickerSandbox; sourceTree = SOURCE_ROOT; };
+		F2A3B4C5D6E708192A3B4C5D /* VehicleJobMapper */ = {isa = PBXFileReference; lastKnownFileType = folder; name = VehicleJobMapper; path = Packages/Games/VehicleJobMapper; sourceTree = SOURCE_ROOT; };
 		F3AF878C8A3CD92E1CB31C48 /* GameHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameHostView.swift; sourceTree = "<group>"; };
 		F7CC02C02ABAE756DF50673B /* SessionBlockerOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionBlockerOverlay.swift; sourceTree = "<group>"; };
+		F91000010000000000000002 /* WeatherDressUpCloset */ = {isa = PBXFileReference; lastKnownFileType = folder; name = WeatherDressUpCloset; path = Packages/Games/WeatherDressUpCloset; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -198,6 +200,7 @@
 			isa = PBXGroup;
 			children = (
 				21BFCE907673A48F8490D535 /* Assets.xcassets */,
+				9F2A1B3C4D5E6F708192A3B5 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -374,6 +377,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				014A82BE1C72B18936C22E1C /* Assets.xcassets in Resources */,
+				9F2A1B3C4D5E6F708192A3B4 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -523,6 +527,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				DEVELOPMENT_TEAM = TCXCAV664D;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -541,6 +547,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				DEVELOPMENT_TEAM = TCXCAV664D;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -638,6 +646,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				DEVELOPMENT_TEAM = TCXCAV664D;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -656,6 +666,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				DEVELOPMENT_TEAM = TCXCAV664D;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -740,21 +752,21 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Games/MeadowAnimalSorter;
 		};
+		A3B4C5D6E7F8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/PathLetterTracer" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Games/PathLetterTracer;
+		};
 		B7F2CAEA2AF359F59B8C437C /* XCLocalSwiftPackageReference "Packages/MiniGameKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/MiniGameKit;
-		};
-		D3E4F5A6B7C8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/SizeLineup" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/Games/SizeLineup;
 		};
 		C3D4E5F6A7B8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/ColorMixingCauldron" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Games/ColorMixingCauldron;
 		};
-		A3B4C5D6E7F8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/PathLetterTracer" */ = {
+		D3E4F5A6B7C8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/SizeLineup" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/Games/PathLetterTracer;
+			relativePath = Packages/Games/SizeLineup;
 		};
 		E3F4A5B6C7D8091A2B3C4D5E /* XCLocalSwiftPackageReference "Packages/Games/ReusableStickerSandbox" */ = {
 			isa = XCLocalSwiftPackageReference;
@@ -774,30 +786,6 @@
 		1CEEC1B3785AB30818B417BD /* CaterpillarPatternTrain */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = CaterpillarPatternTrain;
-		};
-		D4E5F6A7B8C90A1B2C3D4E5F /* SizeLineup */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = SizeLineup;
-		};
-		C4D5E6F7A8B90A1B2C3D4E5F /* ColorMixingCauldron */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = ColorMixingCauldron;
-		};
-		F91000010000000000000004 /* WeatherDressUpCloset */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = WeatherDressUpCloset;
-		};
-		A4B5C6D7E8F90A1B2C3D4E5F /* PathLetterTracer */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = PathLetterTracer;
-		};
-		E4F5A6B7C8D90A1B2C3D4E5F /* ReusableStickerSandbox */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = ReusableStickerSandbox;
-		};
-		F4A5B6C7D8E90A1B2C3D4E5F /* VehicleJobMapper */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = VehicleJobMapper;
 		};
 		2E3C7F70C5AAC50F23D9A29D /* ForestFriends */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -819,17 +807,41 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = MiniGameKit;
 		};
+		A4B5C6D7E8F90A1B2C3D4E5F /* PathLetterTracer */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PathLetterTracer;
+		};
 		B54D7E87B20A87845EFFA5EB /* CoreDesignSystem */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = CoreDesignSystem;
+		};
+		C4D5E6F7A8B90A1B2C3D4E5F /* ColorMixingCauldron */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ColorMixingCauldron;
 		};
 		CC7369310F978F0A8750E2F2 /* MiniGameKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MiniGameKit;
 		};
+		D4E5F6A7B8C90A1B2C3D4E5F /* SizeLineup */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SizeLineup;
+		};
+		E4F5A6B7C8D90A1B2C3D4E5F /* ReusableStickerSandbox */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ReusableStickerSandbox;
+		};
+		F4A5B6C7D8E90A1B2C3D4E5F /* VehicleJobMapper */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VehicleJobMapper;
+		};
 		F5498687EED53941CA82850E /* QuietFarm */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = QuietFarm;
+		};
+		F91000010000000000000004 /* WeatherDressUpCloset */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WeatherDressUpCloset;
 		};
 		FF3106573D17AFEB8097E001 /* MeadowAnimalSorter */ = {
 			isa = XCSwiftPackageProductDependency;

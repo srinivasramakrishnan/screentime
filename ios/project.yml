@@ -23,6 +23,18 @@ packages:
     path: Packages/Games/BerryBasketTenFrame
   CaterpillarPatternTrain:
     path: Packages/Games/CaterpillarPatternTrain
+  SizeLineup:
+    path: Packages/Games/SizeLineup
+  ColorMixingCauldron:
+    path: Packages/Games/ColorMixingCauldron
+  PathLetterTracer:
+    path: Packages/Games/PathLetterTracer
+  ReusableStickerSandbox:
+    path: Packages/Games/ReusableStickerSandbox
+  VehicleJobMapper:
+    path: Packages/Games/VehicleJobMapper
+  WeatherDressUpCloset:
+    path: Packages/Games/WeatherDressUpCloset
 
 settings:
   base:
@@ -61,6 +73,12 @@ targets:
       - package: BalanceScaleBridge
       - package: BerryBasketTenFrame
       - package: CaterpillarPatternTrain
+      - package: SizeLineup
+      - package: ColorMixingCauldron
+      - package: PathLetterTracer
+      - package: ReusableStickerSandbox
+      - package: VehicleJobMapper
+      - package: WeatherDressUpCloset
 
   AppShellUnitTests:
     type: bundle.unit-test

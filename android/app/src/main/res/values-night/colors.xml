@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dim Airplane Cabin canvasPrimary from design/tokens/tokens.json -->
+    <color name="calm_launch_bg">#24211E</color>
+</resources>

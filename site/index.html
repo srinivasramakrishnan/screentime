@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CalmToybox — Support</title>
+  <style>
+    :root {
+      --canvas: #EFE9DD;
+      --surface: #F7F3EB;
+      --subtle: #E4DCCE;
+      --border: #D8CFC0;
+      --ink: #38332E;
+      --ink-muted: #635B52;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #24211E;
+        --surface: #302C28;
+        --subtle: #3B3631;
+        --border: #47413B;
+        --ink: #E6DFD3;
+        --ink-muted: #B0A79B;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      color: var(--ink-muted);
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 0 0 12px;
+    }
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 8px; }
+    li:last-child { margin-bottom: 0; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn:hover { opacity: 0.9; }
+    footer {
+      margin-top: 28px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    footer a {
+      color: var(--ink-muted);
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CalmToybox Support</h1>
+      <p class="subtitle">A 100% offline, low-stimulation mini-game toybox for young children on iPhone and iPad.</p>
+    </header>
+
+    <section class="card">
+      <h2>Contact &amp; Bug Reports</h2>
+      <p>Have a question, feedback, or bug to report? Choose whichever option is easiest for you:</p>
+      <div class="actions">
+        <!-- Replace the href below with your public Google Form URL (ensure no sign-in required) -->
+        <a class="btn" href="YOUR_GOOGLE_FORM_URL" target="_blank" rel="noopener noreferrer">Send a Message (Contact Form)</a>
+        <!-- Update this link if you use a different public repo for issues -->
+        <a class="btn" href="https://github.com/srinivasramakrishnan/screentime/issues" target="_blank" rel="noopener noreferrer">Report an Issue on GitHub</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quick Help &amp; FAQ</h2>
+      <ul>
+        <li><strong>How do I open Parent Controls?</strong> Press and hold the slider icon in the top-right corner for 2 seconds to open session timer, audio, and game-visibility settings.</li>
+        <li><strong>Does CalmToybox need internet?</strong> No. Every game runs 100% offline — ideal for Airplane Mode and travel.</li>
+        <li><strong>Why don’t I hear sound?</strong> CalmToybox respects your device’s hardware mute/silent switch and follows the Master Audio Mode inside Parent Controls.</li>
+        <li><strong>How does Dark Mode work?</strong> CalmToybox follows your iPhone or iPad system appearance automatically (Daylight Calm in Light Mode, Dim Airplane Cabin in Dark Mode).</li>
+        <li><strong>Does the app track my child or show ads?</strong> No. Zero ads, zero analytics, zero in-app purchases, and zero external links inside the app.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <a href="privacy.html">Privacy Policy</a>
+    </footer>
+  </main>
+</body>
+</html>

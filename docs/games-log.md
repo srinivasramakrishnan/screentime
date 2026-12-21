@@ -10,12 +10,12 @@ This is the single source of truth for **built mini-games** and **games queued t
 
 | # | Game ID | Title | Stage / Version | iOS Module (`ios/Packages/Games/`) | Android Module | Spec | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `quiet-farm` | Quiet Farm | Stage 3.1 (v2.0) | `QuietFarm` (`QuietFarmModule`) | — | [quiet-farm.md](specs/games/quiet-farm.md) | Built |
-| 2 | `forest-friends` | Forest Friends | Stage 3.1 (v2.0) | `ForestFriends` (`ForestFriendsModule`) | — | [forest-friends.md](specs/games/forest-friends.md) | Built |
-| 3 | `meadow-animal-sorter` | Meadow Animal Sorter | Stage 3.1 (v2.0) | `MeadowAnimalSorter` (`MeadowAnimalSorterModule`) | — | [meadow-animal-sorter.md](specs/games/meadow-animal-sorter.md) | Built |
-| 4 | `balance-scale-bridge` | Balance Scale Bridge (`Balance Bridge`) | Stage 4+ (v1.0) | `BalanceScaleBridge` (`BalanceScaleBridgeModule`) | — | [balance-scale-bridge.md](specs/games/balance-scale-bridge.md) | Built |
-| 5 | `caterpillar-pattern-train` | Caterpillar Pattern Train (`Pattern Train`) | Stage 4+ (v1.0) | `CaterpillarPatternTrain` (`CaterpillarPatternTrainModule`) | — | [caterpillar-pattern-train.md](specs/games/caterpillar-pattern-train.md) | Built |
-| 6 | `berry-basket-ten-frame` | Berry Basket Ten-Frame (`Berry Basket`) | Stage 4+ (v1.0) | `BerryBasketTenFrame` (`BerryBasketTenFrameModule`) | — | [berry-basket-ten-frame.md](specs/games/berry-basket-ten-frame.md) | Built |
+| 1 | `quiet-farm` | Quiet Farm | Stage 3.1 (v2.0) | `QuietFarm` (`QuietFarmModule`) | `quiet-farm` (`QuietFarmModule`) | [quiet-farm.md](specs/games/quiet-farm.md) | Built |
+| 2 | `forest-friends` | Forest Friends | Stage 3.1 (v2.0) | `ForestFriends` (`ForestFriendsModule`) | `forest-friends` (`ForestFriendsModule`) | [forest-friends.md](specs/games/forest-friends.md) | Built |
+| 3 | `meadow-animal-sorter` | Meadow Animal Sorter | Stage 3.1 (v2.0) | `MeadowAnimalSorter` (`MeadowAnimalSorterModule`) | `meadow-animal-sorter` (`MeadowAnimalSorterModule`) | [meadow-animal-sorter.md](specs/games/meadow-animal-sorter.md) | Built |
+| 4 | `balance-scale-bridge` | Balance Scale Bridge (`Balance Bridge`) | Stage 4+ (v1.0) | `BalanceScaleBridge` (`BalanceScaleBridgeModule`) | `balance-scale-bridge` (`BalanceScaleBridgeModule`) | [balance-scale-bridge.md](specs/games/balance-scale-bridge.md) | Built |
+| 5 | `caterpillar-pattern-train` | Caterpillar Pattern Train (`Pattern Train`) | Stage 4+ (v1.0) | `CaterpillarPatternTrain` (`CaterpillarPatternTrainModule`) | `caterpillar-pattern-train` (`CaterpillarPatternTrainModule`) | [caterpillar-pattern-train.md](specs/games/caterpillar-pattern-train.md) | Built |
+| 6 | `berry-basket-ten-frame` | Berry Basket Ten-Frame (`Berry Basket`) | Stage 4+ (v1.0) | `BerryBasketTenFrame` (`BerryBasketTenFrameModule`) | `berry-basket-ten-frame` (`BerryBasketTenFrameModule`) | [berry-basket-ten-frame.md](specs/games/berry-basket-ten-frame.md) | Built |
 | 7 | `size-lineup` | Size Lineup | Stage 4+ (v1.0) | `SizeLineup` (`SizeLineupModule`) | — | [size-lineup.md](specs/games/size-lineup.md) | Built |
 | 8 | `color-mixing-cauldron` | Color Mixing Cauldron (`Color Cauldron`) | Stage 4+ (v1.0) | `ColorMixingCauldron` (`ColorMixingCauldronModule`) | — | [color-mixing-cauldron.md](specs/games/color-mixing-cauldron.md) | Built |
 | 9 | `reusable-sticker-sandbox` | Reusable Sticker Sandbox (`Sticker Box`) | Stage 4+ (v1.0) | `ReusableStickerSandbox` (`ReusableStickerSandboxModule`) | — | [reusable-sticker-sandbox.md](specs/games/reusable-sticker-sandbox.md) | Built |

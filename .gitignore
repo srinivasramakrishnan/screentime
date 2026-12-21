@@ -15,3 +15,12 @@ demo/
 
 # Local Xcode signing overrides
 ios/Local.xcconfig
+
+# Android build artifacts & local SDK path
+android/local.properties
+android/.gradle/
+android/build/
+android/*/build/
+android/*/*/build/
+*.keystore
+*.jks
